@@ -70,6 +70,8 @@ class ApkGen
         foreach ($cliCandidates as $c) { if (is_file($c)) { $cli = $c; break; } }
         $out = array(); $rc = 1;
         if (function_exists('exec')) @exec('echo QQBOX_EXEC_OK', $out, $rc);
+        $cliOut = array(); @exec('command -v php 2>/dev/null', $cliOut, $cliRc);
+        $dirOut = array(); @exec('ls /www/server/php/ 2>/dev/null | head -20', $dirOut, $dirRc);
         return array(
             'php'            => PHP_VERSION,
             'openssl'        => extension_loaded('openssl'),
@@ -94,6 +96,7 @@ class ApkGen
             'disable_functions' => ini_get('disable_functions'),
             'cli_php' => $cli,
             'exec_probe' => ($rc === 0 && in_array('QQBOX_EXEC_OK', $out)) ? 'ok' : 'fail',
+            'cli_exec' => implode('|', $cliOut), 'php_dirs' => implode('|', $dirOut),
         );
     }
 
