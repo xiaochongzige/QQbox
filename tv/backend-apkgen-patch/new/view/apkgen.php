@@ -262,7 +262,8 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
    母包文件名带 _tv.apk 或以 tv_ 开头归 TV 版，其余归手机版；界面上传会自动打标记。
 1. 为当前端上传该端 secv2 母版 APK（或直接放到 data/base/ 后在下拉框选择）。
 2. 选应用带出 APPID/APPKEY；endpoint 填<b>这份包要连的域名</b>。
-3. 点「生成 APK」→ 下载成品 → 安装到设备/分发。
+3. 点「生成 TV版/手机版 APK」→ 后台独立 CLI 异步出包（大包不会撞 FastCGI 超时）
+   → 页面自动轮询结果 → 下载成品 → 安装到设备/分发。
 4. 出包成功后，构建密钥已自动写入 include/secure_link.builds.json，
    该包启动即可与本后台握手；后台改点播/直播/公告/广告无需重新出包。
 5. 想给另一个域名出包：改域名再点一次，会生成独立构建（新 build_id + 新密钥），
@@ -387,6 +388,51 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 		$('#apk-timer b').text(((Date.now()-t0)/1000).toFixed(1)); },100); }
 	function stopTimer(){ clearInterval(timer); $('#apk-timer b').text(((Date.now()-t0)/1000).toFixed(1)); }
 
+	function buildFail(msg){
+		stopTimer(); stage(0,'生成失败'); resetResult();
+		alertBox('err','<b>生成失败：</b>'+esc(msg)); notify(false,'生成失败');
+	}
+	function showResult(d,download){
+		stage(6,'完成'); $('#apk-bar').css('width','100%');
+		var okBadge='<span class="apkgen-badge g">通过</span>';
+		var kv='<dl class="apkgen-kv">'
+			+'<dt>生成端</dt><dd>'+esc(flavorName(FLAVOR))+'</dd>'
+			+'<dt>构建 ID</dt><dd><code>'+esc(d.build_id)+'</code></dd>'
+			+'<dt>签名证书摘要</dt><dd style="word-break:break-all"><code>'+esc(d.sig_digest)+'</code></dd>'
+			+'<dt>加密分片</dt><dd>'+esc(d.shards)+' 片 / 6 个载体 <span class="apkgen-badge g">'+esc(d.carriers)+'</span></dd>'
+			+'<dt>分片 dex 补丁</dt><dd>'+(d.dex_patched?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
+			+'<dt>明文泄漏扫描</dt><dd>'+(Number(d.pt_hits)===0?okBadge+'<span style="color:#8a94a6">（域名/appkey/密钥 0 命中）</span>':'<span class="apkgen-badge r">命中 '+esc(d.pt_hits)+' 处</span>')+'</dd>'
+			+'<dt>v2 签名核验</dt><dd>'+(d.v2_verified?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
+			+'<dt>成品大小</dt><dd>'+fmtSize(d.out_size)+'</dd>'
+			+'<dt>SHA-256</dt><dd style="word-break:break-all"><code>'+esc(d.out_sha256)+'</code></dd>'
+			+'<dt>签名证书</dt><dd style="word-break:break-all">'+esc(d.cert_sha256)+'</dd></dl>';
+		$('#apk-result-body').html(kv+'<a class="btn btn-success mt-3" href="'+esc(download)+'"><i class="mdi mdi-download"></i> 下载生成的 APK</a>'
+			+'<div class="apkgen-foot">成品内不含明文域名，启动时从 6 个分片还原并握手；握手失败会停在「服务器连接失败」。同一后台重复出包可直接覆盖安装。</div>');
+		notify(true,'APK 生成完成');
+	}
+	// 大包出包由独立 CLI 进程完成，这里只轮询 jobs/<job>.log 的最后一行 JSON
+	function pollBuild(job,btn){
+		var tries=0;
+		var t=setInterval(function(){
+			tries++;
+			$.getJSON(API+'build_status&job='+encodeURIComponent(job),function(res){
+				var s=(res.code===200&&res.msg)?res.msg:{state:'running'};
+				if(s.state==='running'){
+					stage(4,'后台出包中 · '+(tries*2)+'s');
+					if(tries>240){ clearInterval(t); btn.prop('disabled',false); buildFail('异步出包超时（>8 分钟）'); }
+					return;
+				}
+				clearInterval(t); stopTimer(); btn.prop('disabled',false);
+				if(s.state!=='ok'){ buildFail(s.error||'异步出包失败'); return; }
+				var r=s.result||{};
+				alertBox('ok','<b>生成完成</b>，耗时 '+((Date.now()-t0)/1000).toFixed(1)+' 秒。构建密钥已写入握手白名单，该包可直接安装使用。');
+				showResult({build_id:r.build_id,sig_digest:r.sig_digest,shards:r.shards,
+					carriers:r.carriers,dex_patched:r.dex_patched,pt_hits:r.pt_hits,
+					v2_verified:r.v2_verified,out_size:r.size,out_sha256:r.sha256,
+					cert_sha256:r.cert_sha256},s.download);
+			});
+		},2000);
+	}
 	$('#apk-build').on('click',function(){
 		var btn=$(this); var data={
 			endpoint:$.trim($('#apk-endpoint').val()), appid:$.trim($('#apk-appid').val()),
@@ -397,35 +443,18 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 		if(!data.endpoint||!data.appid||!data.appkey){ alertBox('err','后台地址 / APPID / APPKEY 必填'); return; }
 		alertBox('info','正在生成，请勿关闭页面…'); $('#apk-result-body').html(RESULT_BUSY);
 		btn.prop('disabled',true); startTimer(); stage(1,'校验参数与母包');
-		var seq=[[2,'生成构建密钥与 66 分片'],[3,'注入 6 个载体并补丁 dex'],[4,'剥离旧签名并 v2 重签'],[5,'回读验收并注册构建']];
+		var seq=[[2,'生成构建密钥与 66 分片'],[3,'注入 6 个载体并补丁 dex']];
 		var i=0; var tick=setInterval(function(){ if(i<seq.length){ stage(seq[i][0],seq[i][1]); i++; } else clearInterval(tick); },450);
-		$.ajax({url:API+'build',type:'POST',data:data,dataType:'json',timeout:300000,
+		$.ajax({url:API+'build_async',type:'POST',data:data,dataType:'json',timeout:60000,
 			success:function(res){
-				clearInterval(tick); stopTimer(); btn.prop('disabled',false);
-				if(res.code!==200){ stage(0,'生成失败'); resetResult(); alertBox('err','<b>生成失败：</b>'+esc(res.msg)); notify(false,'生成失败'); return; }
-				stage(6,'完成'); $('#apk-bar').css('width','100%');
-				var d=res.msg||{};
-				alertBox('ok','<b>生成完成</b>'+(d.dedup?'（命中 60 秒去重，复用已有成品）':'')+'，耗时 '+((Date.now()-t0)/1000).toFixed(1)+' 秒。构建密钥已写入握手白名单，该包可直接安装使用。');
-				var okBadge='<span class="apkgen-badge g">通过</span>';
-				var kv='<dl class="apkgen-kv">'
-					+'<dt>生成端</dt><dd>'+esc(flavorName(FLAVOR))+'</dd>'
-					+'<dt>构建 ID</dt><dd><code>'+esc(d.build_id)+'</code></dd>'
-					+'<dt>签名证书摘要</dt><dd style="word-break:break-all"><code>'+esc(d.sig_digest)+'</code></dd>'
-					+'<dt>加密分片</dt><dd>'+esc(d.shards)+' 片 / 6 个载体 <span class="apkgen-badge g">'+esc(d.carriers)+'</span></dd>'
-					+'<dt>分片 dex 补丁</dt><dd>'+(d.dex_patched?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
-					+'<dt>明文泄漏扫描</dt><dd>'+(Number(d.pt_hits)===0?okBadge+'<span style="color:#8a94a6">（域名/appkey/密钥 0 命中）</span>':'<span class="apkgen-badge r">命中 '+esc(d.pt_hits)+' 处</span>')+'</dd>'
-					+'<dt>v2 签名核验</dt><dd>'+(d.v2_verified?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
-					+'<dt>成品大小</dt><dd>'+fmtSize(d.out_size)+'</dd>'
-					+'<dt>SHA-256</dt><dd style="word-break:break-all"><code>'+esc(d.out_sha256)+'</code></dd>'
-					+'<dt>签名证书</dt><dd style="word-break:break-all">'+esc(d.cert_sha256)+'</dd></dl>';
-				$('#apk-result-body').html(kv+'<a class="btn btn-success mt-3" href="'+esc(d.download)+'"><i class="mdi mdi-download"></i> 下载生成的 APK</a>'
-					+'<div class="apkgen-foot">成品内不含明文域名，启动时从 6 个分片还原并握手；握手失败会停在「服务器连接失败」。同一后台重复出包可直接覆盖安装。</div>');
-				notify(true,'APK 生成完成');
+				clearInterval(tick);
+				if(res.code!==200){ btn.prop('disabled',false); buildFail(res.msg); return; }
+				stage(4,'后台出包中 · 0s');
+				pollBuild(res.msg.job,btn);
 			},
 			error:function(xhr,st){
-				clearInterval(tick); stopTimer(); btn.prop('disabled',false); stage(0,'请求失败'); resetResult();
-				alertBox('err','<b>请求失败：</b>'+esc(st==='timeout'?'生成超时（大包建议改用服务器路径）':st));
-				notify(false,'请求失败');
+				clearInterval(tick); btn.prop('disabled',false);
+				buildFail(st==='timeout'?'提交超时':st);
 			}
 		});
 	});
@@ -459,7 +488,8 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 				sec_template:'分片 dex 模板',sec_meta:'分片段表',inc_writable:'include 可写（注册构建）',
 				data_writable:'data 可写',out_writable:'out 可写',base_writable:'base 可写',
 				upload_max:'upload_max_filesize',post_max:'post_max_size',memory_limit:'memory_limit',
-				base_count:'母包总数',tv_base_count:'TV 版母包数',mobile_base_count:'手机版母包数'};
+				base_count:'母包总数',tv_base_count:'TV 版母包数',mobile_base_count:'手机版母包数',
+				cli_exec:'CLI PHP（异步出包）',exec_probe:'exec 能力',max_execution_time:'max_execution_time'};
 			Object.keys(labels).forEach(function(k){
 				var v=m[k], ok;
 				if(typeof v==='boolean') ok=v; else if(/_count$/.test(k)) ok=true; else ok=(v&&v!=='0');

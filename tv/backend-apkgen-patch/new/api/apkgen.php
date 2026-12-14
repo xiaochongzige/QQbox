@@ -137,6 +137,78 @@ if ($act == 'build') {
     }
 }
 
+/* ---------------------------------------------------------------- 异步生成 */
+/*
+ * 40MB 级母包纯 PHP 出包耗时 >100s，会撞 PHP-FPM request_terminate_timeout，
+ * HTTP 直接 502。这里用 exec 拉起独立 CLI 进程跑 build_cli.php（与界面同一 ApkGen），
+ * 请求立即返回 job，前端轮询 build_status；CLI 不受 FPM 请求超时约束。
+ */
+if ($act == 'build_async') {
+    try {
+        $g = apkgen_obj();
+        $p = $g->validate(array(
+            'endpoint' => isset($_POST['endpoint']) ? $_POST['endpoint'] : '',
+            'appid'    => isset($_POST['appid']) ? $_POST['appid'] : '',
+            'appkey'   => isset($_POST['appkey']) ? $_POST['appkey'] : '',
+            'app_name' => isset($_POST['app_name']) ? $_POST['app_name'] : '',
+            'flavor'   => isset($_POST['flavor']) ? $_POST['flavor'] : 'mobile',
+        ));
+        $p['base_path'] = isset($_POST['base_path']) ? $_POST['base_path'] : '';
+        $p['base_abs']  = isset($_POST['base_abs']) ? $_POST['base_abs'] : '';
+        $base = $g->resolveBase($p);   // 同端母包分流，TV 不会误用手机版母包
+
+        $job = str_replace('.', '', uniqid('job_', true));
+        $jobs = apkgen_dir() . '/jobs';
+        if (!is_dir($jobs) && !@mkdir($jobs, 0755, true) && !is_dir($jobs)) {
+            throw new RuntimeException('无法创建 jobs 目录');
+        }
+        $log = $jobs . '/' . $job . '.log';
+        $out = $g->store()->outDir() . '/async_' . $job . '.apk';
+        $cli = FCPATH . 'extend/adm/app/apkgen/build_cli.php';
+        $php = '/usr/bin/php';
+        $cmd = escapeshellarg($php) . ' -d memory_limit=512M ' . escapeshellarg($cli)
+            . ' --base ' . escapeshellarg($base['path'])
+            . ' --out ' . escapeshellarg($out)
+            . ' --endpoint ' . escapeshellarg($p['endpoint'])
+            . ' --appid ' . escapeshellarg($p['appid'])
+            . ' --appkey ' . escapeshellarg($p['appkey'])
+            . ' --appname ' . escapeshellarg($p['app_name'])
+            . ' --flavor ' . escapeshellarg($p['flavor'])
+            . ' --builds-file ' . escapeshellarg($g->buildsFile())
+            . ' > ' . escapeshellarg($log) . ' 2>&1 & echo $!';
+        $pid = trim((string)@exec($cmd));
+        if ($pid === '') throw new RuntimeException('异步出包进程启动失败（exec 不可用？）');
+        json(200, array('job' => $job, 'pid' => $pid,
+                        'flavor' => $p['flavor'], 'base' => $base['name']));
+    } catch (Exception $e) {
+        json(201, $e->getMessage());
+    }
+}
+
+/* ---------------------------------------------------------------- 异步状态 */
+if ($act == 'build_status') {
+    $job = isset($_GET['job']) ? preg_replace('/[^A-Za-z0-9_-]/', '', $_GET['job']) : '';
+    if ($job === '') json(201, '缺少 job');
+    $log = apkgen_dir() . '/jobs/' . $job . '.log';
+    $txt = is_file($log) ? (string)@file_get_contents($log) : '';
+    $lines = array_reverse(preg_split('/\r?\n/', trim($txt)));
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '') continue;
+        $d = json_decode($line, true);
+        if (is_array($d) && isset($d['ok'])) {
+            json(200, array('state' => 'ok', 'result' => $d,
+                'download' => 'ajax.php?act=app_apkgen_download&id=' . (int)$d['id']));
+        }
+        break; // 最后一行还不是结果 JSON => 仍在跑或失败
+    }
+    if (strpos($txt, 'FAILED:') !== false || stripos($txt, 'Fatal error') !== false
+        || stripos($txt, 'Parse error') !== false) {
+        json(200, array('state' => 'fail', 'error' => substr($txt, -800)));
+    }
+    json(200, array('state' => 'running', 'tail' => substr($txt, -400)));
+}
+
 /* ---------------------------------------------------------------- 记录 */
 if ($act == 'records') {
     $rows = apkgen_obj()->store()->records(50);
