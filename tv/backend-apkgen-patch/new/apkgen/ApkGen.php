@@ -85,6 +85,7 @@ class ApkGen
             'max_execution_time' => ini_get('max_execution_time'),
             'fastcgi_finish_request' => function_exists('fastcgi_finish_request'),
             'disable_functions' => ini_get('disable_functions'),
+            'cli_php' => trim((string)@shell_exec('command -v php 2>/dev/null')),
         );
     }
 
