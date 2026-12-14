@@ -87,20 +87,20 @@
   "gate": {
     "/api.php?act=test": {
       "status": 200,
-      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797235629\"}"
+      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797238439\"}"
     },
     "/api.php?v=1": {
       "status": 200,
-      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797235629\"}"
+      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797238440\"}"
     },
     "/api.php?v=2": {
       "status": 200,
-      "body": "{\"code\":401,\"msg\":\"request rejected\",\"t\":\"1797235629\"}"
+      "body": "{\"code\":401,\"msg\":\"request rejected\",\"t\":\"1797238440\"}"
     }
   },
   "device_status": {
     "status": 200,
-    "body": "{\"secv2_ready\":true,\"handshake\":true,\"endpoint\":\"http:\\/\\/fixbox.tmde.top\",\"sid_len\":76,\"user\":\"\",\"config_cached\":true,\"proxy_port\":9979,\"api_url\":\"http:\\/\\/127.0.0.1:9979\\/api.json\"}"
+    "body": "{\"secv2_ready\":true,\"handshake\":false,\"endpoint\":\"http:\\/\\/fixbox.tmde.top\",\"sid_len\":76,\"user\":\"\",\"config_cached\":true,\"proxy_port\":9979,\"api_url\":\"http:\\/\\/127.0.0.1:9979\\/api.json\"}"
   },
   "device_api_json": {
     "status": 200,
@@ -416,7 +416,7 @@
     {
       "name": "TV 本地代理 /status",
       "ok": true,
-      "detail": "HTTP 200 {\"secv2_ready\":true,\"handshake\":true,\"endpoint\":\"http:\\/\\/fixbox.tmde.top\",\"sid_len\":76,\"user\":\"\",\"config_cached\":true,\"proxy_port\":9979,\"api_url\":\"ht"
+      "detail": "HTTP 200 {\"secv2_ready\":true,\"handshake\":false,\"endpoint\":\"http:\\/\\/fixbox.tmde.top\",\"sid_len\":76,\"user\":\"\",\"config_cached\":true,\"proxy_port\":9979,\"api_url\":\"h"
     },
     {
       "name": "TV 本地代理 /api.json",

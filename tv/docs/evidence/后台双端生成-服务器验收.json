@@ -1,0 +1,77 @@
+{
+  "验证时间": "2026-12-14 16:40 +08:00",
+  "站点": "http://fixbox.tmde.top",
+  "后台页面": "admin/?app_apkgen",
+  "改动范围": "extend/adm/app/apkgen/ 与 app/{api,view}/apkgen.php 共 5 个 PHP；其余后端与手机端已对接逻辑零改动",
+  "母包": [
+    {"name": "5ea04b136dc3_secv2_master_cattv_tv.apk", "size": 36574381, "flavor": "tv", "sha256": "5ea04b136dc3c5fe4bb86b048443e84b637f29bcc73226fd206ec7a15f29ee6f"},
+    {"name": "secv2_master_avbox.apk", "size": 42689795, "flavor": "mobile"}
+  ],
+  "flavor_counts": {"mobile": 1, "tv": 1},
+  "页面按钮": [
+    {"text": "TV版", "attr": "data-flavor=\"tv\""},
+    {"text": "手机版", "attr": "data-flavor=\"mobile\""}
+  ],
+  "前端接口": {"提交": "app_apkgen_async", "轮询": "app_apkgen_status", "下载": "app_apkgen_download"},
+  "服务器环境": {
+    "php": "7.4.33",
+    "memory_limit": "512M",
+    "max_execution_time": "300",
+    "upload_max_filesize": "100M",
+    "fastcgi_finish_request": true,
+    "exec_probe": "ok",
+    "cli_php": "/usr/bin/php"
+  },
+  "原同步出包故障": {
+    "接口": "app_apkgen_build",
+    "耗时秒": 103.5,
+    "HTTP": 502,
+    "判据": "40MB 级母包纯 PHP 出包耗时超过 PHP-FPM request_terminate_timeout（约 100s），记录卡在 building",
+    "修复": "async 用 exec 拉起独立 CLI 进程跑 build_cli.php --flavor，status 轮询 data/jobs/<job>.log"
+  },
+  "TV版异步出包": {
+    "job": "job_6b1fad78214a2675260478",
+    "pid": "1744499",
+    "耗时秒": 126.5,
+    "记录id": 4,
+    "状态": "ok",
+    "成品字节": 36574275,
+    "sha256": "c52c723ccde18d11a0b64b938c9489af748df0d6a110e8c749a9b608525dec05",
+    "build_id": "17ae976093e32d8d3831a8da",
+    "sig_digest": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
+    "cert_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
+    "shards": 66,
+    "carriers": "6/6",
+    "dex_patched": true,
+    "pt_hits": 0,
+    "v2_verified": true,
+    "entries": 1679,
+    "下载文件名": "CatTV_TV_avbox_4.apk",
+    "下载Content-Length": 36574275
+  },
+  "手机版异步出包": {
+    "job": "job_6b1fae0e6e335031181601",
+    "pid": "1745060",
+    "耗时秒": 70,
+    "记录id": 5,
+    "状态": "ok",
+    "成品字节": 42692445,
+    "sha256": "ce06253618222bae676865e3b27c443f21253482f04c96beb903132b9b12f9b4",
+    "shards": 66,
+    "carriers": "6/6",
+    "dex_patched": true,
+    "pt_hits": 0,
+    "v2_verified": true,
+    "entries": 814,
+    "下载文件名": "AVBox_avbox_5.apk",
+    "下载Content-Length": 42692445
+  },
+  "记录表终态": [
+    {"id": 5, "flavor": "mobile", "status": "ok"},
+    {"id": 4, "flavor": "tv", "status": "ok"},
+    {"id": 3, "flavor": "tv", "status": "deleted"},
+    {"id": 2, "flavor": "tv", "status": "deleted"},
+    {"id": 1, "flavor": null, "status": "ok"}
+  ],
+  "结论": "TV版/手机版两个功能按钮均已上线，两端异步出包均成功，签名与分片验收全通过"
+}

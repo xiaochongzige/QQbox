@@ -30,7 +30,86 @@
              'base_path'=> isset($_POST['base_path']) ? $_POST['base_path'] : '',
              'base_abs' => isset($_POST['base_abs']) ? $_POST['base_abs'] : '',
          ));
-@@ -149,7 +156,9 @@
+@@ -130,6 +137,78 @@
+     }
+ }
+ 
++/* ---------------------------------------------------------------- 异步生成 */
++/*
++ * 40MB 级母包纯 PHP 出包耗时 >100s，会撞 PHP-FPM request_terminate_timeout，
++ * HTTP 直接 502。这里用 exec 拉起独立 CLI 进程跑 build_cli.php（与界面同一 ApkGen），
++ * 请求立即返回 job，前端轮询 build_status；CLI 不受 FPM 请求超时约束。
++ */
++if ($act == 'async') {
++    try {
++        $g = apkgen_obj();
++        $p = $g->validate(array(
++            'endpoint' => isset($_POST['endpoint']) ? $_POST['endpoint'] : '',
++            'appid'    => isset($_POST['appid']) ? $_POST['appid'] : '',
++            'appkey'   => isset($_POST['appkey']) ? $_POST['appkey'] : '',
++            'app_name' => isset($_POST['app_name']) ? $_POST['app_name'] : '',
++            'flavor'   => isset($_POST['flavor']) ? $_POST['flavor'] : 'mobile',
++        ));
++        $p['base_path'] = isset($_POST['base_path']) ? $_POST['base_path'] : '';
++        $p['base_abs']  = isset($_POST['base_abs']) ? $_POST['base_abs'] : '';
++        $base = $g->resolveBase($p);   // 同端母包分流，TV 不会误用手机版母包
++
++        $job = str_replace('.', '', uniqid('job_', true));
++        $jobs = apkgen_dir() . '/jobs';
++        if (!is_dir($jobs) && !@mkdir($jobs, 0755, true) && !is_dir($jobs)) {
++            throw new RuntimeException('无法创建 jobs 目录');
++        }
++        $log = $jobs . '/' . $job . '.log';
++        $out = $g->store()->outDir() . '/async_' . $job . '.apk';
++        $cli = FCPATH . 'extend/adm/app/apkgen/build_cli.php';
++        $php = '/usr/bin/php';
++        $cmd = escapeshellarg($php) . ' -d memory_limit=512M ' . escapeshellarg($cli)
++            . ' --base ' . escapeshellarg($base['path'])
++            . ' --out ' . escapeshellarg($out)
++            . ' --endpoint ' . escapeshellarg($p['endpoint'])
++            . ' --appid ' . escapeshellarg($p['appid'])
++            . ' --appkey ' . escapeshellarg($p['appkey'])
++            . ' --appname ' . escapeshellarg($p['app_name'])
++            . ' --flavor ' . escapeshellarg($p['flavor'])
++            . ' --builds-file ' . escapeshellarg($g->buildsFile())
++            . ' > ' . escapeshellarg($log) . ' 2>&1 & echo $!';
++        $pid = trim((string)@exec($cmd));
++        if ($pid === '') throw new RuntimeException('异步出包进程启动失败（exec 不可用？）');
++        json(200, array('job' => $job, 'pid' => $pid,
++                        'flavor' => $p['flavor'], 'base' => $base['name']));
++    } catch (Exception $e) {
++        json(201, $e->getMessage());
++    }
++}
++
++/* ---------------------------------------------------------------- 异步状态 */
++if ($act == 'status') {
++    $job = isset($_GET['job']) ? preg_replace('/[^A-Za-z0-9_-]/', '', $_GET['job']) : '';
++    if ($job === '') json(201, '缺少 job');
++    $log = apkgen_dir() . '/jobs/' . $job . '.log';
++    $txt = is_file($log) ? (string)@file_get_contents($log) : '';
++    $lines = array_reverse(preg_split('/\r?\n/', trim($txt)));
++    foreach ($lines as $line) {
++        $line = trim($line);
++        if ($line === '') continue;
++        $d = json_decode($line, true);
++        if (is_array($d) && isset($d['ok'])) {
++            json(200, array('state' => 'ok', 'result' => $d,
++                'download' => 'ajax.php?act=app_apkgen_download&id=' . (int)$d['id']));
++        }
++        break; // 最后一行还不是结果 JSON => 仍在跑或失败
++    }
++    if (strpos($txt, 'FAILED:') !== false || stripos($txt, 'Fatal error') !== false
++        || stripos($txt, 'Parse error') !== false) {
++        json(200, array('state' => 'fail', 'error' => substr($txt, -800)));
++    }
++    json(200, array('state' => 'running', 'tail' => substr($txt, -400)));
++}
++
+ /* ---------------------------------------------------------------- 记录 */
+ if ($act == 'records') {
+     $rows = apkgen_obj()->store()->records(50);
+@@ -149,7 +228,9 @@
          json(404, 'APK 不存在或尚未生成');
      }
      while (ob_get_level() > 0) { ob_end_clean(); } // 清掉任何意外输出，保证 APK 字节干净
@@ -42,16 +121,38 @@
      header('Content-Disposition: attachment; filename="' . $name . '"');
      header('Content-Length: ' . filesize($r['out_path']));
 === apkgen/ApkGen.php ===
-@@ -80,6 +80,8 @@
+@@ -63,6 +63,15 @@
+     /** 环境自检：给界面「说明页」用 */
+     public function health()
+     {
++        // 异步出包需要的 CLI PHP 与 exec 能力探测（HTTP 大包会撞 FPM 超时）
++        $cliCandidates = array('/www/server/php/74/bin/php', '/usr/bin/php',
++            '/usr/local/bin/php', '/www/server/php/74/bin/php-cli');
++        $cli = '';
++        foreach ($cliCandidates as $c) { if (is_file($c)) { $cli = $c; break; } }
++        $out = array(); $rc = 1;
++        if (function_exists('exec')) @exec('echo QQBOX_EXEC_OK', $out, $rc);
++        $cliOut = array(); @exec('command -v php 2>/dev/null', $cliOut, $cliRc);
++        $dirOut = array(); @exec('ls /www/server/php/ 2>/dev/null | head -20', $dirOut, $dirRc);
+         return array(
+             'php'            => PHP_VERSION,
+             'openssl'        => extension_loaded('openssl'),
+@@ -80,6 +89,14 @@
              'post_max'       => ini_get('post_max_size'),
              'memory_limit'   => ini_get('memory_limit'),
              'base_count'     => count($this->store->bases()),
 +            'tv_base_count'  => count($this->store->bases('tv')),
 +            'mobile_base_count' => count($this->store->bases('mobile')),
++            'max_execution_time' => ini_get('max_execution_time'),
++            'fastcgi_finish_request' => function_exists('fastcgi_finish_request'),
++            'disable_functions' => ini_get('disable_functions'),
++            'cli_php' => $cli,
++            'exec_probe' => ($rc === 0 && in_array('QQBOX_EXEC_OK', $out)) ? 'ok' : 'fail',
++            'cli_exec' => implode('|', $cliOut), 'php_dirs' => implode('|', $dirOut),
          );
      }
  
-@@ -90,6 +92,9 @@
+@@ -90,6 +107,9 @@
          $appid = isset($p['appid']) ? trim($p['appid']) : '';
          $appkey = isset($p['appkey']) ? trim($p['appkey']) : '';
          $appname = isset($p['app_name']) ? trim($p['app_name']) : '';
@@ -61,7 +162,7 @@
          if ($endpoint === '') throw new RuntimeException('后台域名(endpoint)不能为空');
          if (!preg_match('#^https?://[A-Za-z0-9._:\-]+(/.*)?$#', $endpoint)) {
              throw new RuntimeException('后台域名格式不正确，需 http:// 或 https:// 开头');
-@@ -107,6 +112,7 @@
+@@ -107,6 +127,7 @@
              'appid'    => $appid,
              'appkey'   => $appkey,
              'app_name' => $appname !== '' ? $appname : 'avbox',
@@ -69,7 +170,7 @@
          );
      }
  
-@@ -127,11 +133,13 @@
+@@ -127,11 +148,13 @@
              throw new RuntimeException('指定的 base APK 不存在或不是 .apk 文件，请检查路径');
          }
          if ($path === '') {
@@ -85,7 +186,7 @@
          }
          $h = @file_get_contents($path, false, null, 0, 4);
          if ($h === false || substr($h, 0, 2) !== 'PK') {
-@@ -196,7 +204,8 @@
+@@ -196,7 +219,8 @@
          }
          $base = $this->resolveBase($p);
          $sig = hash('sha256', implode('|', array(
@@ -95,7 +196,7 @@
          )));
          $recent = $this->store->findRecent($sig, $window);
          if ($recent) {
-@@ -208,6 +217,7 @@
+@@ -208,6 +232,7 @@
              'appid'         => $p['appid'],
              'appkey_masked' => apkgen_mask($p['appkey']),
              'app_name'      => $p['app_name'],
@@ -227,7 +328,7 @@
  					</div>
  				</div>
  			</div>
-@@ -244,7 +258,9 @@
+@@ -244,9 +258,12 @@
  		<div class="apkgen-card">
  			<div class="card-header">部署与使用要点</div>
  			<div class="card-body">
@@ -236,9 +337,13 @@
 +   母包文件名带 _tv.apk 或以 tv_ 开头归 TV 版，其余归手机版；界面上传会自动打标记。
 +1. 为当前端上传该端 secv2 母版 APK（或直接放到 data/base/ 后在下拉框选择）。
  2. 选应用带出 APPID/APPKEY；endpoint 填<b>这份包要连的域名</b>。
- 3. 点「生成 APK」→ 下载成品 → 安装到设备/分发。
+-3. 点「生成 APK」→ 下载成品 → 安装到设备/分发。
++3. 点「生成 TV版/手机版 APK」→ 后台独立 CLI 异步出包（大包不会撞 FastCGI 超时）
++   → 页面自动轮询结果 → 下载成品 → 安装到设备/分发。
  4. 出包成功后，构建密钥已自动写入 include/secure_link.builds.json，
-@@ -258,7 +274,7 @@
+    该包启动即可与本后台握手；后台改点播/直播/公告/广告无需重新出包。
+ 5. 想给另一个域名出包：改域名再点一次，会生成独立构建（新 build_id + 新密钥），
+@@ -258,7 +275,7 @@
  
  命令行等价入口（排查用，路径含中文时建议直接改脚本内常量）：
    php extend/adm/app/apkgen/build_cli.php --base base.apk --out out.apk \
@@ -247,7 +352,7 @@
  				<div class="apkgen-foot">加密实现见 sec/crypto.php / SecVault.php / SecDex.php；签名见 V2Signer.php / ZipEdit.php / Cert.php；握手密钥见 include/secure_link.php + secure_link.builds.json。记录落盘 data/records.json。</div>
  			</div>
  		</div>
-@@ -271,6 +287,7 @@
+@@ -271,6 +288,7 @@
  	if(!$){ document.getElementById('apkgen-alert').innerHTML='<div class="apkgen-alert err">后台 jQuery 未加载</div>'; return; }
  	var API='ajax.php?act=app_apkgen_';
  	var timer=null, t0=0;
@@ -255,7 +360,7 @@
  
  	// 生成结果卡片常驻：出包前后只替换内容，避免卡片出现/隐藏造成页面跳动与大片空白
  	var RESULT_PH='<div class="apkgen-hint" style="margin:0">点击左侧「生成 APK」后，验收结果与下载按钮会显示在这里。</div>';
-@@ -295,6 +312,19 @@
+@@ -295,6 +313,19 @@
  	function fmtSize(n){ n=Number(n)||0; return (n/1048576).toFixed(2)+' MB'; }
  	function fmtTime(ts){ var d=new Date((Number(ts)||0)*1000); return d.toLocaleString('zh-CN',{hour12:false}); }
  
@@ -275,7 +380,186 @@
  	// tabs
  	$('.apkgen-tab').on('click',function(){
  		$('.apkgen-tab').removeClass('active'); $(this).addClass('active');
-@@ -303,21 +333,24 @@
+@@ -303,21 +334,24 @@
  		if($(this).data('pane')==='docs') loadHealth();
  	});
  
+-	function loadMeta(){
++	function loadMeta(keep){
+ 		$.getJSON(API+'meta',function(res){
+ 			if(res.code!==200){ alertBox('err','读取应用列表失败：'+esc(res.msg)); return; }
+-			var m=res.msg||{};
+-			$('#apk-endpoint').val(m.endpoint||'');
++			var m=res.msg||{}; META=m;
++			if(!keep) $('#apk-endpoint').val(m.endpoint||'');
+ 			var sel=$('#apk-app'); sel.find('option:gt(0)').remove();
+ 			(m.apps||[]).forEach(function(a){
+ 				$('<option/>').val(JSON.stringify(a)).text('#'+a.appid+' '+(a.name||'')).appendTo(sel);
+ 			});
++			if(!keep && (m.apps||[]).length===1){ sel.val(JSON.stringify(m.apps[0])).trigger('change'); }
++			var mine=(m.bases||[]).filter(function(b){return (b.flavor||'mobile')===FLAVOR;});
+ 			var bs=$('#apk-base'); bs.find('option:gt(0)').remove();
+-			(m.bases||[]).forEach(function(b){
++			mine.forEach(function(b){
+ 				$('<option/>').val(b.name).text(b.name+'  ('+fmtSize(b.size)+')').appendTo(bs);
+ 			});
+-			$('#apk-base-hint').text((m.bases||[]).length? '共 '+m.bases.length+' 份母包，默认用最新一份。' : '尚未上传母包；可在「母包路径模式」选「服务器绝对路径」后上传或填写。');
+-			if((m.apps||[]).length===1){ sel.val(JSON.stringify(m.apps[0])).trigger('change'); }
++			$('#apk-base-hint').text(mine.length? '当前'+flavorName(FLAVOR)+'共 '+mine.length+' 份母包，默认用最新一份。'
++				: '当前'+flavorName(FLAVOR)+'尚未上传母包；可在「母包路径模式」选「服务器绝对路径」后上传或填写。');
++			applyFlavor();
+ 		}).fail(function(){ alertBox('err','无法连接接口（app_apkgen_meta）'); });
+ 	}
+ 
+@@ -332,12 +366,12 @@
+ 	$('#apk-upload').on('click',function(){
+ 		var f=document.getElementById('apk-file');
+ 		if(!f.files||!f.files.length){ alertBox('err','请先选择 .apk 文件'); return; }
+-		var fd=new FormData(); fd.append('base_apk_file',f.files[0]);
++		var fd=new FormData(); fd.append('base_apk_file',f.files[0]); fd.append('flavor',FLAVOR);
+ 		var btn=$(this); btn.prop('disabled',true).text('上传中…');
+ 		$.ajax({url:API+'upload',type:'POST',data:fd,processData:false,contentType:false,dataType:'json',
+ 			success:function(res){
+ 				btn.prop('disabled',false).text('上传母包');
+-				if(res.code===200){ alertBox('ok','母包已保存：'+esc(res.msg.name)+' ('+fmtSize(res.msg.size)+')'); notify(true,'母包上传成功'); loadMeta(); }
++				if(res.code===200){ alertBox('ok','母包已保存：'+esc(res.msg.name)+' ('+fmtSize(res.msg.size)+')'); notify(true,'母包上传成功'); loadMeta(true); }
+ 				else { alertBox('err',esc(res.msg)); notify(false,'上传失败'); }
+ 			},
+ 			error:function(){ btn.prop('disabled',false).text('上传母包'); alertBox('err','上传请求失败（检查文件大小限制）'); }
+@@ -354,43 +388,73 @@
+ 		$('#apk-timer b').text(((Date.now()-t0)/1000).toFixed(1)); },100); }
+ 	function stopTimer(){ clearInterval(timer); $('#apk-timer b').text(((Date.now()-t0)/1000).toFixed(1)); }
+ 
++	function buildFail(msg){
++		stopTimer(); stage(0,'生成失败'); resetResult();
++		alertBox('err','<b>生成失败：</b>'+esc(msg)); notify(false,'生成失败');
++	}
++	function showResult(d,download){
++		stage(6,'完成'); $('#apk-bar').css('width','100%');
++		var okBadge='<span class="apkgen-badge g">通过</span>';
++		var kv='<dl class="apkgen-kv">'
++			+'<dt>生成端</dt><dd>'+esc(flavorName(FLAVOR))+'</dd>'
++			+'<dt>构建 ID</dt><dd><code>'+esc(d.build_id)+'</code></dd>'
++			+'<dt>签名证书摘要</dt><dd style="word-break:break-all"><code>'+esc(d.sig_digest)+'</code></dd>'
++			+'<dt>加密分片</dt><dd>'+esc(d.shards)+' 片 / 6 个载体 <span class="apkgen-badge g">'+esc(d.carriers)+'</span></dd>'
++			+'<dt>分片 dex 补丁</dt><dd>'+(d.dex_patched?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
++			+'<dt>明文泄漏扫描</dt><dd>'+(Number(d.pt_hits)===0?okBadge+'<span style="color:#8a94a6">（域名/appkey/密钥 0 命中）</span>':'<span class="apkgen-badge r">命中 '+esc(d.pt_hits)+' 处</span>')+'</dd>'
++			+'<dt>v2 签名核验</dt><dd>'+(d.v2_verified?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
++			+'<dt>成品大小</dt><dd>'+fmtSize(d.out_size)+'</dd>'
++			+'<dt>SHA-256</dt><dd style="word-break:break-all"><code>'+esc(d.out_sha256)+'</code></dd>'
++			+'<dt>签名证书</dt><dd style="word-break:break-all">'+esc(d.cert_sha256)+'</dd></dl>';
++		$('#apk-result-body').html(kv+'<a class="btn btn-success mt-3" href="'+esc(download)+'"><i class="mdi mdi-download"></i> 下载生成的 APK</a>'
++			+'<div class="apkgen-foot">成品内不含明文域名，启动时从 6 个分片还原并握手；握手失败会停在「服务器连接失败」。同一后台重复出包可直接覆盖安装。</div>');
++		notify(true,'APK 生成完成');
++	}
++	// 大包出包由独立 CLI 进程完成，这里只轮询 jobs/<job>.log 的最后一行 JSON
++	function pollBuild(job,btn){
++		var tries=0;
++		var t=setInterval(function(){
++			tries++;
++			$.getJSON(API+'status&job='+encodeURIComponent(job),function(res){
++				var s=(res.code===200&&res.msg)?res.msg:{state:'running'};
++				if(s.state==='running'){
++					stage(4,'后台出包中 · '+(tries*2)+'s');
++					if(tries>240){ clearInterval(t); btn.prop('disabled',false); buildFail('异步出包超时（>8 分钟）'); }
++					return;
++				}
++				clearInterval(t); stopTimer(); btn.prop('disabled',false);
++				if(s.state!=='ok'){ buildFail(s.error||'异步出包失败'); return; }
++				var r=s.result||{};
++				alertBox('ok','<b>生成完成</b>，耗时 '+((Date.now()-t0)/1000).toFixed(1)+' 秒。构建密钥已写入握手白名单，该包可直接安装使用。');
++				showResult({build_id:r.build_id,sig_digest:r.sig_digest,shards:r.shards,
++					carriers:r.carriers,dex_patched:r.dex_patched,pt_hits:r.pt_hits,
++					v2_verified:r.v2_verified,out_size:r.size,out_sha256:r.sha256,
++					cert_sha256:r.cert_sha256},s.download);
++			});
++		},2000);
++	}
+ 	$('#apk-build').on('click',function(){
+ 		var btn=$(this); var data={
+ 			endpoint:$.trim($('#apk-endpoint').val()), appid:$.trim($('#apk-appid').val()),
+ 			appkey:$.trim($('#apk-appkey').val()), app_name:$.trim($('#apk-appname').val()),
++			flavor:FLAVOR,
+ 			base_path:$('#apk-base').val(), base_abs:$.trim($('#apk-base-abs').val())
+ 		};
+ 		if(!data.endpoint||!data.appid||!data.appkey){ alertBox('err','后台地址 / APPID / APPKEY 必填'); return; }
+ 		alertBox('info','正在生成，请勿关闭页面…'); $('#apk-result-body').html(RESULT_BUSY);
+ 		btn.prop('disabled',true); startTimer(); stage(1,'校验参数与母包');
+-		var seq=[[2,'生成构建密钥与 66 分片'],[3,'注入 6 个载体并补丁 dex'],[4,'剥离旧签名并 v2 重签'],[5,'回读验收并注册构建']];
++		var seq=[[2,'生成构建密钥与 66 分片'],[3,'注入 6 个载体并补丁 dex']];
+ 		var i=0; var tick=setInterval(function(){ if(i<seq.length){ stage(seq[i][0],seq[i][1]); i++; } else clearInterval(tick); },450);
+-		$.ajax({url:API+'build',type:'POST',data:data,dataType:'json',timeout:300000,
++		$.ajax({url:API+'async',type:'POST',data:data,dataType:'json',timeout:60000,
+ 			success:function(res){
+-				clearInterval(tick); stopTimer(); btn.prop('disabled',false);
+-				if(res.code!==200){ stage(0,'生成失败'); resetResult(); alertBox('err','<b>生成失败：</b>'+esc(res.msg)); notify(false,'生成失败'); return; }
+-				stage(6,'完成'); $('#apk-bar').css('width','100%');
+-				var d=res.msg||{};
+-				alertBox('ok','<b>生成完成</b>'+(d.dedup?'（命中 60 秒去重，复用已有成品）':'')+'，耗时 '+((Date.now()-t0)/1000).toFixed(1)+' 秒。构建密钥已写入握手白名单，该包可直接安装使用。');
+-				var okBadge='<span class="apkgen-badge g">通过</span>';
+-				var kv='<dl class="apkgen-kv">'
+-					+'<dt>构建 ID</dt><dd><code>'+esc(d.build_id)+'</code></dd>'
+-					+'<dt>签名证书摘要</dt><dd style="word-break:break-all"><code>'+esc(d.sig_digest)+'</code></dd>'
+-					+'<dt>加密分片</dt><dd>'+esc(d.shards)+' 片 / 6 个载体 <span class="apkgen-badge g">'+esc(d.carriers)+'</span></dd>'
+-					+'<dt>分片 dex 补丁</dt><dd>'+(d.dex_patched?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
+-					+'<dt>明文泄漏扫描</dt><dd>'+(Number(d.pt_hits)===0?okBadge+'<span style="color:#8a94a6">（域名/appkey/密钥 0 命中）</span>':'<span class="apkgen-badge r">命中 '+esc(d.pt_hits)+' 处</span>')+'</dd>'
+-					+'<dt>v2 签名核验</dt><dd>'+(d.v2_verified?okBadge:'<span class="apkgen-badge r">失败</span>')+'</dd>'
+-					+'<dt>成品大小</dt><dd>'+fmtSize(d.out_size)+'</dd>'
+-					+'<dt>SHA-256</dt><dd style="word-break:break-all"><code>'+esc(d.out_sha256)+'</code></dd>'
+-					+'<dt>签名证书</dt><dd style="word-break:break-all">'+esc(d.cert_sha256)+'</dd></dl>';
+-				$('#apk-result-body').html(kv+'<a class="btn btn-success mt-3" href="'+esc(d.download)+'"><i class="mdi mdi-download"></i> 下载生成的 APK</a>'
+-					+'<div class="apkgen-foot">成品内不含明文域名，启动时从 6 个分片还原并握手；握手失败会停在「服务器连接失败」。同一后台重复出包可直接覆盖安装。</div>');
+-				notify(true,'APK 生成完成');
++				clearInterval(tick);
++				if(res.code!==200){ btn.prop('disabled',false); buildFail(res.msg); return; }
++				stage(4,'后台出包中 · 0s');
++				pollBuild(res.msg.job,btn);
+ 			},
+ 			error:function(xhr,st){
+-				clearInterval(tick); stopTimer(); btn.prop('disabled',false); stage(0,'请求失败'); resetResult();
+-				alertBox('err','<b>请求失败：</b>'+esc(st==='timeout'?'生成超时（大包建议改用服务器路径）':st));
+-				notify(false,'请求失败');
++				clearInterval(tick); btn.prop('disabled',false);
++				buildFail(st==='timeout'?'提交超时':st);
+ 			}
+ 		});
+ 	});
+@@ -398,11 +462,13 @@
+ 	function loadRecords(){
+ 		$.getJSON(API+'records',function(res){
+ 			var rows=(res.code===200&&res.msg&&res.msg.records)?res.msg.records:[];
+-			if(!rows.length){ $('#apk-records').html('<tr><td colspan="9" style="text-align:center;color:#8a94a6">暂无记录</td></tr>'); return; }
++			if(!rows.length){ $('#apk-records').html('<tr><td colspan="10" style="text-align:center;color:#8a94a6">暂无记录</td></tr>'); return; }
+ 			var h='';
+ 			rows.forEach(function(r){
+ 				var badge=r.status==='ok'?'<span class="apkgen-badge g">成功</span>':(r.status==='fail'?'<span class="apkgen-badge r">失败</span>':'<span class="apkgen-badge b">'+esc(r.status)+'</span>');
+-				h+='<tr><td>#'+esc(r.id)+'</td><td>'+esc(fmtTime(r.ts))+'</td><td>'+esc(r.app_name)+'</td>'
++				h+='<tr><td>#'+esc(r.id)+'</td><td>'+esc(fmtTime(r.ts))+'</td>'
++					+'<td><span class="apkgen-badge '+(r.flavor==='tv'?'b':'')+'">'+esc(r.flavor==='tv'?'TV版':'手机版')+'</span></td>'
++					+'<td>'+esc(r.app_name)+'</td>'
+ 					+'<td style="max-width:120px;word-break:break-all"><code>'+esc(r.build_id||'—')+'</code></td>'
+ 					+'<td style="max-width:180px;word-break:break-all">'+esc(r.endpoint)+'</td>'
+ 					+'<td style="max-width:150px;word-break:break-all">'+esc(r.base_name)+'</td>'
+@@ -421,10 +487,12 @@
+ 				pack_P_uint64:'64 位整数',pack_J_bigend:'大端 uint64（CTR 密钥流）',
+ 				sec_template:'分片 dex 模板',sec_meta:'分片段表',inc_writable:'include 可写（注册构建）',
+ 				data_writable:'data 可写',out_writable:'out 可写',base_writable:'base 可写',
+-				upload_max:'upload_max_filesize',post_max:'post_max_size',memory_limit:'memory_limit',base_count:'母包数量'};
++				upload_max:'upload_max_filesize',post_max:'post_max_size',memory_limit:'memory_limit',
++				base_count:'母包总数',tv_base_count:'TV 版母包数',mobile_base_count:'手机版母包数',
++				cli_exec:'CLI PHP（异步出包）',exec_probe:'exec 能力',max_execution_time:'max_execution_time'};
+ 			Object.keys(labels).forEach(function(k){
+ 				var v=m[k], ok;
+-				if(typeof v==='boolean') ok=v; else if(k==='base_count') ok=true; else ok=(v&&v!=='0');
++				if(typeof v==='boolean') ok=v; else if(/_count$/.test(k)) ok=true; else ok=(v&&v!=='0');
+ 				h+='<dt>'+labels[k]+'</dt><dd>'+(typeof v==='boolean'?(v?'<span class="apkgen-badge g">YES</span>':'<span class="apkgen-badge r">NO</span>'):esc(v))+'</dd>';
+ 			});
+ 			$('#apk-health').html(h);
+@@ -433,6 +501,7 @@
+ 
+ 	applyBaseMode();
+ 	resetResult();
++	applyFlavor();
+ 	loadMeta();
+ })();
+ </script>

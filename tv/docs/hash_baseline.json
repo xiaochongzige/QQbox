@@ -198,15 +198,15 @@
   {
     "name": "工具·pack_tv_source.py 源码打包",
     "kind": "executable",
-    "bytes": 18340,
-    "md5": "e0e9e35bd94aa52e1fe7bc13445f289a",
+    "bytes": 19250,
+    "md5": "c24908f29156eeb4514d9a09a606dc8a",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\pack_tv_source.py"
   },
   {
     "name": "源码·TV端APK-源码.zip 完整源码包",
     "kind": "executable",
-    "bytes": 367881,
-    "md5": "2a79410c32f3de23e8fb9b8f966d1450",
+    "bytes": 442790,
+    "md5": "6bd74e260c99f4d50a7ebe16118e75e5",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\TV端APK-源码.zip"
   },
   {
@@ -220,7 +220,7 @@
     "name": "数据·build_report.json 编译过程",
     "kind": "data",
     "bytes": 31007,
-    "md5": "4b3ab3ef164ae7116ddd5737b0446327",
+    "md5": "1595838ebdb5e7624f46d0072f86fc3b",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build_report.json"
   },
   {
@@ -261,15 +261,15 @@
   {
     "name": "数据·test_domain_result.json 域名自检结果",
     "kind": "data",
-    "bytes": 13623,
-    "md5": "21c56eb6295d705fa8971d18ca43c475",
+    "bytes": 13624,
+    "md5": "65772918026aa8ed9e4c8b6484500814",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\test_domain_result.json"
   },
   {
     "name": "数据·源码清单.json",
     "kind": "data",
-    "bytes": 15666,
-    "md5": "490dbd6fdf4b8a1dafc328a8a61f603d",
+    "bytes": 18962,
+    "md5": "10e9032af9a23464907e1bc097c0118f",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\源码清单.json"
   },
   {
