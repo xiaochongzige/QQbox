@@ -82,6 +82,9 @@ class ApkGen
             'base_count'     => count($this->store->bases()),
             'tv_base_count'  => count($this->store->bases('tv')),
             'mobile_base_count' => count($this->store->bases('mobile')),
+            'max_execution_time' => ini_get('max_execution_time'),
+            'fastcgi_finish_request' => function_exists('fastcgi_finish_request'),
+            'disable_functions' => ini_get('disable_functions'),
         );
     }
 
