@@ -1,0 +1,368 @@
+{
+  "home_texts": [
+    "未登录 · 登录后可用后台会员权限",
+    "登录",
+    "注册",
+    "我的会员",
+    "退出登录",
+    "个人中心  ▾",
+    "订阅管理",
+    "播放设置",
+    "个性设置",
+    "关于软件"
+  ],
+  "entry_hints": 0,
+  "section_names": {
+    "订阅管理": true,
+    "播放设置": true,
+    "个性设置": true,
+    "关于软件": true
+  },
+  "cards": [
+    [
+      731,
+      68,
+      1269,
+      481
+    ],
+    [
+      1293,
+      68,
+      1832,
+      481
+    ],
+    [
+      731,
+      505,
+      1269,
+      918
+    ],
+    [
+      1293,
+      505,
+      1832,
+      918
+    ]
+  ],
+  "name_bounds": {
+    "订阅管理": [
+      731,
+      68,
+      1269,
+      481
+    ],
+    "播放设置": [
+      1293,
+      68,
+      1832,
+      481
+    ],
+    "个性设置": [
+      731,
+      505,
+      1269,
+      918
+    ],
+    "关于软件": [
+      1293,
+      505,
+      1832,
+      918
+    ]
+  },
+  "left_shell": [
+    [
+      88,
+      68,
+      707,
+      918
+    ]
+  ],
+  "left_title_bounds": [
+    108,
+    826,
+    687,
+    918
+  ],
+  "bottom_row_bottoms": [
+    918,
+    918
+  ],
+  "top_row_tops": [
+    68,
+    68
+  ],
+  "aligned": true,
+  "member_rows": {
+    "登录": true,
+    "注册": true,
+    "我的会员": true,
+    "退出登录": true
+  },
+  "name_centered": {
+    "订阅管理": true,
+    "播放设置": true,
+    "个性设置": true,
+    "关于软件": true
+  },
+  "windows": {
+    "订阅管理": {
+      "opened": true,
+      "edge_tap": [
+        761,
+        274
+      ],
+      "focused_after_edge_tap": [
+        [
+          "订阅管理",
+          [
+            731,
+            68,
+            1269,
+            481
+          ]
+        ]
+      ],
+      "hit": [
+        "点播",
+        "直播",
+        "壁纸"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "订阅管理",
+        "点播",
+        "直播",
+        "壁纸"
+      ],
+      "播放参数_in_window": false,
+      "player_items": []
+    },
+    "播放设置": {
+      "opened": true,
+      "edge_tap": [
+        1323,
+        274
+      ],
+      "focused_after_edge_tap": [
+        [
+          "播放设置",
+          [
+            1293,
+            68,
+            1832,
+            481
+          ]
+        ]
+      ],
+      "hit": [
+        "播放引擎",
+        "解码设置",
+        "智能去广",
+        "渲染方式",
+        "缩放比例",
+        "字幕样式",
+        "长按倍速",
+        "弹幕设置",
+        "聚合搜索"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "播放设置",
+        "弹幕设置",
+        "聚合搜索",
+        "关闭",
+        "播放引擎",
+        "EXO",
+        "解码设置",
+        "智能去广",
+        "开",
+        "渲染方式",
+        "Surface",
+        "缩放比例",
+        "原始",
+        "字幕样式",
+        "预设",
+        "长按倍速",
+        "3",
+        "倍"
+      ],
+      "播放参数_in_window": false,
+      "player_items": [
+        "播放引擎",
+        "解码设置",
+        "智能去广",
+        "渲染方式",
+        "缩放比例",
+        "字幕样式",
+        "长按倍速"
+      ]
+    },
+    "个性设置": {
+      "opened": true,
+      "edge_tap": [
+        761,
+        711
+      ],
+      "focused_after_edge_tap": [
+        [
+          "个性设置",
+          [
+            731,
+            505,
+            1269,
+            918
+          ]
+        ]
+      ],
+      "hit": [
+        "全屏筛选",
+        "桌面图标",
+        "MDBList",
+        "无痕模式",
+        "缓存"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "个性设置",
+        "标准模式",
+        "长辈模式",
+        "全屏筛选模式：已关闭 关闭",
+        "开启后，电影/电视筛选进入全屏海报列表",
+        "桌面图标    ›",
+        "MDBList 设置",
+        "已配置  ›",
+        "海报个性设置",
+        "无痕模式",
+        "关",
+        "DoH",
+        "系统",
+        "调试日志",
+        "关",
+        "备份恢复",
+        "强制重启",
+        "缓存",
+        "4.8 MB"
+      ],
+      "播放参数_in_window": false,
+      "player_items": []
+    },
+    "关于软件": {
+      "opened": true,
+      "edge_tap": [
+        1323,
+        711
+      ],
+      "focused_after_edge_tap": [
+        [
+          "关于软件",
+          [
+            1293,
+            505,
+            1832,
+            918
+          ]
+        ]
+      ],
+      "hit": [
+        "版本"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "关于软件",
+        "版本",
+        "1.3.4-TV-v84 · 最新：查询失败"
+      ],
+      "播放参数_in_window": false,
+      "player_items": []
+    }
+  },
+  "key_logs": [
+    "12-14 16:04:27.893 24504 24504 I SecV2   : SettingSections: callbacks installed",
+    "12-14 16:04:28.011 24504 24504 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2",
+    "12-14 16:04:38.486 24504 24504 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2",
+    "12-14 16:04:54.690 24504 24504 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.SettingActivity",
+    "12-14 16:04:54.690 24504 24504 I SecV2   : SettingSections: setting panel detected, root=androidx.appcompat.widget.LinearLayoutCompat children=16",
+    "12-14 16:04:54.998 24504 24504 I SecV2   : SettingSections: section 个人中心 rows=0 keys=",
+    "12-14 16:04:54.998 24504 24504 I SecV2   : SettingSections: section 订阅管理 rows=3 keys=vod|live|wall|",
+    "12-14 16:04:54.998 24504 24504 I SecV2   : SettingSections: section 播放设置 rows=3 keys=player|danmaku|聚合搜索 |",
+    "12-14 16:04:54.998 24504 24504 I SecV2   : SettingSections: section 个性设置 rows=11 keys=uiStyle|全屏筛选模式：已关闭 开启后，电影/电视筛选进入全屏|MDBList 设置 已配置  › |classicPersonal|personal|incognito|doh|debugLog|backupRestore|restart|cache|",
+    "12-14 16:04:54.998 24504 24504 I SecV2   : SettingSections: section 关于软件 rows=1 keys=version|",
+    "12-14 16:04:54.999 24504 24504 I SecV2   : SettingSections: rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-align, entry=name-only, windows=4, player_host=SettingPlayerActivity, parked_rows=18",
+    "12-14 16:04:55.002 24504 24504 I SecV2   : SettingSections: right column aligned to member card, height=850",
+    "12-14 16:05:02.431 24504 24504 I SecV2   : SettingSections: window opened, section=订阅管理, rows=3",
+    "12-14 16:05:05.116 24504 24504 I SecV2   : SettingSections: window closed, section=订阅管理, rows=3",
+    "12-14 16:05:10.541 24504 24504 I SecV2   : SettingSections: window opened, section=播放设置, host=com.fongmi.android.tv.ui.activity.SettingPlayerActivity, native_rows=9",
+    "12-14 16:05:10.772 24504 24504 I SecV2   : SettingSections: host rows attached, section=播放设置, count=2",
+    "12-14 16:05:10.772 24504 24504 I SecV2   : SettingSections: player host mounted, native_rows=9, injected_rows=2, section=播放设置",
+    "12-14 16:05:13.269 24504 24504 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.SettingActivity",
+    "12-14 16:05:18.711 24504 24504 I SecV2   : SettingSections: window opened, section=个性设置, rows=11",
+    "12-14 16:05:24.458 24504 24504 I SecV2   : SettingSections: window closed, section=个性设置, rows=11",
+    "12-14 16:05:29.917 24504 24504 I SecV2   : SettingSections: window opened, section=关于软件, rows=1",
+    "12-14 16:05:32.637 24504 24504 I SecV2   : SettingSections: window closed, section=关于软件, rows=1"
+  ],
+  "fatal": [],
+  "player_scroll": {
+    "top_texts": [
+      "播放设置",
+      "弹幕设置",
+      "聚合搜索",
+      "关闭",
+      "播放引擎",
+      "EXO",
+      "解码设置",
+      "智能去广",
+      "开",
+      "渲染方式",
+      "Surface",
+      "缩放比例",
+      "原始",
+      "字幕样式",
+      "预设",
+      "长按倍速",
+      "3",
+      "倍"
+    ],
+    "bottom_texts": [
+      "渲染方式",
+      "Surface",
+      "缩放比例",
+      "原始",
+      "字幕样式",
+      "预设",
+      "长按倍速",
+      "3",
+      "倍",
+      "自动换源",
+      "开",
+      "提前切集",
+      "关",
+      "本次播放进度",
+      "关",
+      "播放按钮",
+      "接口按钮",
+      "播放按键"
+    ],
+    "player_items_visible": [
+      "播放引擎",
+      "解码设置",
+      "智能去广",
+      "渲染方式",
+      "缩放比例",
+      "字幕样式",
+      "长按倍速",
+      "自动换源",
+      "提前切集"
+    ],
+    "player_items_missing": [],
+    "danmaku_search_visible": [
+      "弹幕设置",
+      "聚合搜索"
+    ],
+    "播放参数_entry_removed": true
+  }
+}

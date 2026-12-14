@@ -6,6 +6,7 @@ import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -34,21 +35,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 设置界面改版：五个板块 + 去除自定义输入。
+ * 设置界面改版：五个板块 + 去除自定义输入 + 四卡入口 + 播放参数平铺。
  *
- * 不改 dex 字节码、不改二进制 AXML、不改 PHP。通过
+ * 不改 dex 字节码（除注入层自身）、不改二进制 AXML、不改 PHP。通过
  * Application.ActivityLifecycleCallbacks 在设置页 onResume 之后对已加载的
  * View 树做原地重组：把原有条目行 detach 后重新 attach 到新的板块容器，
  * View 对象本身不变，原有 OnClickListener / 开关状态 / 焦点行为全部保留。
  *
- * 板块名一律不带序号：个人中心 / 订阅管理 / 播放设置 / 个性设置 / 关于软件。
- *
- * 时序：设置页动态条目（聚合搜索、全屏筛选、桌面图标等）由代码在 onCreate
- * 里 addView，故重组放在 root.post() 里等一帧，确保拿到完整 View 树。
+ * v1.5：
+ *  - 右侧 2x2 入口卡拉到与左侧个人中心大卡同一底边（post 测高后对齐）；
+ *  - 四个入口卡只显示板块名并居中，整块可点（去掉进入提示与底部标题条）；
+ *  - 播放参数不再作为二级入口：直接进入原生 SettingPlayerActivity，把
+ *    弹幕设置 / 聚合搜索两行注入其容器，与原生 9 项功能同级平铺。
  */
 public final class SettingSections implements Application.ActivityLifecycleCallbacks {
 
-    private static final String TAG_ROOT = "tvsec_sections_v3";
+    private static final String TAG_ROOT = "tvsec_sections_v4";
+    private static final String TAG_HOST = "tvsec_player_host_v1";
+    private static final String PLAYER_HOST =
+            "com.fongmi.android.tv.ui.activity.SettingPlayerActivity";
     private static final String[] NAMES = {
             "个人中心", "订阅管理", "播放设置", "个性设置", "关于软件"
     };
@@ -57,7 +62,6 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     private static final int BG_PAGE = 0xFF3C5069;
     private static final int BG_CARD = 0xFF2F4258;
     private static final int BG_TITLE = 0xFF22303F;
-    private static final int BG_ENTRY = 0xFF364C64;
     private static final int TXT_MAIN = 0xFFDCE9FF;
     private static final int TXT_SUB = 0xFFAFC2D8;
 
@@ -93,6 +97,12 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     }
 
     @Override public void onActivityResumed(final Activity a) {
+        // 播放参数原生页被复用为「播放设置」窗口：在它自己的 Activity 里注入另外两行，
+        // 9 项原生功能不需要重实现，View 与监听器全由原生代码持有。
+        if (PLAYER_HOST.equals(a.getClass().getName())) {
+            onPlayerHostResumed(a);
+            return;
+        }
         try {
             final int vodId = a.getResources().getIdentifier("vod", "id", a.getPackageName());
             if (vodId == 0) return;
@@ -110,6 +120,75 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         } catch (Throwable t) {
             SecLog.w("SettingSections", "install: " + t.getClass().getSimpleName() + " " + t.getMessage());
         }
+    }
+
+    /** 播放参数原生页：onResume 后等一帧再改 View 树，避开 onCreate 的动态初始化 */
+    private static void onPlayerHostResumed(final Activity a) {
+        final View decor = a.getWindow().getDecorView();
+        decor.postDelayed(new Runnable() {
+            @Override public void run() {
+                try { mountPlayerHost(a, decor); }
+                catch (Throwable t) {
+                    SecLog.e("SettingSections", "mountPlayerHost: " + t.getClass().getSimpleName()
+                            + " " + t.getMessage());
+                }
+            }
+        }, 200);
+    }
+
+    private static void mountPlayerHost(Activity a, View decor) {
+        ViewGroup list = findPlayerHostList(decor);
+        if (list == null) {
+            SecLog.w("SettingSections", "player host list not located");
+            return;
+        }
+        if (TAG_HOST.equals(list.getTag())) return;
+        list.setTag(TAG_HOST);
+        decor.setBackgroundColor(BG_PAGE);
+
+        // 与其它三个窗口一致的标题，插在原生 9 行之上
+        TextView title = new TextView(a);
+        title.setText(NAMES[2]);
+        title.setTextColor(TXT_MAIN);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
+        title.setGravity(Gravity.CENTER);
+        list.addView(title, 0);                       // 让容器生成自己的默认 LayoutParams
+        ViewGroup.MarginLayoutParams tlp = (ViewGroup.MarginLayoutParams) title.getLayoutParams();
+        tlp.topMargin = dp(a, 6);
+        tlp.bottomMargin = dp(a, 12);
+        title.setLayoutParams(tlp);
+
+        SectionWindow w = findWindow(NAMES[2]);
+        int injected = w == null ? 0 : w.attachHostRows(a, list, 1);
+        SecLog.i("SettingSections", "player host mounted, native_rows=9, injected_rows="
+                + injected + ", section=" + NAMES[2]);
+    }
+
+    /** ScrollView 下第一个 >=9 个子行的纵向容器，即播放参数原生页的内容根 */
+    private static ViewGroup findPlayerHostList(View v) {
+        if (!(v instanceof ViewGroup)) return null;
+        ViewGroup g = (ViewGroup) v;
+        ViewParent p = g.getParent();
+        String pn = p == null ? "" : p.getClass().getName();
+        if (g.getChildCount() >= 9
+                && (pn.endsWith("ScrollView") || pn.endsWith("NestedScrollView"))
+                && (g instanceof LinearLayout || g.getClass().getName().endsWith("LinearLayoutCompat"))) {
+            return g;
+        }
+        for (int i = 0; i < g.getChildCount(); i++) {
+            ViewGroup r = findPlayerHostList(g.getChildAt(i));
+            if (r != null) return r;
+        }
+        return null;
+    }
+
+    private static SectionWindow findWindow(String name) {
+        synchronized (WINDOWS) {
+            for (SectionWindow w : WINDOWS) {
+                if (w != null && name.equals(w.name)) return w;
+            }
+        }
+        return null;
     }
 
     private static void probe(final Activity a, View decor, int vodId) {
@@ -156,6 +235,12 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     }
 
     private static void rebuild(Activity a, ViewGroup root) {
+        // 0 设置页重建时先收掉上一轮的窗口引用，避免 WINDOWS 里堆积失效对象
+        synchronized (WINDOWS) {
+            for (SectionWindow w : WINDOWS) if (w != null) w.close();
+            WINDOWS.clear();
+        }
+
         // 1 快照全部直接子行，再逐个 detach
         List<View> rows = new ArrayList<View>();
         for (int i = 0; i < root.getChildCount(); i++) rows.add(root.getChildAt(i));
@@ -195,9 +280,7 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
                     + groups.get(i).size() + " keys=" + sb);
         }
 
-        // 5 参考布局：左侧个人中心大卡不动；右侧 2×2 四卡只放板块入口。
-        //   四个框内不出现任何参数条目，条目行统一停放在 SectionWindow 的暂存列表里，
-        //   点开入口/标题条后才在新窗口 attach，View 对象与监听器/开关状态全部保留。
+        // 5 参考布局：左侧个人中心大卡不动；右侧 2×2 四卡只放板块名。
         root.setBackgroundColor(BG_PAGE);
 
         LinearLayout grid = new LinearLayout(a);
@@ -234,79 +317,113 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         col.setOrientation(LinearLayout.VERTICAL);
         LinearLayout r1 = new LinearLayout(a); r1.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout r2 = new LinearLayout(a); r2.setOrientation(LinearLayout.HORIZONTAL);
-        // 四个橙框等高等宽，严格对应参考图 2×2 网格
+        // 四个卡等高等宽；行高由 col 的 weight 平分，col 高度在 post 里对齐左卡底边
         addToRow(a, r1, cards[1], false);
         addToRow(a, r1, cards[2], true);
         addToRow(a, r2, cards[3], false);
         addToRow(a, r2, cards[4], true);
         col.addView(r1, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         LinearLayout.LayoutParams rowLp2 = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
         rowLp2.topMargin = dp(a, 12);
         col.addView(r2, rowLp2);
 
         // 36:64 对应参考图左大卡与右列宽度比。
-        // 左卡按内容测高（WRAP_CONTENT），不强行对齐右列高度：
-        // 之前 MATCH_PARENT + post 对齐会把头像/四行/标题条裁掉「退出登录」。
-        grid.addView(cards[0].shell,
+        // 左卡按内容测高（WRAP_CONTENT），右列在布局完成后被拉到与左卡同一底边；
+        // 只改右列高度，左卡不会被父容器裁掉「退出登录」。
+        final LinearLayout left = cards[0].shell;
+        final LinearLayout right = col;
+        grid.addView(left,
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 36f));
         LinearLayout.LayoutParams colLp =
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 64f);
         colLp.leftMargin = dp(a, 12);
-        grid.addView(col, colLp);
+        grid.addView(right, colLp);
+        grid.post(new Runnable() {
+            @Override public void run() {
+                int h = left.getMeasuredHeight();
+                if (h <= 0) return;
+                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) right.getLayoutParams();
+                if (lp.height == h) return;
+                lp.height = h;
+                right.setLayoutParams(lp);
+                SecLog.i("SettingSections", "right column aligned to member card, height=" + h);
+            }
+        });
         SecLog.i("SettingSections", "rebuilt 5 sections, rows=" + flat.size()
-                + ", input_disabled=3, member_rows=4, layout=card-entry, windows=4"
-                + ", parked_rows=" + (flat.size() - groups.get(0).size()));
+                + ", input_disabled=3, member_rows=4, layout=card-align, entry=name-only"
+                + ", windows=4, player_host=SettingPlayerActivity, parked_rows="
+                + (flat.size() - groups.get(0).size()));
     }
 
-    /** 橙框内的板块入口：只显示板块名与进入提示，不显示任何参数条目 */
+    /**
+     * 卡内只保留板块名，横向纵向都居中；TextView 铺满整张卡，
+     * 点击范围就是整个版块（TV 端 touch 分发在 TextView 上最稳，
+     * ViewGroup 的 clickable 外壳在部分机型收不到 ACTION_UP）。
+     */
     private static View entryView(Activity a, String name, View.OnClickListener open) {
-        LinearLayout box = new LinearLayout(a);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER);
-        box.setBackgroundDrawable(roundRect(BG_ENTRY, dp(a, 8)));
-        box.setFocusable(true);
-        box.setFocusableInTouchMode(true);
-        box.setClickable(true);
-        box.setOnClickListener(open);
-
         TextView t = new TextView(a);
         t.setText(name);
         t.setTextColor(TXT_MAIN);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         t.setGravity(Gravity.CENTER);
-        box.addView(t, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        TextView s = new TextView(a);
-        s.setText("点击进入设置");
-        s.setTextColor(TXT_SUB);
-        s.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        s.setGravity(Gravity.CENTER);
-        s.setPadding(0, dp(a, 8), 0, 0);
-        box.addView(s, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        box.setLayoutParams(new LinearLayout.LayoutParams(
+        t.setFocusable(true);
+        t.setFocusableInTouchMode(true);
+        t.setClickable(true);
+        t.setOnClickListener(open);
+        t.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
-        return box;
+        return t;
     }
 
     /**
-     * 参数设定新窗口：全屏 Dialog，展示该板块原有条目行。
+     * 参数设定窗口：普通板块是全屏 Dialog；播放设置直接复用原生
+     * SettingPlayerActivity 作为宿主，9 项原生播放参数与注入的两行同级平铺。
      * 关闭时把行从窗口容器 detach 回暂存状态，保证可重复进入且不会「View 已有 parent」。
      */
     static final class SectionWindow {
         private final Activity a;
         private final String name;
         private final List<View> rows;
+        private final boolean playerHost;
         private Dialog dialog;
         private LinearLayout list;
+        private Activity host;
+        private ViewGroup hostList;
+        private final List<View> mounted = new ArrayList<View>();
 
         SectionWindow(Activity a, String name, List<View> rows) {
             this.a = a; this.name = name; this.rows = rows;
+            this.playerHost = NAMES[2].equals(name);
         }
 
         void open() {
+            if (playerHost) { openPlayerHost(); return; }
+            openDialog();
+        }
+
+        /** 播放设置：原生页 9 项功能不做任何重实现，只把另外两行注入同一容器 */
+        private void openPlayerHost() {
+            if (a.isFinishing()) return;
+            if (host != null && !host.isFinishing()) {
+                SecLog.i("SettingSections", "player host already running, section=" + name);
+                return;
+            }
+            try {
+                Class<?> c = Class.forName(PLAYER_HOST);
+                a.startActivity(new Intent(a, c));
+                SecLog.i("SettingSections", "window opened, section=" + name
+                        + ", host=" + PLAYER_HOST + ", native_rows=9");
+            } catch (Throwable t) {
+                // 上游改名时退化为普通 Dialog，保证弹幕设置/聚合搜索仍可进入
+                SecLog.w("SettingSections", "player host unavailable: "
+                        + t.getClass().getSimpleName() + ", fallback dialog");
+                openDialog();
+            }
+        }
+
+        private void openDialog() {
             if (dialog != null && dialog.isShowing()) return;
             if (a.isFinishing()) return;
             Dialog d = new Dialog(a);
@@ -364,12 +481,48 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
             SecLog.i("SettingSections", "window opened, section=" + name + ", rows=" + rows.size());
         }
 
+        /** 把弹幕设置 / 聚合搜索注入宿主容器，跳过「播放参数」二级入口行 */
+        int attachHostRows(Activity hostAct, ViewGroup container, int index) {
+            this.host = hostAct;
+            this.hostList = container;
+            mounted.clear();
+            int i = index;
+            for (View r : rows) {
+                if ("player".equals(keyOf(a, r))) continue;
+                ViewGroup old = (ViewGroup) r.getParent();
+                if (old != null) old.removeView(r);
+                container.addView(r, i++);   // 由 LinearLayoutCompat 自己生成 LayoutParams
+                ViewGroup.MarginLayoutParams lp =
+                        (ViewGroup.MarginLayoutParams) r.getLayoutParams();
+                lp.topMargin = dp(a, 4);
+                r.setLayoutParams(lp);
+                mounted.add(r);
+            }
+            SecLog.i("SettingSections", "host rows attached, section=" + name
+                    + ", count=" + mounted.size());
+            return mounted.size();
+        }
+
+        void detachHostRows() {
+            if (hostList != null) {
+                for (View r : mounted) hostList.removeView(r);
+            }
+            mounted.clear();
+            hostList = null;
+            host = null;
+        }
+
         void close() {
+            if (playerHost) {
+                if (host != null && !host.isFinishing()) host.finish();
+                detachHostRows();
+                return;
+            }
             if (dialog != null && dialog.isShowing()) dialog.dismiss();
         }
     }
 
-    /** 卡片：圆角外框 + 内容区 + 底部深色标题条（入口卡点击进新窗口，个人中心保持原折叠） */
+    /** 卡片：圆角外框 + 内容区；入口卡整块可点，个人中心保留底部标题条折叠 */
     static final class Card {
         LinearLayout shell;
         LinearLayout body;
@@ -382,22 +535,26 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         c.shell.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = roundRect(BG_CARD, dp(a, 12));
         c.shell.setBackgroundDrawable(bg);
-        c.shell.setPadding(dp(a, 10), dp(a, 10), dp(a, 10), 0);
+        // 入口卡四边不留 padding：名称 TextView 直接铺满整张卡，点击范围=整个版块
+        c.shell.setPadding(dp(a, 10), dp(a, 10), dp(a, 10), w != null ? dp(a, 10) : 0);
+        if (w != null) c.shell.setPadding(0, 0, 0, 0);
 
         c.body = new LinearLayout(a);
         c.body.setOrientation(LinearLayout.VERTICAL);
         c.body.setVisibility(View.VISIBLE);
-        // 入口卡内容区用 weight 吃满剩余高度；个人中心卡按内容测，保持左侧大卡原样
         if (w != null) {
+            // 入口卡内容区吃满整块高度，板块名由 TextView 在 MATCH_PARENT 里居中并可点
             c.shell.addView(c.body, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-        } else {
-            c.shell.addView(c.body, new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+            c.title = null;
+            return c;
         }
+        // 个人中心卡按内容测，保持左侧大卡原样
+        c.shell.addView(c.body, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         final TextView t = new TextView(a);
-        t.setText(name + (w != null ? "  ▸" : "  ▾"));
+        t.setText(name + "  ▾");
         t.setTextColor(TXT_MAIN);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
         t.setGravity(Gravity.CENTER);
@@ -417,7 +574,6 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         final String base = name;
         t.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                if (w != null) { w.open(); return; }
                 boolean open = body.getVisibility() == View.VISIBLE;
                 body.setVisibility(open ? View.GONE : View.VISIBLE);
                 t.setText(base + (open ? "  ▸" : "  ▾"));
@@ -428,7 +584,8 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     }
 
     private static void addToRow(Activity a, LinearLayout row, Card c, boolean gap) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(a, 150), 1f);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
         if (gap) lp.leftMargin = dp(a, 12);
         row.addView(c.shell, lp);
     }
@@ -752,6 +909,12 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     @Override public void onActivityStopped(Activity a) {}
     @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
     @Override public void onActivityDestroyed(Activity a) {
+        if (PLAYER_HOST.equals(a.getClass().getName())) {
+            // 宿主销毁时把注入的两行 detach 回暂存；设置页还在，WINDOWS 不能清
+            SectionWindow w = findWindow(NAMES[2]);
+            if (w != null) w.detachHostRows();
+            return;
+        }
         // 新窗口依附于设置页 Activity，页面销毁时统一关闭，避免 WindowLeaked
         synchronized (WINDOWS) {
             for (SectionWindow w : WINDOWS) {

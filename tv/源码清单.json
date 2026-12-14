@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-14 15:32:28",
+  "generated": "2026-12-14 16:09:21",
   "zip": "TV端APK-源码.zip",
-  "zip_bytes": 317927,
-  "zip_sha256": "a99bc044b1a9ac372470b61072de69a9861241d4b5d3995ab548b4a17dcda57b",
+  "zip_bytes": 367881,
+  "zip_sha256": "9ad52c3e42b09ff3c52a76fcf3279cc1b29dab64ff5702c298d58b5f526c6a9e",
   "apk": {
     "bytes": 36574381,
-    "md5": "4f5b9ce64a377f878bd7e2cd3881fe5c",
-    "sha256": "bbee2f5076b9e0d52e34c668713f1ca6d7395b93bbaa640e9bb132ffa0a2424e",
+    "md5": "6836604a6baba5489c85436555d9e049",
+    "sha256": "5ea04b136dc3c5fe4bb86b048443e84b637f29bcc73226fd206ec7a15f29ee6f",
     "entries": 1682,
     "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
     "version": "1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核"
   },
-  "build_report_sha256": "0f089cef187255f218f3e71ada8f2f0ceeb88b52aec40ce78555e1cbbfba0d4f",
-  "file_count": 80,
+  "build_report_sha256": "4c875492b33d10468cda0c27217a016c02114b4fe2961b4963c4269366b317b9",
+  "file_count": 85,
   "files": [
     {
       "path": "README-源码说明与重建.md",
-      "bytes": 9863,
-      "sha256": "784a6276c5cae1649fb24798ec877b23dbd85e0fae369b9bb69c27bf765e8500"
+      "bytes": 10379,
+      "sha256": "74192d9b8b175915859baf1f5464c3949af4acf0ec858fe5b0346e150604ddac"
     },
     {
       "path": "build-inputs/BASELINE.md",
@@ -66,8 +66,8 @@
     },
     {
       "path": "docs/build_report.json",
-      "bytes": 30618,
-      "sha256": "0f089cef187255f218f3e71ada8f2f0ceeb88b52aec40ce78555e1cbbfba0d4f"
+      "bytes": 31007,
+      "sha256": "4c875492b33d10468cda0c27217a016c02114b4fe2961b4963c4269366b317b9"
     },
     {
       "path": "docs/evidence/device_probe.json",
@@ -100,9 +100,24 @@
       "sha256": "d373e30274bc4116226f00863c7f251346acbfb1643f6c277586eda4fd9014da"
     },
     {
+      "path": "docs/evidence/logcat_v15_final.txt",
+      "bytes": 297269,
+      "sha256": "0a7b5c51ae65d9e5872e0833f32e3ccad334e5389e56c8938a93ce50c098b181"
+    },
+    {
       "path": "docs/evidence/个人中心会员链路-真机抽验.json",
       "bytes": 1561,
       "sha256": "2874eafc3dd46f73e7aa908ea2de35f0e334538c88884f2b6c269652c5bf9a1f"
+    },
+    {
+      "path": "docs/evidence/播放参数平铺-真机抽验.json",
+      "bytes": 1060,
+      "sha256": "855b0436b688d83ba212f808c5d23d14e9518f59c70b30c448f2b7804d2d4fd9"
+    },
+    {
+      "path": "docs/evidence/设置界面v15-真机抽验.json",
+      "bytes": 9429,
+      "sha256": "af4b7f9b0b02c4e26445fedc252598de1d31f2aca0ef452916864a4ec27b9f1a"
     },
     {
       "path": "docs/evidence/设置界面入口窗口化-真机抽验.json",
@@ -122,17 +137,17 @@
     {
       "path": "docs/hash_baseline.json",
       "bytes": 16722,
-      "sha256": "31137b061d705185b44882324b615c1773e882981530f481e262ceca0f62f6d1"
+      "sha256": "4b96e9e09e26409b8147430ef1f168c932ebeba6901528189fe4db5f26af5c94"
     },
     {
       "path": "docs/manifest.json",
       "bytes": 20321,
-      "sha256": "5f9069f45712cbc18c2af283506b6301ea9ae5225afff2bafdb8a4d532b1ddff"
+      "sha256": "653a35fad3b58dfed25455d7dcf0eda11d862d697b698b63b1e2f029bca5dfaf"
     },
     {
       "path": "docs/test_domain_result.json",
       "bytes": 13623,
-      "sha256": "ca56b11d40ab6267f461dedf09291639306131ac8b7662aadd42061936575e16"
+      "sha256": "6fed38cdfe14ad32791383d67cf27fa762b4ab01ed34748c01ce263be18ff748"
     },
     {
       "path": "docs/version_matrix.json",
@@ -141,13 +156,13 @@
     },
     {
       "path": "docs/对接方案-后端零改动.md",
-      "bytes": 35722,
-      "sha256": "b6a65e90b2b362d55d623030ad9f63506ccbbfadc0b9fd3deadfba1b4965acc2"
+      "bytes": 39088,
+      "sha256": "43d49b849a8ce831ff2c26d6eb67b00c36b09428080c97a8e8ad0b3eadc9d093"
     },
     {
       "path": "docs/验收报告.md",
-      "bytes": 7020,
-      "sha256": "fa82f334b9719e320eaf826d269e77a8507a8a49fb3bf4ee14128ccc5ea5bac4"
+      "bytes": 7002,
+      "sha256": "a969059cf17d0a209505c85f46499f04361a3b14f69cb71671d95d9352f8921a"
     },
     {
       "path": "src/tvsec/BackendIni.java",
@@ -201,8 +216,8 @@
     },
     {
       "path": "src/tvsec/SettingSections.java",
-      "bytes": 35759,
-      "sha256": "e5bed4f99898d0c82196ad3a1c7c3cca996e4e0ff821d795cb3909694bd8d543"
+      "bytes": 42805,
+      "sha256": "d185991e85e339caf92291c5cb49fa8c38ed672e51e33cbdaae1a49ecf073554"
     },
     {
       "path": "src/tvsec/ShardLoader.java",
@@ -326,8 +341,8 @@
     },
     {
       "path": "tools/pack_tv_source.py",
-      "bytes": 17793,
-      "sha256": "21b95446d8571f00fce6a06822d36fe71bb0bff293b607826e64fb100ec1eb73"
+      "bytes": 18340,
+      "sha256": "5d0ff044443a716ec3fed4a6dcf5d2ebb3ea0f01d3c6aab929ef68ed35c5be8a"
     },
     {
       "path": "tools/secv2_probe.py",
@@ -343,6 +358,16 @@
       "path": "tools/tv_patch.py",
       "bytes": 8706,
       "sha256": "0038ec097484eb87afa834989c01c5a8e3bbbc257884a1034b2a97c91face4c5"
+    },
+    {
+      "path": "tools/v15_player_scroll.py",
+      "bytes": 1729,
+      "sha256": "e0d89332abb9701c930a2ced59da7cef5dee877acd4220fde06e9a109afebab8"
+    },
+    {
+      "path": "tools/v15_verify.py",
+      "bytes": 8857,
+      "sha256": "80f7154d9609cb641698e5377bfd9979f1597602386fadfa6a4b3edb985dfb71"
     },
     {
       "path": "tools/verify_sections.py",
