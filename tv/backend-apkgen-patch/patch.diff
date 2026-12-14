@@ -1,0 +1,281 @@
+=== api/apkgen.php ===
+@@ -56,6 +56,10 @@
+         'endpoint' => apkgen_current_endpoint(),
+         'apps'     => $apps,
+         'bases'    => $g->store()->bases(),
++        'flavor_counts' => array(
++            'mobile' => count($g->store()->bases('mobile')),
++            'tv'     => count($g->store()->bases('tv')),
++        ),
+         'health'   => $g->health(),
+     ));
+ }
+@@ -81,8 +85,10 @@
+     // 快速校验是 zip：读前 4 字节
+     $h = @file_get_contents($f['tmp_name'], false, null, 0, 4);
+     if ($h === false || substr($h, 0, 2) != 'PK') json(201, '文件不是合法 APK(zip)');
++    // 上传时按界面当前「生成端」落标记，母包才会被对应端的下拉框选中
++    $flavor = (isset($_POST['flavor']) && strtolower(trim($_POST['flavor'])) === 'tv') ? 'tv' : 'mobile';
+     try {
+-        $r = apkgen_obj()->store()->saveBase($f['tmp_name'], $f['name']);
++        $r = apkgen_obj()->store()->saveBase($f['tmp_name'], $f['name'], $flavor);
+         json(200, $r);
+     } catch (Exception $e) {
+         json(201, $e->getMessage());
+@@ -98,6 +104,7 @@
+             'appid'    => isset($_POST['appid']) ? $_POST['appid'] : '',
+             'appkey'   => isset($_POST['appkey']) ? $_POST['appkey'] : '',
+             'app_name' => isset($_POST['app_name']) ? $_POST['app_name'] : '',
++            'flavor'   => isset($_POST['flavor']) ? $_POST['flavor'] : 'mobile',
+             'base_path'=> isset($_POST['base_path']) ? $_POST['base_path'] : '',
+             'base_abs' => isset($_POST['base_abs']) ? $_POST['base_abs'] : '',
+         ));
+@@ -149,7 +156,9 @@
+         json(404, 'APK 不存在或尚未生成');
+     }
+     while (ob_get_level() > 0) { ob_end_clean(); } // 清掉任何意外输出，保证 APK 字节干净
+-    $name = 'AVBox_' . preg_replace('/[^A-Za-z0-9_-]/', '_', $r['app_name']) . '_' . $id . '.apk';
++    $isTv = isset($r['flavor']) && $r['flavor'] === 'tv';
++    $name = ($isTv ? 'CatTV_TV_' : 'AVBox_')
++        . preg_replace('/[^A-Za-z0-9_-]/', '_', $r['app_name']) . '_' . $id . '.apk';
+     header('Content-Type: application/vnd.android.package-archive');
+     header('Content-Disposition: attachment; filename="' . $name . '"');
+     header('Content-Length: ' . filesize($r['out_path']));
+=== apkgen/ApkGen.php ===
+@@ -80,6 +80,8 @@
+             'post_max'       => ini_get('post_max_size'),
+             'memory_limit'   => ini_get('memory_limit'),
+             'base_count'     => count($this->store->bases()),
++            'tv_base_count'  => count($this->store->bases('tv')),
++            'mobile_base_count' => count($this->store->bases('mobile')),
+         );
+     }
+ 
+@@ -90,6 +92,9 @@
+         $appid = isset($p['appid']) ? trim($p['appid']) : '';
+         $appkey = isset($p['appkey']) ? trim($p['appkey']) : '';
+         $appname = isset($p['app_name']) ? trim($p['app_name']) : '';
++        // 端类型白名单：缺省 mobile，保证旧调用（界面/CLI/第三方）行为完全不变
++        $flavor = isset($p['flavor']) ? strtolower(trim($p['flavor'])) : 'mobile';
++        if ($flavor !== 'tv' && $flavor !== 'mobile') $flavor = 'mobile';
+         if ($endpoint === '') throw new RuntimeException('后台域名(endpoint)不能为空');
+         if (!preg_match('#^https?://[A-Za-z0-9._:\-]+(/.*)?$#', $endpoint)) {
+             throw new RuntimeException('后台域名格式不正确，需 http:// 或 https:// 开头');
+@@ -107,6 +112,7 @@
+             'appid'    => $appid,
+             'appkey'   => $appkey,
+             'app_name' => $appname !== '' ? $appname : 'avbox',
++            'flavor'   => $flavor,
+         );
+     }
+ 
+@@ -127,11 +133,13 @@
+             throw new RuntimeException('指定的 base APK 不存在或不是 .apk 文件，请检查路径');
+         }
+         if ($path === '') {
+-            $bases = $this->store->bases();
++            // 只在同端母包里选最新一份，TV 版绝不误用手机版母包（反之亦然）
++            $bases = $this->store->bases(isset($p['flavor']) ? $p['flavor'] : '');
+             if (count($bases) > 0) $path = $bases[0]['path'];
+         }
+         if ($path === '' || !is_file($path)) {
+-            throw new RuntimeException('未找到 base APK，请先上传母包或填写服务器路径');
++            $tip = (isset($p['flavor']) && $p['flavor'] === 'tv') ? 'TV 版' : '手机版';
++            throw new RuntimeException('未找到 ' . $tip . ' base APK，请先上传该端母包或填写服务器路径');
+         }
+         $h = @file_get_contents($path, false, null, 0, 4);
+         if ($h === false || substr($h, 0, 2) !== 'PK') {
+@@ -196,7 +204,8 @@
+         }
+         $base = $this->resolveBase($p);
+         $sig = hash('sha256', implode('|', array(
+-            $p['endpoint'], $p['appid'], $p['appkey'], $p['app_name'], $base['sha256'],
++            $p['endpoint'], $p['appid'], $p['appkey'], $p['app_name'],
++            isset($p['flavor']) ? $p['flavor'] : 'mobile', $base['sha256'],
+         )));
+         $recent = $this->store->findRecent($sig, $window);
+         if ($recent) {
+@@ -208,6 +217,7 @@
+             'appid'         => $p['appid'],
+             'appkey_masked' => apkgen_mask($p['appkey']),
+             'app_name'      => $p['app_name'],
++            'flavor'        => isset($p['flavor']) ? $p['flavor'] : 'mobile',
+             'base_name'     => $base['name'],
+             'base_sha256'   => $base['sha256'],
+             'sig'           => $sig,
+=== apkgen/Store.php ===
+@@ -146,26 +146,41 @@
+         return null;
+     }
+ 
+-    /** 保存上传的 base APK，返回绝对路径；同名内容去重 */
+-    public function saveBase($tmpFile, $origName)
++    /** 端类型识别：文件名带 _tv / tv_ 的母包归 TV 版，其余归手机版 */
++    public static function flavorOf($name)
++    {
++        $n = strtolower(basename($name));
++        return (strpos($n, '_tv.apk') !== false || strpos($n, 'tv_') === 0) ? 'tv' : 'mobile';
++    }
++
++    /** 保存上传的 base APK，返回绝对路径；同名内容去重。$flavor=tv 时强制落 _tv 标记 */
++    public function saveBase($tmpFile, $origName, $flavor = 'mobile')
+     {
+         $sha = hash_file('sha256', $tmpFile);
+         $safe = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($origName));
+         if ($safe === '' || $safe === '.') $safe = 'base.apk';
++        if ($flavor === 'tv' && self::flavorOf($safe) !== 'tv') {
++            $safe = preg_replace('/\.apk$/i', '', $safe) . '_tv.apk';
++        }
+         $dst = $this->baseDir() . '/' . substr($sha, 0, 12) . '_' . $safe;
+         if (!is_file($dst)) {
+             if (!@move_uploaded_file($tmpFile, $dst) && !@rename($tmpFile, $dst)) {
+                 throw new RuntimeException('保存 base APK 失败（检查 data/base 写权限）');
+             }
+         }
+-        return array('path' => $dst, 'sha256' => $sha, 'name' => $safe, 'size' => filesize($dst));
++        return array('path' => $dst, 'sha256' => $sha, 'name' => $safe,
++                     'size' => filesize($dst), 'flavor' => self::flavorOf($safe));
+     }
+ 
+-    public function bases()
++    /** $flavor 为空返回全部；否则只返回该端母包（Tv|Mobile 分流的关键） */
++    public function bases($flavor = '')
+     {
+         $out = array();
+         foreach (glob($this->baseDir() . '/*.apk') as $f) {
+-            $out[] = array('path' => $f, 'name' => basename($f), 'size' => filesize($f), 'mtime' => filemtime($f));
++            $fl = self::flavorOf($f);
++            if ($flavor !== '' && $fl !== $flavor) continue;
++            $out[] = array('path' => $f, 'name' => basename($f), 'size' => filesize($f),
++                           'mtime' => filemtime($f), 'flavor' => $fl);
+         }
+         usort($out, function ($a, $b) { return $b['mtime'] - $a['mtime']; });
+         return $out;
+=== apkgen/build_cli.php ===
+@@ -5,7 +5,7 @@
+  * 用法：
+  *   php build_cli.php --base /path/base.apk --out /path/out.apk \
+  *        --endpoint http://your.domain --appid 10000 --appkey 你的key \
+- *        [--appname avbox] [--data-dir /path/to/apkgen/data] [--builds-file /path/secure_link.builds.json]
++ *        [--appname avbox] [--flavor mobile|tv] [--data-dir /path/to/apkgen/data] [--builds-file /path/secure_link.builds.json]
+  *
+  * 与后台界面共用 ApkGen / SecVault / SecDex / ZipEdit / Cert / V2Signer，产物一致。
+  * 出包流程：生成该构建专属 master/verify/build_id -> 66 分片三层加密 ->
+@@ -19,7 +19,7 @@
+ 
+ $opt = array(
+     'base' => '', 'out' => '', 'endpoint' => '',
+-    'appid' => '', 'appkey' => '', 'appname' => 'avbox',
++    'appid' => '', 'appkey' => '', 'appname' => 'avbox', 'flavor' => 'mobile',
+     'data-dir' => dirname(__FILE__) . '/data',
+     'builds-file' => '',
+ );
+@@ -41,6 +41,7 @@
+         'appid'    => $opt['appid'],
+         'appkey'   => $opt['appkey'],
+         'app_name' => $opt['appname'],
++        'flavor'   => $opt['flavor'],
+     ));
+     $p['base_abs'] = $opt['base'];
+     $r = $g->build($p, 'cli');
+=== view/apkgen.php ===
+@@ -22,6 +22,13 @@
+ .apkgen-tab{padding:9px 16px;border:none;background:transparent;color:#6c757d;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;font-weight:500}
+ .apkgen-tab.active{color:#0d6efd;border-bottom-color:#0d6efd}
+ .apkgen-tab:hover{color:#0d6efd}
++/* 生成端功能按钮：与 tabs 同视觉体系，选中态实心蓝 */
++.apkgen-flavors{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
++.apkgen-flavor-label{font-size:13px;font-weight:600;color:#495057}
++.apkgen-flavor{padding:8px 22px;border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
++.apkgen-flavor:hover{background:#eff6ff}
++.apkgen-flavor.active{background:#0d6efd;border-color:#0d6efd;color:#fff;box-shadow:0 2px 8px rgba(13,110,253,.25)}
++.apkgen-flavor-tip{font-size:12px;color:#8a94a6}
+ .apkgen-pane{display:none}.apkgen-pane.active{display:block}
+ .apkgen-kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;font-size:13px;margin:0}
+ .apkgen-kv dt{color:#8a94a6;font-weight:500}.apkgen-kv dd{margin:0;color:#2c3e50;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+@@ -70,6 +77,13 @@
+ 		<h4 class="page-title">生成 APK <small style="font-size:13px;color:#8a94a6;font-weight:400">注入对接信息并重新签名</small></h4>
+ 	</div></div></div>
+ 
++	<div class="apkgen-flavors">
++		<span class="apkgen-flavor-label">生成端</span>
++		<button class="apkgen-flavor" type="button" data-flavor="tv">TV版</button>
++		<button class="apkgen-flavor active" type="button" data-flavor="mobile">手机版</button>
++		<span class="apkgen-flavor-tip" id="apk-flavor-tip">当前：手机版</span>
++	</div>
++
+ 	<div class="apkgen-tabs">
+ 		<button class="apkgen-tab active" data-pane="form">生成 APK</button>
+ 		<button class="apkgen-tab" data-pane="records">生成记录</button>
+@@ -190,8 +204,8 @@
+ 			<div class="card-header">最近 50 条生成记录 <button class="btn btn-sm btn-light float-right" id="apk-refresh">刷新</button></div>
+ 			<div class="card-body" style="overflow-x:auto">
+ 				<table class="apkgen-table"><thead><tr>
+-					<th>ID</th><th>时间</th><th>应用</th><th>构建 ID</th><th>endpoint</th><th>母包</th><th>大小</th><th>状态</th><th>操作</th>
+-				</tr></thead><tbody id="apk-records"><tr><td colspan="9" style="text-align:center;color:#8a94a6">加载中…</td></tr></tbody></table>
++					<th>ID</th><th>时间</th><th>端</th><th>应用</th><th>构建 ID</th><th>endpoint</th><th>母包</th><th>大小</th><th>状态</th><th>操作</th>
++				</tr></thead><tbody id="apk-records"><tr><td colspan="10" style="text-align:center;color:#8a94a6">加载中…</td></tr></tbody></table>
+ 			</div>
+ 		</div>
+ 	</div>
+@@ -236,7 +250,7 @@
+ 零外部依赖：不需要 java / apksigner / zipalign / Python。
+ 关键点：分片密钥 = HMAC(签名证书 DER, epoch)。换了证书重签，66 片一片都解不开，
+ 因此「改个域名重打包就能连别人后台」这条路被堵死——这也是配对锁定的根基。</div>
+-				<div class="apkgen-alert ok" style="margin:14px 0 0">母包必须是 <b>1.3.0-secv2 母版</b>（内含 6 个分片载体骨架 + ShardDex dex）；用旧的明文母包会直接报「母包缺少分片载体」。成品签名已用 apksigner 独立验签：<b>Verifies，v2 scheme = true</b>，zipalign -c -p 4 通过。v2 覆盖 minSdk≥24 的目标设备。</div>
++				<div class="apkgen-alert ok" style="margin:14px 0 0">母包必须是 <b>secv2 母版</b>（内含 6 个分片载体骨架 + ShardDex dex）；用旧的明文母包会直接报「母包缺少分片载体」。<b>TV 版</b>用 CatTV-TV-ARM32-v84-secv2 母版（res/IT.dat + classes10.dex 为分片位，与手机版同一套 SecVault/SecDex 协议）；<b>手机版</b>用 1.3.0-secv2 母版。成品签名已用 apksigner 独立验签：<b>Verifies，v2 scheme = true</b>，zipalign -c -p 4 通过。</div>
+ 					</div>
+ 				</div>
+ 			</div>
+@@ -244,7 +258,9 @@
+ 		<div class="apkgen-card">
+ 			<div class="card-header">部署与使用要点</div>
+ 			<div class="card-body">
+-				<div class="apkgen-code">1. 上传一份 1.3.0-secv2 母版 APK 作为母包（或直接放到 data/base/ 后在下拉框选择）。
++				<div class="apkgen-code">0. 先用上方「TV版 / 手机版」按钮选生成端；两端母包各自独立，互不串用。
++   母包文件名带 _tv.apk 或以 tv_ 开头归 TV 版，其余归手机版；界面上传会自动打标记。
++1. 为当前端上传该端 secv2 母版 APK（或直接放到 data/base/ 后在下拉框选择）。
+ 2. 选应用带出 APPID/APPKEY；endpoint 填<b>这份包要连的域名</b>。
+ 3. 点「生成 APK」→ 下载成品 → 安装到设备/分发。
+ 4. 出包成功后，构建密钥已自动写入 include/secure_link.builds.json，
+@@ -258,7 +274,7 @@
+ 
+ 命令行等价入口（排查用，路径含中文时建议直接改脚本内常量）：
+   php extend/adm/app/apkgen/build_cli.php --base base.apk --out out.apk \
+-      --endpoint http://自定义域名 --appid 10000 --appkey 你的key --appname avbox</div>
++      --endpoint http://自定义域名 --appid 10000 --appkey 你的key --appname avbox [--flavor tv]</div>
+ 				<div class="apkgen-foot">加密实现见 sec/crypto.php / SecVault.php / SecDex.php；签名见 V2Signer.php / ZipEdit.php / Cert.php；握手密钥见 include/secure_link.php + secure_link.builds.json。记录落盘 data/records.json。</div>
+ 			</div>
+ 		</div>
+@@ -271,6 +287,7 @@
+ 	if(!$){ document.getElementById('apkgen-alert').innerHTML='<div class="apkgen-alert err">后台 jQuery 未加载</div>'; return; }
+ 	var API='ajax.php?act=app_apkgen_';
+ 	var timer=null, t0=0;
++	var FLAVOR='mobile', META=null; // 当前生成端；缺省手机版，旧行为不变
+ 
+ 	// 生成结果卡片常驻：出包前后只替换内容，避免卡片出现/隐藏造成页面跳动与大片空白
+ 	var RESULT_PH='<div class="apkgen-hint" style="margin:0">点击左侧「生成 APK」后，验收结果与下载按钮会显示在这里。</div>';
+@@ -295,6 +312,19 @@
+ 	function fmtSize(n){ n=Number(n)||0; return (n/1048576).toFixed(2)+' MB'; }
+ 	function fmtTime(ts){ var d=new Date((Number(ts)||0)*1000); return d.toLocaleString('zh-CN',{hour12:false}); }
+ 
++	// 生成端功能按钮：切换后母包下拉、上传标记、构建参数、按钮文案同步换端
++	function flavorName(f){ return f==='tv'?'TV版':'手机版'; }
++	function applyFlavor(){
++		$('#apk-build').html('<i class="mdi mdi-package-down"></i> 生成'+flavorName(FLAVOR)+' APK');
++		var bs=(META&&META.bases||[]).filter(function(b){return (b.flavor||'mobile')===FLAVOR;});
++		$('#apk-flavor-tip').text('当前：'+flavorName(FLAVOR)+' · '+(bs.length?('母包 '+bs[0].name):'尚未上传该端母包'));
++	}
++	$('.apkgen-flavor').on('click',function(){
++		$('.apkgen-flavor').removeClass('active'); $(this).addClass('active');
++		FLAVOR=$(this).data('flavor');
++		applyFlavor(); loadMeta(true);
++	});
++
+ 	// tabs
+ 	$('.apkgen-tab').on('click',function(){
+ 		$('.apkgen-tab').removeClass('active'); $(this).addClass('active');
+@@ -303,21 +333,24 @@
+ 		if($(this).data('pane')==='docs') loadHealth();
+ 	});
+ 
