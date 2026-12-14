@@ -1,0 +1,146 @@
+package com.github.avbox.osc.api
+
+import com.github.avbox.osc.util.AppLog
+import com.github.avbox.osc.util.KV
+import com.github.avbox.osc.util.KVKeys
+import com.google.gson.JsonParser
+
+/**
+ * =============================================================================
+ * AVBox <-> 后台对接「启动引导层」
+ * 目标仓库: github.com/xiaochongzige/AVBox (fork)
+ * -----------------------------------------------------------------------------
+ * 与 AdminConfigClient 的职责切分：
+ *   AdminConfigClient —— 协议层：HTTP / RC4 / Arr_sign / act 调用 / 载荷落 KV
+ *   本文件           —— 编排层：何时同步、同步超时、把 nativeKv 写进 AVBox 原生设置键
+ *
+ * 接入点（三处，均为最小侵入）：
+ *   AppBootstrap.start()                 冷启动，在 startInit() 读 API_URL 之前同步
+ *   ConfigManageViewModel.applyAdmin()   配置管理页手动同步 / 改后台地址
+ *   ConfigManagePage                    「对接后台」入口与地址输入对话框
+ *
+ * 后台对应实现：bridge/config_push.py 的 NATIVE_KV_MAP 与 admin.json 的 nativeKv 段。
+ * 依赖：全部为项目已有依赖（Gson / KV / KVKeys / AppLog），无新增 gradle 依赖。
+ * =============================================================================
+ */
+object AdminBootstrap {
+
+    private const val TAG = "AdminBootstrap"
+
+    /** 允许后台写入的原生键白名单，与 config_push.py:NATIVE_KV_MAP 逐项对应。 */
+    private val ALLOWED_KEYS = setOf(
+        KVKeys.PLAY_SCALE, KVKeys.EXO_DECODE, KVKeys.PLAY_RENDER, KVKeys.PLAY_TYPE,
+        KVKeys.BUFFER_TIMES, KVKeys.DANMU_OPEN, KVKeys.DANMU_SIZE_SCALE,
+        KVKeys.DANMU_MAX_LINE, KVKeys.TMDB_ENABLE, KVKeys.TMDB_API_KEY,
+        KVKeys.TMDB_API_BASE, KVKeys.SEARCH_THREADS, KVKeys.LIVE_SHOW_NET_SPEED,
+        KVKeys.INCOGNITO, KVKeys.HIDE_STATUS_BAR, KVKeys.THEME_PURE_BLACK,
+    )
+
+    /**
+     * 冷启动 / 手动同步统一入口。
+     * 未启用（用户没在设置页填过后台地址）时直接返回 false，不发任何网络请求，
+     * 避免默认指向 127.0.0.1 在真机上白等一个 OkHttp 超时。
+     *
+     * 用独立线程 + join 做硬超时：后台不可达时最多阻塞 timeoutMs，
+     * 保证 AppBootstrap.startInit() 不会被无限拖住。调用方应处于 IO 线程。
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun syncIfEnabled(timeoutMs: Long = 5000L): Boolean {
+        if (!AdminConfigClient.isEnabled()) {
+            AppLog.i("$TAG disabled, skip")
+            return false
+        }
+        var result = false
+        val worker = Thread({
+            result = try {
+                val ok = AdminConfigClient.sync(applySubscription = true)
+                if (ok) applyNativeKv()
+                ok
+            } catch (t: Throwable) {
+                AppLog.e("$TAG sync failed ${t.message}")
+                false
+            }
+        }, "admin-sync")
+        worker.isDaemon = true
+        worker.start()
+        try {
+            worker.join(timeoutMs)
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+        }
+        if (worker.isAlive) {
+            AppLog.e("$TAG sync timeout ${timeoutMs}ms, continue with local config")
+            worker.interrupt()
+        }
+        return result
+    }
+
+    /** 设置页启用/更换后台：写地址 -> 立即同步 -> 由调用方触发 AppBootstrap.onApiUrlChanged()。 */
+    @JvmStatic
+    fun enable(endpoint: String, appid: Int): Boolean {
+        val url = endpoint.trim().trimEnd('/')
+        if (url.isEmpty()) return false
+        AdminConfigClient.setEndpoint(url)
+        KV.put(AdminConfigClient.KEY_APPID, appid)
+        AppLog.i("$TAG enabled endpoint=$url app=$appid")
+        return syncIfEnabled()
+    }
+
+    /**
+     * 把后台 admin.json 的 nativeKv[] 按 type 转换成 AVBox 原生 KV 值。
+     * 类型必须与 util/kv/KVKeySpec.kt 的 register() 一致，否则 KVDecoder 会 decode-failed
+     * 并兜底成默认值（表现为「后台改了但前端没生效」）。
+     */
+    @JvmStatic
+    fun applyNativeKv(): Int {
+        val raw = KV.get(AdminConfigClient.KEY_NATIVE_KV, "")
+        if (raw.isEmpty()) return 0
+        val arr = try {
+            JsonParser.parseString(raw).asJsonArray
+        } catch (t: Throwable) {
+            AppLog.e("$TAG nativeKv bad json ${t.message}")
+            return 0
+        }
+        var applied = 0
+        for (element in arr) {
+            if (!element.isJsonObject) continue
+            val o = element.asJsonObject
+            val key = o.get("key")?.asString ?: continue
+            if (key !in ALLOWED_KEYS) continue // 白名单外一律忽略，后台不能写任意 KV 键
+            val type = o.get("type")?.asString ?: "string"
+            val value = o.get("value")?.asString ?: continue
+            val ok = when (type) {
+                "bool" -> {
+                    KV.put(key, value == "1" || value.equals("y", true) || value.equals("true", true))
+                    true
+                }
+                "int" -> {
+                    val n = value.toIntOrNull()
+                    if (n == null) false else { KV.put(key, n); true }
+                }
+                "float" -> {
+                    val n = value.toFloatOrNull()
+                    if (n == null) false else { KV.put(key, n); true }
+                }
+                else -> { KV.put(key, value); true } // string
+            }
+            if (ok) applied++
+        }
+        AppLog.i("$TAG nativeKv applied=$applied/${arr.size()}")
+        return applied
+    }
+
+    /** 设置页展示用：当前后台地址（未启用返回空串）。 */
+    @JvmStatic
+    fun endpoint(): String = if (AdminConfigClient.isEnabled()) AdminConfigClient.endpoint() else ""
+
+    @JvmStatic
+    fun appid(): Int = AdminConfigClient.appid()
+
+    @JvmStatic
+    fun isEnabled(): Boolean = AdminConfigClient.isEnabled()
+
+    @JvmStatic
+    fun lastSyncText(): String = AdminConfigClient.lastSyncText()
+}

@@ -1,0 +1,468 @@
+{
+  "delivery": "AVBox-CatTV对接梳理-v0.1",
+  "items": [
+    {
+      "name": "TV端·CatTV-TV-ARM32-v84.apk",
+      "path": "E:\\AVbox\\前后端\\CatTV-TV-ARM32-v84.apk",
+      "kind": "executable",
+      "min_bytes": 27381302,
+      "max_bytes": 45635503,
+      "expect_md5": "c5e3dd63ebd0b53c8f9141e56a9a788a",
+      "version_regex": "^CatTV-TV-ARM32-v84\\.apk$"
+    },
+    {
+      "name": "手机端·线上成品 build_1.apk",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\data\\out\\build_1.apk",
+      "kind": "executable",
+      "min_bytes": 32019333,
+      "max_bytes": 53365556,
+      "expect_md5": "0b6d0faca9a780c6abb6848ac6aa0326",
+      "version_regex": "^build_1\\.apk$"
+    },
+    {
+      "name": "手机端·secv2 母版",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\data\\base\\secv2_master_avbox.apk",
+      "kind": "executable",
+      "min_bytes": 32017346,
+      "max_bytes": 53362243,
+      "expect_md5": "7e28f654306a014d9cdd8d6122f31469",
+      "version_regex": "^secv2_master_avbox\\.apk$"
+    },
+    {
+      "name": "历史参考·TVBox-fixbox-signed.apk",
+      "path": "E:\\TVBox-fixbox\\delivery\\TVBox-fixbox-signed.apk",
+      "kind": "executable",
+      "min_bytes": 18633688,
+      "max_bytes": 31056147,
+      "expect_md5": "aee8eb1a7b80fd0f4dfa7335e0d81e23",
+      "version_regex": "^TVBox-fixbox-signed\\.apk$"
+    },
+    {
+      "name": "服务·api.php V2 门禁",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\api.php",
+      "kind": "service",
+      "min_bytes": 2451,
+      "max_bytes": 4086,
+      "expect_md5": "6e8b0a401f06c0d74f5542357f134dbe"
+    },
+    {
+      "name": "服务·secure_link.php 核心库",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\include\\secure_link.php",
+      "kind": "service",
+      "min_bytes": 8763,
+      "max_bytes": 14606,
+      "expect_md5": "7fd705d778c42bdb1529561d85cf95f0"
+    },
+    {
+      "name": "服务·s56506e.php 握手 act",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\api\\s56506e.php",
+      "kind": "service",
+      "min_bytes": 855,
+      "max_bytes": 1425,
+      "expect_md5": "40e8901203c390222fcb9b105424d361"
+    },
+    {
+      "name": "服务·ApkGen.php 出包编排",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\ApkGen.php",
+      "kind": "service",
+      "min_bytes": 15772,
+      "max_bytes": 26287,
+      "expect_md5": "de96dadfb5bcabb7c7a4daadf56af107"
+    },
+    {
+      "name": "服务·SecVault.php 分片生成",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\sec\\SecVault.php",
+      "kind": "service",
+      "min_bytes": 6280,
+      "max_bytes": 10467,
+      "expect_md5": "f824da16ba9d8e6cdec8e66b21291834"
+    },
+    {
+      "name": "文档·SECV2_BACKEND_GUIDE.md",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\SECV2_BACKEND_GUIDE.md",
+      "kind": "doc",
+      "min_bytes": 9057,
+      "max_bytes": 15095,
+      "expect_md5": "ecef2f30b9cc7fe4320f9c6356e21a96"
+    },
+    {
+      "name": "文档·README.md 后台部署",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\README.md",
+      "kind": "doc",
+      "min_bytes": 5275,
+      "max_bytes": 8792,
+      "expect_md5": "f2ff42a819af5ffe3a8499cabc09406f"
+    },
+    {
+      "name": "文档·DEPLOY_NEW_SERVER.md",
+      "path": "E:\\AVbox\\DEPLOY_NEW_SERVER.md",
+      "kind": "doc",
+      "min_bytes": 9928,
+      "max_bytes": 16547,
+      "expect_md5": "8cd9f0e5916d91616c5a9e2c207ee9da"
+    },
+    {
+      "name": "文档·TVBox×fixbox 对接交付 README",
+      "path": "E:\\TVBox-fixbox\\delivery\\README.md",
+      "kind": "doc",
+      "min_bytes": 7216,
+      "max_bytes": 12027,
+      "expect_md5": "adfd8b7ae0be078acfc4789ff7bec71a"
+    },
+    {
+      "name": "文档·PACK_DELIVERY_20261207_v4.md",
+      "path": "E:\\AVbox\\最新一套\\AVBox_full_bundle_20261207_v4\\docs\\PACK_DELIVERY_20261207_v4.md",
+      "kind": "doc",
+      "min_bytes": 4783,
+      "max_bytes": 7972,
+      "expect_md5": "d056ed88a1f2c1a317563aed3892759f"
+    },
+    {
+      "name": "数据·secure_link.config.php 母版密钥",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\include\\secure_link.config.php",
+      "kind": "data",
+      "min_bytes": 954,
+      "max_bytes": 1590,
+      "expect_md5": "4a40a3e5b60afde83677c9929a1762e1"
+    },
+    {
+      "name": "数据·secure_link.builds.php 构建表",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\include\\secure_link.builds.php",
+      "kind": "data",
+      "min_bytes": 716,
+      "max_bytes": 1193,
+      "expect_md5": "0a07c58febb9de8ece26b31aa6a7ce89"
+    },
+    {
+      "name": "数据·records.json 出包记录",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\data\\records.json",
+      "kind": "data",
+      "min_bytes": 777,
+      "max_bytes": 1295,
+      "expect_md5": "a6ea01d03efe9caf26a69c4cb13de8c0"
+    },
+    {
+      "name": "数据·release.cert.pem 出包证书",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\extend\\adm\\app\\apkgen\\data\\keystore\\release.cert.pem",
+      "kind": "data",
+      "min_bytes": 900,
+      "max_bytes": 1500,
+      "expect_md5": "b83e55265e21c9844356daefccefe937"
+    },
+    {
+      "name": "数据·app/api.json 聚合线路",
+      "path": "E:\\AVbox\\前后端\\fixbox.tmde.top\\app\\api.json",
+      "kind": "data",
+      "min_bytes": 756,
+      "max_bytes": 1261,
+      "expect_md5": "07a7b7b43c47651bcb4724a8c71b0d79"
+    },
+    {
+      "name": "TV端·最终成品 secv2.apk",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\CatTV-TV-ARM32-v84-secv2.apk",
+      "kind": "executable",
+      "min_bytes": 27427713,
+      "max_bytes": 45712856,
+      "expect_md5": "57e09d6c5591e879c165d56acf0e03ee",
+      "version_regex": "^CatTV-TV-ARM32-v84-secv2\\.apk$"
+    },
+    {
+      "name": "TV端·分片注入待签包",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\CatTV-TV-ARM32-v84-unsigned.apk",
+      "kind": "executable",
+      "min_bytes": 27287601,
+      "max_bytes": 45479336,
+      "expect_md5": "e185de5d45803bdff9ae6efc752f063a",
+      "version_regex": "^CatTV-TV-ARM32-v84-unsigned\\.apk$"
+    },
+    {
+      "name": "工具·build_tv.py 一键编译",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build_tv.py",
+      "kind": "executable",
+      "min_bytes": 7554,
+      "max_bytes": 12590,
+      "expect_md5": "a67b519f3cd36ab35414ee8405c03439"
+    },
+    {
+      "name": "工具·dex_unfinal.py 去final",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\dex_unfinal.py",
+      "kind": "executable",
+      "min_bytes": 3997,
+      "max_bytes": 6662,
+      "expect_md5": "a707d5e31fd22562c9b3b25644bcca87"
+    },
+    {
+      "name": "工具·key_prep.py 密钥转换",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\key_prep.py",
+      "kind": "executable",
+      "min_bytes": 902,
+      "max_bytes": 1503,
+      "expect_md5": "e8f9ea02bd9f86b6bba2404f54bffb35"
+    },
+    {
+      "name": "工具·tv_patch.py 分片注入",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tv_patch.py",
+      "kind": "executable",
+      "min_bytes": 6529,
+      "max_bytes": 10882,
+      "expect_md5": "0eebeadbf92f0e2b530e4576bce3a8a8"
+    },
+    {
+      "name": "工具·verify_shards.py 分片解密实证",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\verify_shards.py",
+      "kind": "executable",
+      "min_bytes": 7119,
+      "max_bytes": 11865,
+      "expect_md5": "6c457bbccd6cc7c7386094ed2587eb3e"
+    },
+    {
+      "name": "工具·secv2_probe.py 握手探测",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\secv2_probe.py",
+      "kind": "executable",
+      "min_bytes": 7389,
+      "max_bytes": 12316,
+      "expect_md5": "eefd8648ffb3355716af4310de9bbcce"
+    },
+    {
+      "name": "工具·test_domain.py 域名自检",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\test_domain.py",
+      "kind": "executable",
+      "min_bytes": 9778,
+      "max_bytes": 16297,
+      "expect_md5": "cec9feb09d0a8ce54ba1c38d4c67b04c"
+    },
+    {
+      "name": "工具·pack_tv_source.py 源码打包",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\pack_tv_source.py",
+      "kind": "executable",
+      "min_bytes": 12939,
+      "max_bytes": 21565,
+      "expect_md5": "260ec532191a09acc154f8f8563915a8"
+    },
+    {
+      "name": "源码·TV端APK-源码.zip 完整源码包",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\TV端APK-源码.zip",
+      "kind": "executable",
+      "min_bytes": 164330,
+      "max_bytes": 273883,
+      "expect_md5": "7898e68db968bf9c811aacee10a1a3d7",
+      "version_regex": "^TV端APK-源码\\.zip$"
+    },
+    {
+      "name": "文档·对接方案-后端零改动.md",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\对接方案-后端零改动.md",
+      "kind": "doc",
+      "min_bytes": 22358,
+      "max_bytes": 37263,
+      "expect_md5": "88623d76b365533678e0c6559069a089"
+    },
+    {
+      "name": "数据·build_report.json 编译过程",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build_report.json",
+      "kind": "data",
+      "min_bytes": 22338,
+      "max_bytes": 37231,
+      "expect_md5": "3e43f03e67a74bdd69667eaf0a6717ca"
+    },
+    {
+      "name": "数据·verify_final_shards.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\verify_final_shards.json",
+      "kind": "data",
+      "min_bytes": 1950,
+      "max_bytes": 3251,
+      "expect_md5": "976a9610585e2394c44f62beec8b3964"
+    },
+    {
+      "name": "数据·tv_patch_report.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tv_patch_report.json",
+      "kind": "data",
+      "min_bytes": 2087,
+      "max_bytes": 3478,
+      "expect_md5": "234ddc204e5bcddfb985203956b3086e"
+    },
+    {
+      "name": "数据·verify_shards_result.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\verify_shards_result.json",
+      "kind": "data",
+      "min_bytes": 1950,
+      "max_bytes": 3251,
+      "expect_md5": "976a9610585e2394c44f62beec8b3964"
+    },
+    {
+      "name": "数据·secv2_probe_result.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\secv2_probe_result.json",
+      "kind": "data",
+      "min_bytes": 2158,
+      "max_bytes": 3597,
+      "expect_md5": "460375bc6d4a47b6000cafb995cfc7df"
+    },
+    {
+      "name": "数据·cert_bind_check.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\cert_bind_check.json",
+      "kind": "data",
+      "min_bytes": 741,
+      "max_bytes": 1235,
+      "expect_md5": "fff3fb52fb778b279129fff7a64030c2"
+    },
+    {
+      "name": "数据·test_domain_result.json 域名自检结果",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\test_domain_result.json",
+      "kind": "data",
+      "min_bytes": 10217,
+      "max_bytes": 17028,
+      "expect_md5": "d7c0727a8d4590a176ec4844113bc924"
+    },
+    {
+      "name": "数据·源码清单.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\源码清单.json",
+      "kind": "data",
+      "min_bytes": 9784,
+      "max_bytes": 16307,
+      "expect_md5": "6a6b1c6afe5e65b7500ec68797d2e028"
+    },
+    {
+      "name": "数据·设置界面改版-真机抽验.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\设置界面改版-真机抽验.json",
+      "kind": "data",
+      "min_bytes": 5145,
+      "max_bytes": 8576,
+      "expect_md5": "8bfec2b3136adeb88526faddf1979e1e"
+    },
+    {
+      "name": "数据·个人中心会员链路-真机抽验.json",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\个人中心会员链路-真机抽验.json",
+      "kind": "data",
+      "min_bytes": 1170,
+      "max_bytes": 1951,
+      "expect_md5": "17c1c2c3e215326c1d4c63174162f84e"
+    },
+    {
+      "name": "数据·logcat_sections_final.txt",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\logcat_sections_final.txt",
+      "kind": "data",
+      "min_bytes": 238158,
+      "max_bytes": 396930,
+      "expect_md5": "04e5ebc2df41d5a09faefacfd5684ad3"
+    },
+    {
+      "name": "数据·logcat_member_final.txt",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\logcat_member_final.txt",
+      "kind": "data",
+      "min_bytes": 75264,
+      "max_bytes": 125440,
+      "expect_md5": "167274c9a05d986f3a17c724b0bd9bca"
+    },
+    {
+      "name": "源码·tvsec/BackendIni.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\BackendIni.java",
+      "kind": "executable",
+      "min_bytes": 1368,
+      "max_bytes": 2281,
+      "expect_md5": "1ff030641f8d2f845ff6343093d3904b"
+    },
+    {
+      "name": "源码·tvsec/MemberCenter.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\MemberCenter.java",
+      "kind": "executable",
+      "min_bytes": 5199,
+      "max_bytes": 8666,
+      "expect_md5": "6490febec442107b2374eb9a7c8af1ee"
+    },
+    {
+      "name": "源码·tvsec/SecApplication.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecApplication.java",
+      "kind": "executable",
+      "min_bytes": 1485,
+      "max_bytes": 2476,
+      "expect_md5": "21e60a96b234f5418bd8a72fae2dbf21"
+    },
+    {
+      "name": "源码·tvsec/SecBootstrap.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecBootstrap.java",
+      "kind": "executable",
+      "min_bytes": 5571,
+      "max_bytes": 9286,
+      "expect_md5": "afb57757537426cb59a2c4d03375afc9"
+    },
+    {
+      "name": "源码·tvsec/SecConfigInject.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecConfigInject.java",
+      "kind": "executable",
+      "min_bytes": 14422,
+      "max_bytes": 24037,
+      "expect_md5": "b9d3a745aec96f9c2da4357fd454edb0"
+    },
+    {
+      "name": "源码·tvsec/SecCrypto.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecCrypto.java",
+      "kind": "executable",
+      "min_bytes": 6591,
+      "max_bytes": 10985,
+      "expect_md5": "79d71091488c3479fa896ad288a1588d"
+    },
+    {
+      "name": "源码·tvsec/SecLog.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecLog.java",
+      "kind": "executable",
+      "min_bytes": 612,
+      "max_bytes": 1021,
+      "expect_md5": "6ec516bd404bf2ca8332e307741aa016"
+    },
+    {
+      "name": "源码·tvsec/SecProxy.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecProxy.java",
+      "kind": "executable",
+      "min_bytes": 4633,
+      "max_bytes": 7722,
+      "expect_md5": "5255163a566586c19ec82b4ffffdb8be"
+    },
+    {
+      "name": "源码·tvsec/SecureConfig.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecureConfig.java",
+      "kind": "executable",
+      "min_bytes": 6965,
+      "max_bytes": 11608,
+      "expect_md5": "0f52e4416a754c6cacd95f6aa43a510b"
+    },
+    {
+      "name": "源码·tvsec/SecureLinkV2.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SecureLinkV2.java",
+      "kind": "executable",
+      "min_bytes": 6670,
+      "max_bytes": 11117,
+      "expect_md5": "3abf035363ab6444065253e6de882eef"
+    },
+    {
+      "name": "源码·tvsec/SettingSections.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SettingSections.java",
+      "kind": "executable",
+      "min_bytes": 17328,
+      "max_bytes": 28881,
+      "expect_md5": "87458047a530a1d51c3373ab7c6a759a"
+    },
+    {
+      "name": "源码·tvsec/ShardLoader.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\ShardLoader.java",
+      "kind": "executable",
+      "min_bytes": 3681,
+      "max_bytes": 6136,
+      "expect_md5": "c1f72f26fa64c09aa84980321f930eb7"
+    },
+    {
+      "name": "源码·tvsec/ShardMeta.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\ShardMeta.java",
+      "kind": "executable",
+      "min_bytes": 1932,
+      "max_bytes": 3220,
+      "expect_md5": "dd8acf6ec8aa8b102e0e7ad047c801ad"
+    },
+    {
+      "name": "源码·tvsec/TvAuthFilter.java",
+      "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\TvAuthFilter.java",
+      "kind": "executable",
+      "min_bytes": 4575,
+      "max_bytes": 7626,
+      "expect_md5": "bad15e418321ea61c81b8ba179f5f4a9"
+    }
+  ]
+}

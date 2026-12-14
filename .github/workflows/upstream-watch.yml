@@ -1,0 +1,28 @@
+name: upstream-watch
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: 规则自检
+        run: python tools/check_rules.py --json docs/规则自检.json
+      - name: 上游更新事项与移植工单
+        run: |
+          git clone --depth 50 https://github.com/XiaochangXu/AVBox.git /tmp/avbox-upstream
+          git clone --depth 50 --branch tv-v66 https://github.com/cx342662/CatTV.git /tmp/cattv-upstream
+          python tools/upstream_port.py             --tv-upstream /tmp/cattv-upstream             --mobile-upstream /tmp/avbox-upstream             --out docs --check-remote
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-port-report
+          path: |
+            docs/上游更新移植报告.md
+            docs/upstream_port_result.json
+            docs/规则自检.json

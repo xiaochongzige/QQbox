@@ -1,0 +1,25 @@
+{
+  "generated": "2026-12-14 14:57:26",
+  "rules": 23,
+  "sides": {
+    "tv": {
+      "range": "7f70b5f3534770ff7ca607aa6177f00f5efc056a..HEAD",
+      "head": "7f70b5f3534770ff7ca607aa6177f00f5efc056a",
+      "side": "tv",
+      "remote_head": "f856b7637dd2a21af3080ad5b90dbcfcf035406f",
+      "commits": [],
+      "changed_files": []
+    },
+    "mobile": {
+      "range": "4c978a19145f2346616d89d9afd456ad46bd8700..HEAD",
+      "head": "4c978a19145f2346616d89d9afd456ad46bd8700",
+      "side": "mobile",
+      "remote_head": "4c978a19145f2346616d89d9afd456ad46bd8700",
+      "commits": [],
+      "changed_files": []
+    }
+  },
+  "items": [],
+  "replay": [],
+  "apply": null
+}

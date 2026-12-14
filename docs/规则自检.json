@@ -1,0 +1,75 @@
+{
+  "checks": [
+    {
+      "check": "规则 ID 唯一",
+      "ok": true,
+      "detail": "23 条规则"
+    },
+    {
+      "check": "规则字段齐全",
+      "ok": true,
+      "detail": "缺字段: []"
+    },
+    {
+      "check": "处置口径合法",
+      "ok": true,
+      "detail": "['PORT', 'REVIEW']"
+    },
+    {
+      "check": "每条规则有路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "双端与后端规则齐备",
+      "ok": true,
+      "detail": "['both', 'mobile', 'tv']"
+    },
+    {
+      "check": "差异四态自洽",
+      "ok": true,
+      "detail": "{\"upstream_files\": 1462, \"local_files\": 1036, \"same\": 99, \"modified\": 34, \"added\": 903, \"removed\": 1329}"
+    },
+    {
+      "check": "上游基线已固定",
+      "ok": true,
+      "detail": "mobile=4c978a19145f tv=7f70b5f35347"
+    },
+    {
+      "check": "上游地址为用户指定",
+      "ok": true,
+      "detail": "https://github.com/XiaochangXu/AVBox.git / https://github.com/cx342662/CatTV.git"
+    },
+    {
+      "check": "二开新增文件已入仓",
+      "ok": true,
+      "detail": "903/903（分卷入库二进制 29）"
+    },
+    {
+      "check": "二开修改文件已入仓",
+      "ok": true,
+      "detail": "34/34"
+    },
+    {
+      "check": "TV 注入层 14 个 Java",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "check": "证书绑定值",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pass": 12,
+  "fail": 0,
+  "rules": 23,
+  "diff_stats": {
+    "upstream_files": 1462,
+    "local_files": 1036,
+    "same": 99,
+    "modified": 34,
+    "added": 903,
+    "removed": 1329
+  }
+}

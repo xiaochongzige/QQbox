@@ -1,0 +1,439 @@
+{
+  "source_zip": "AVBox_1.3.0-secv2_source.zip",
+  "volume_bytes": 1048576,
+  "files": [
+    {
+      "path": "mobile/AVBox/app/libs/LibRtmp-Client-for-Android-v3.2.0.m2.aar",
+      "size": 171204,
+      "sha256": "8fa44f51f823a73807a73fa06495bb0b7d624b0c2aea60675ff37df704b4b7cc",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 0,
+          "length": 171204
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/libs/thunder.jar",
+      "size": 79211,
+      "sha256": "bb15de396d120075ade896d36cd3274547dd75b35bb43f22358bec3ac1d50387",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 171204,
+          "length": 79211
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/ic_launcher-playstore.png",
+      "size": 15998,
+      "sha256": "9cb4f5e051b9d73a9855a48f1e53d7d88b2d465ee863fdfbde2f7ed0aff25e23",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 250415,
+          "length": 15998
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/assets/ua.db",
+      "size": 8981,
+      "sha256": "d3ff70b45e0b7f922971b17f5a024e3d886248e37b9739fab543384372e36c39",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 266413,
+          "length": 8981
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/assets/cache/n4.dex",
+      "size": 317,
+      "sha256": "71a35852ca6ce19ee39ace30696027b3a6b0e4d4316a2c3663ca653bd8509512",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 275394,
+          "length": 317
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/assets/fonts/n1.dat",
+      "size": 305,
+      "sha256": "f8c21f8e2ce07800f4935caae877c751698d8e85798c178510b1cd53c1e641cb",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 275711,
+          "length": 305
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/assets/lib/arm64-v8a/libn3.so",
+      "size": 305,
+      "sha256": "253304f85b03ec5bca8d8183d8d9d2780cf4db89529666e80d327eb0a919f734",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 276016,
+          "length": 305
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/assets/sec/a/n0.dat",
+      "size": 305,
+      "sha256": "48b6836485f6839a355731e9fe0563b93e96bda1819d171e0382d8f93308553f",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 276321,
+          "length": 305
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/jniLibs/arm64-v8a/libxl_stat.so",
+      "size": 837976,
+      "sha256": "a962c80fcd30469255a6ba3ad6470f79b3681db99d353df507e8e62f6ea394bd",
+      "parts": [
+        {
+          "part": 1,
+          "offset": 276626,
+          "length": 771950
+        },
+        {
+          "part": 2,
+          "offset": 0,
+          "length": 66026
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/jniLibs/arm64-v8a/libxl_thunder_sdk.so",
+      "size": 5607344,
+      "sha256": "52232f48e6511c1a3bc1c23929f87401553419ad5a7864d2d47db04d26834b55",
+      "parts": [
+        {
+          "part": 2,
+          "offset": 66026,
+          "length": 982550
+        },
+        {
+          "part": 3,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 4,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 5,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 6,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 7,
+          "offset": 0,
+          "length": 430490
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "size": 1358,
+      "sha256": "48b98303729d248f7c41ee6fdc6d048ebbe5a2b3a414d3db53c322a6cde08d78",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 430490,
+          "length": 1358
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "size": 2726,
+      "sha256": "62a77ee49f5b9104d718cadca0669965651158cf41a8c803f197ebfeb4f63cc7",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 431848,
+          "length": 2726
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "size": 946,
+      "sha256": "c9763e3a5c42a0e7ac1ca629635bce88b6e0e8bab822aa0e5ecbdd25703b1140",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 434574,
+          "length": 946
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "size": 1800,
+      "sha256": "0bd9e3cb882741c01dec9bc831f6060f708d145175fcf290d8843b6cc1d7313a",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 435520,
+          "length": 1800
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "size": 1826,
+      "sha256": "9e13e356fec0a2a19987d60a09bbda9ef3260ea9cb6cbf77e97dd85800eb0b38",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 437320,
+          "length": 1826
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "size": 3754,
+      "sha256": "c472071c8ee8d709c9e26fd994aa2b8a6271f480ff8ec5fa8c62a040e0aaa73f",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 439146,
+          "length": 3754
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "size": 2496,
+      "sha256": "9a548df891328db3e01604607414c6afbba8592a7700e6dc9a2e47cf003fccec",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 442900,
+          "length": 2496
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "size": 5662,
+      "sha256": "f7b2e4b64c0d23de19ce78a887f31384d0ff001898642843cb423fde2c7b7ea9",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 445396,
+          "length": 5662
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "size": 3502,
+      "sha256": "291d486bf2b7fe5fe612569dfed08cb621a4327f1a7c0ff9070d8a65fb7cddfb",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 451058,
+          "length": 3502
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "size": 8166,
+      "sha256": "ebed94de622f4e7d46afacb0491966278c83bde809913bc60ebc4579f503130a",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 454560,
+          "length": 8166
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/app/src/main/res/raw/sec_n2.dat",
+      "size": 332,
+      "sha256": "b40b6ca29490c91b79d900f7aa4fb12b32517eb2110af9a5ea66f3c450974d01",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 462726,
+          "length": 332
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/gradle/wrapper/gradle-wrapper.jar",
+      "size": 49154,
+      "sha256": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 463058,
+          "length": 49154
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/1.jpg",
+      "size": 1906119,
+      "sha256": "b95643822ebd73616fbb133e58881cf6a914ad86051480a82c1f88308447b9f4",
+      "parts": [
+        {
+          "part": 7,
+          "offset": 512212,
+          "length": 536364
+        },
+        {
+          "part": 8,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 9,
+          "offset": 0,
+          "length": 321179
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/2.jpg",
+      "size": 1450893,
+      "sha256": "851043129921efd64943f6a084d66d4666dd31e6c221843a43e40f959cd2b1ca",
+      "parts": [
+        {
+          "part": 9,
+          "offset": 321179,
+          "length": 727397
+        },
+        {
+          "part": 10,
+          "offset": 0,
+          "length": 723496
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/3.jpg",
+      "size": 744299,
+      "sha256": "e78c521564c7aa8a9e84ce12a8e18899170571aca499743ebb1541720a76f8bf",
+      "parts": [
+        {
+          "part": 10,
+          "offset": 723496,
+          "length": 325080
+        },
+        {
+          "part": 11,
+          "offset": 0,
+          "length": 419219
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/4.jpg",
+      "size": 553000,
+      "sha256": "1929dfe080251b1efa862693de8769ef60d1d09b0091b369619d5f2c0c24d23a",
+      "parts": [
+        {
+          "part": 11,
+          "offset": 419219,
+          "length": 553000
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/5.jpg",
+      "size": 5780620,
+      "sha256": "4f078eaea80344385e32f868813e424ea0dcc56d8f33b955337e3502b9c6e0a9",
+      "parts": [
+        {
+          "part": 11,
+          "offset": 972219,
+          "length": 76357
+        },
+        {
+          "part": 12,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 13,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 14,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 15,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 16,
+          "offset": 0,
+          "length": 1048576
+        },
+        {
+          "part": 17,
+          "offset": 0,
+          "length": 461383
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/images/6.jpg",
+      "size": 1337960,
+      "sha256": "e5119e3ddc03a6b9824bcb3e84e2eaabc98fb5364e2b347331dfb72a7e61aa0f",
+      "parts": [
+        {
+          "part": 17,
+          "offset": 461383,
+          "length": 587193
+        },
+        {
+          "part": 18,
+          "offset": 0,
+          "length": 750767
+        }
+      ]
+    },
+    {
+      "path": "mobile/AVBox/pyramid/wheels/jsonpath-0.54-py3-none-any.whl",
+      "size": 5119,
+      "sha256": "555798ed1e051ce3bd7d25a15a62c74bb7a6b4c8c9f45b6d9b4fee95e438b938",
+      "parts": [
+        {
+          "part": 18,
+          "offset": 750767,
+          "length": 5119
+        }
+      ]
+    }
+  ]
+}

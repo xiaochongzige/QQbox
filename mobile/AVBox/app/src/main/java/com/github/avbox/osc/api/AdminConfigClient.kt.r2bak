@@ -1,0 +1,394 @@
+package com.github.avbox.osc.api
+
+import com.github.avbox.osc.net.HttpClients
+import com.github.avbox.osc.util.AppLog
+import com.github.avbox.osc.util.KV
+import com.github.avbox.osc.util.KVKeys
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import okhttp3.Request
+import java.net.URI
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+
+/**
+ * =============================================================================
+ * AVBox <-> 易如意网络验证系统(茶茶影视TV3.8.8对接后台) 对接客户端
+ * 目标仓库: github.com/xiaochongzige/AVBox (fork，可自由修改)
+ * -----------------------------------------------------------------------------
+ * 职责：把后台的每一项管理配置实时应用到 AVBox 前端。
+ *
+ * 两条链路：
+ *  [A] 标准订阅（零改动即可用）
+ *      后台 /avbox/config.json 输出标准 TVBox JSON，
+ *      ConfigLoader.fetchConfigAsync() -> ConfigParser.parseSites()/ApiConfig.parseJson()
+ *      用户在「配置管理」把该 URL 加为订阅源即可。
+ *  [B] 深度管理（本文件负责）
+ *      GET /avbox/admin.json          明文管理载荷（本文件解析并落到 KV）
+ *      GET /api.php?act=ini&app=10000 整包 RC4(HTTP_HOST) hex 加密（本文件解密后校验）
+ *      POST/GET 各 act= 业务接口       登录/注册/VIP/卡密/积分/签到/公告/支付
+ *
+ * 协议依据（后台源码逐行复刻）：
+ *  include/global.php:430-459  Encrypted(HTTP_HOST, json) = RC4 -> bin2hex
+ *  include/global.php:333-348  Arr_sign: unset sign/app/act 后拼 k=v& + appkey，md5
+ *  include/global.php:385-421  mi_rc4: UTF-8->GBK 后 RC4，t=1 解密先 hex2bin
+ *  extend/api/app.php:12-47    白名单 ['ini','pay'] 免密；mi_sign / mi_time 校验
+ *
+ * 放置位置：app/src/main/java/com/github/avbox/osc/api/AdminConfigClient.kt
+ * 依赖：全部为项目已有依赖（OkHttp / Gson / KV / KVKeys / HttpClients / AppLog），
+ *       不需要新增 gradle 依赖，不改变现有任何类。
+ * =============================================================================
+ */
+object AdminConfigClient {
+
+    private const val TAG = "AdminConfig"
+
+    /** KV 键：后台基址。可由「设置页 -> 对接后台」写入，默认指向模拟环境。 */
+    const val KEY_ENDPOINT = "admin_endpoint"
+    const val KEY_APPID = "admin_appid"
+    const val KEY_TOKEN = "admin_token"
+    const val KEY_UID = "admin_uid"
+    const val KEY_LAST_SYNC = "admin_last_sync"
+    const val KEY_NATIVE_KV = "admin.nativeKv"
+
+    const val DEFAULT_ENDPOINT = "http://127.0.0.1:8899"
+    const val DEFAULT_APPID = 10000
+
+    private val gson = Gson()
+
+    // ------------------------------------------------------------ 配置读取
+    @JvmStatic
+    fun endpoint(): String {
+        val v = KV.get(KEY_ENDPOINT, DEFAULT_ENDPOINT)
+        return if (v.isNullOrEmpty()) DEFAULT_ENDPOINT else v.trimEnd('/')
+    }
+
+    @JvmStatic
+    fun setEndpoint(url: String) {
+        KV.put(KEY_ENDPOINT, url.trimEnd('/'))
+    }
+
+    @JvmStatic
+    fun appid(): Int = KV.get(KEY_APPID, DEFAULT_APPID)
+
+    @JvmStatic
+    fun isEnabled(): Boolean = KV.get(KEY_ENDPOINT, "").isNotEmpty()
+
+    // ------------------------------------------------------------ HTTP
+    /** 复用项目自己的 OkHttpClient（含 DoH / 代理 / 超时策略），与 ConfigLoader 一致。 */
+    private fun httpGet(url: String): String? {
+        var client = HttpClients.defaultClient
+        if (client == null) client = com.github.catvod.net.OkHttp.client()
+        if (client == null) {
+            AppLog.e("$TAG no okhttp client available")
+            return null
+        }
+        val request = Request.Builder().url(url)
+            .header("User-Agent", "AVBox/AdminConfigClient")
+            .build()
+        val call = client.newCall(request)
+        var response: okhttp3.Response? = null
+        return try {
+            response = call.execute()
+            if (!response.isSuccessful) {
+                AppLog.e("$TAG http ${response.code} $url")
+                null
+            } else {
+                response.body?.string()
+            }
+        } catch (e: Throwable) {
+            AppLog.e("$TAG http failed $url ${e.message}")
+            null
+        } finally {
+            response?.close()
+        }
+    }
+
+    // ------------------------------------------------------------ 加密协议复刻
+    /** RC4：与 PHP Encrypted()/mi_rc4() 的 KSA + PRGA 逐字节等价。 */
+    @JvmStatic
+    fun rc4(key: ByteArray, data: ByteArray): ByteArray {
+        val s = IntArray(256) { it }
+        var j = 0
+        for (i in 0 until 256) {
+            j = (j + s[i] + (key[i % key.size].toInt() and 0xFF)) % 256
+            val t = s[i]; s[i] = s[j]; s[j] = t
+        }
+        var a = 0; j = 0
+        val out = ByteArray(data.size)
+        for (n in data.indices) {
+            a = (a + 1) % 256
+            j = (j + s[a]) % 256
+            val t = s[a]; s[a] = s[j]; s[j] = t
+            out[n] = (data[n].toInt() xor s[(s[a] + s[j]) % 256]).toByte()
+        }
+        return out
+    }
+
+    /** PHP bin2hex(Encrypted(HTTP_HOST, json)) -> 明文 JSON。密钥 = URL 的 host[:port]。 */
+    @JvmStatic
+    fun decryptIni(endpoint: String, hex: String): String? {
+        return try {
+            val host = try {
+                val u = URI.create(endpoint)
+                if (u.port > 0) u.host + ":" + u.port else u.host
+            } catch (e: Throwable) {
+                endpoint.removePrefix("http://").removePrefix("https://")
+            }
+            val clean = hex.trim()
+            val raw = ByteArray(clean.length / 2) { i ->
+                clean.substring(i * 2, i * 2 + 2).toInt(16).toByte()
+            }
+            String(rc4(host.toByteArray(Charsets.UTF_8), raw), Charsets.UTF_8)
+        } catch (e: Throwable) {
+            AppLog.e("$TAG decryptIni failed ${e.message}")
+            null
+        }
+    }
+
+    /** Arr_sign：复刻 include/global.php:333-348。 */
+    @JvmStatic
+    fun arrSign(params: Map<String, String>, appkey: String): String {
+        val sb = StringBuilder()
+        for ((k, v) in params) {
+            if (k == "sign" || k == "app" || k == "act") continue
+            sb.append(k).append('=').append(v).append('&')
+        }
+        sb.append(appkey)
+        return md5(sb.toString())
+    }
+
+    @JvmStatic
+    fun md5(s: String): String {
+        val d = MessageDigest.getInstance("MD5").digest(s.toByteArray(Charsets.UTF_8))
+        return d.joinToString("") { "%02x".format(it) }
+    }
+
+    // ------------------------------------------------------------ 主流程
+    /**
+     * 拉取后台全部管理配置并落到 AVBox KV。
+     * 返回 true 表示至少 admin.json 同步成功。
+     * 应在 AppBootstrap.startInit() 之前（或配置管理页点击「同步后台」时）在 IO 线程调用。
+     */
+    @JvmStatic
+    fun sync(applySubscription: Boolean = true): Boolean {
+        val base = endpoint()
+        val app = appid()
+        var ok = false
+
+        // [1] 明文管理载荷 -> 全功能管理项落 KV
+        val adminJson = httpGet("$base/avbox/admin.json?app=$app")
+        if (!adminJson.isNullOrEmpty()) {
+            try {
+                val root = JsonParser.parseString(adminJson).asJsonObject
+                applyAdminPayload(root)
+                ok = true
+                AppLog.i("$TAG admin payload applied")
+            } catch (e: Throwable) {
+                AppLog.e("$TAG admin payload parse failed ${e.message}")
+            }
+        }
+
+        // [2] 加密 ini（白名单接口）-> 解密后交叉校验版本/订阅地址
+        val iniHex = httpGet("$base/api.php?act=ini&app=$app")
+        if (!iniHex.isNullOrEmpty() && iniHex.trim().matches(Regex("^[0-9a-fA-F]+$"))) {
+            val plain = decryptIni(base, iniHex)
+            if (!plain.isNullOrEmpty()) {
+                try {
+                    val root = JsonParser.parseString(plain).asJsonObject
+                    applyIniPayload(root)
+                    AppLog.i("$TAG encrypted ini decrypted & applied")
+                } catch (e: Throwable) {
+                    AppLog.e("$TAG ini parse failed ${e.message}")
+                }
+            }
+        }
+
+        // [3] 把后台下发的标准配置设为当前订阅（走项目原生 ConfigLoader 链路）
+        if (applySubscription && ok) {
+            val configUrl = "$base/avbox/config.json?app=$app"
+            val current = KV.get(KVKeys.API_URL, "")
+            if (current != configUrl) {
+                KV.put(KVKeys.API_URL, configUrl)
+                KV.put(KVKeys.API_LINE_SOURCE, "")
+                AppLog.i("$TAG subscription switched -> $configUrl")
+            }
+        }
+
+        if (ok) KV.put(KEY_LAST_SYNC, System.currentTimeMillis())
+        return ok
+    }
+
+    /** 把 admin.json 的每个字段落到 KV；键名 admin.<group>.<key>，Settings 页可直接读。 */
+    @JvmStatic
+    fun applyAdminPayload(root: JsonObject) {
+        fun putStr(obj: JsonObject?, key: String, kvKey: String) {
+            val v = obj?.get(key)
+            if (v != null && !v.isJsonNull) KV.put(kvKey, v.asString)
+        }
+
+        val app = root.getAsJsonObject("app")
+        if (app != null) {
+            putStr(app, "name", "admin.app.name")
+            putStr(app, "version", "admin.app.version")
+            putStr(app, "updateNote", "admin.app.updateNote")
+            putStr(app, "updateUrl", "admin.app.updateUrl")
+            putStr(app, "mode", "admin.app.mode")
+            putStr(app, "state", "admin.app.state")
+            putStr(app, "notice", "admin.app.notice")
+            putStr(app, "regState", "admin.app.regState")
+            putStr(app, "logonState", "admin.app.logonState")
+            putStr(app, "logonWay", "admin.app.logonWay")
+            putStr(app, "about", "admin.app.about")
+            putStr(app, "packageName", "admin.app.packageName")
+            putStr(app, "kefu", "admin.app.kefu")
+            putStr(app, "kefu2", "admin.app.kefu2")
+            putStr(app, "group", "admin.app.group")
+            putStr(app, "community", "admin.app.community")
+            putStr(app, "activityUrl", "admin.app.activityUrl")
+            putStr(app, "logo", "admin.app.logo")
+            putStr(app, "startAd", "admin.app.startAd")
+            putStr(app, "parseName", "admin.app.parseName")
+            putStr(app, "payBackg", "admin.app.payBackg")
+            val b3 = app.getAsJsonObject("button3")
+            if (b3 != null) {
+                putStr(b3, "bg", "admin.app.button3.bg")
+                putStr(b3, "ad", "admin.app.button3.ad")
+                putStr(b3, "bg2", "admin.app.button3.bg2")
+                putStr(b3, "bg3", "admin.app.button3.bg3")
+                putStr(b3, "ad3", "admin.app.button3.ad3")
+            }
+        }
+
+        // security / pay / subscribe
+        val sec = root.getAsJsonObject("security")
+        if (sec != null) {
+            putStr(sec, "miState", "admin.security.miState")
+            putStr(sec, "miType", "admin.security.miType")
+            putStr(sec, "miSign", "admin.security.miSign")
+            putStr(sec, "miTime", "admin.security.miTime")
+            putStr(sec, "rc4Key", "admin.security.rc4Key")
+            putStr(sec, "signKey", "admin.security.signKey")
+            putStr(sec, "iniUrl", "admin.security.iniUrl")
+        }
+        val pay = root.getAsJsonObject("pay")
+        if (pay != null) {
+            for (k in arrayOf("state", "url", "appid", "appkey", "ali", "wx", "qq", "kamiUrl"))
+                putStr(pay, k, "admin.pay.$k")
+        }
+        val sub = root.getAsJsonObject("subscribe")
+        if (sub != null) {
+            putStr(sub, "primary", "admin.subscribe.primary")
+            putStr(sub, "backup", "admin.subscribe.backup")
+            putStr(sub, "multi", "admin.subscribe.multi")
+        }
+
+        // 前端设置项：把后台 avbox_setting 表逐项落到同名 KV 键
+        val settings = root.getAsJsonObject("settings")
+        if (settings != null) {
+            for ((group, ge) in settings.entrySet()) {
+                if (!ge.isJsonObject) continue
+                for ((key, ve) in ge.asJsonObject.entrySet()) {
+                    if (ve.isJsonObject && ve.asJsonObject.has("value")) {
+                        val v = ve.asJsonObject.get("value")
+                        if (v != null && !v.isJsonNull)
+                            KV.put("admin.setting.$group.$key", v.asString)
+                    }
+                }
+            }
+        }
+
+        // 列表型载荷整体缓存，供首页/设置页读取
+        for (name in arrayOf("homeAds", "screensavers", "notices", "mall",
+                             "cards", "tasks", "users", "audit")) {
+            val arr = root.get(name)
+            if (arr != null && arr.isJsonArray)
+                KV.put("admin.list.$name", gson.toJson(arr))
+        }
+
+        // 原生设置键载荷整包缓存；由 AdminBootstrap 按 type 转换后写入 KVKeys.*
+        // 这里只做透明缓存，类型转换集中在 AdminBootstrap，便于独立测试与替换。
+        val nativeKv = root.get("nativeKv")
+        if (nativeKv != null && nativeKv.isJsonArray)
+            KV.put(KEY_NATIVE_KV, gson.toJson(nativeKv))
+    }
+
+    /** 解密后的 act=ini 载荷：版本/更新/UI/聚合接口再落一份，与主配置交叉校验。 */
+    @JvmStatic
+    fun applyIniPayload(root: JsonObject) {
+        if (root.has("code") && root.get("code").asInt != 200) return
+        val msg = root.getAsJsonObject("msg") ?: return
+        for (k in arrayOf("app_bb", "app_nshow", "app_nurl", "mode", "ui_state",
+                          "ui_logo", "ui_startad", "app_json", "app_jsonb", "app_jsonc",
+                          "app_huodong", "logon_way", "ui_removersc", "ui_remove_parses",
+                          "ui_remove_class", "ui_parse_name", "app_about", "config_url", "admin_url")) {
+            val v = msg.get(k)
+            if (v != null && !v.isJsonNull) KV.put("admin.ini.$k", v.asString)
+        }
+    }
+
+    // ------------------------------------------------------------ 业务接口
+    /** 调用后台任意 act，自动带签名与时间变量（对齐 extend/api/app.php 校验）。 */
+    @JvmStatic
+    fun callAct(act: String, params: Map<String, String> = emptyMap()): JsonObject? {
+        val base = endpoint()
+        val all = LinkedHashMap<String, String>()
+        all["act"] = act
+        all["app"] = appid().toString()
+        val signKey = KV.get("admin.security.signKey", "")
+        val miState = KV.get("admin.security.miState", "n")
+        if (miState == "y") {
+            all["t"] = (System.currentTimeMillis() / 1000L).toString()
+        }
+        all.putAll(params)
+        if (miState == "y" && signKey.isNotEmpty() && act != "ini" && act != "pay") {
+            all["sign"] = arrSign(all, signKey)
+        }
+        val url = StringBuilder("$base/api.php?")
+        for ((k, v) in all) {
+            url.append(k).append('=')
+                .append(java.net.URLEncoder.encode(v, "UTF-8")).append('&')
+        }
+        val body = httpGet(url.toString().trimEnd('&', '?')) ?: return null
+        return try {
+            JsonParser.parseString(body).asJsonObject
+        } catch (e: Throwable) {
+            AppLog.e("$TAG callAct($act) bad json ${e.message}")
+            null
+        }
+    }
+
+    /** 账号登录：返回 token 并落 KV。 */
+    @JvmStatic
+    fun login(user: String, pwd: String): String? {
+        val r = callAct("user_logon", mapOf("user" to user, "pwd" to pwd, "reg_in" to "AVBox"))
+            ?: return null
+        if (r.get("code")?.asInt != 200) return null
+        val msg = r.getAsJsonObject("msg") ?: return null
+        val token = msg.get("token")?.asString ?: return null
+        KV.put(KEY_TOKEN, token)
+        msg.get("uid")?.let { KV.put(KEY_UID, it.asString) }
+        return token
+    }
+
+    /** 用户档案 / VIP / 积分 / 签到 / 卡密，全部走 callAct，后台功能一一可调。 */
+    @JvmStatic fun getInfo() = callAct("get_info", mapOf("token" to KV.get(KEY_TOKEN, "")))
+    @JvmStatic fun getVip() = callAct("get_vip", mapOf("token" to KV.get(KEY_TOKEN, "")))
+    @JvmStatic fun clock() = callAct("clock", mapOf("token" to KV.get(KEY_TOKEN, "")))
+    @JvmStatic fun useCard(kami: String) = callAct("card", mapOf(
+        "token" to KV.get(KEY_TOKEN, ""), "kami" to kami))
+    @JvmStatic fun goods() = callAct("goods")
+    @JvmStatic fun tasks() = callAct("get_fenAll")
+    @JvmStatic fun notices(pg: Int = 1) = callAct("notice", mapOf("pg" to pg.toString()))
+    @JvmStatic fun motion() = callAct("motion", mapOf("token" to KV.get(KEY_TOKEN, "")))
+
+    /** 供设置页显示的同步状态。 */
+    @JvmStatic
+    fun lastSyncText(): String {
+        val t = KV.get(KEY_LAST_SYNC, 0L)
+        return if (t == 0L) "尚未同步" else
+            java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
+                .format(java.util.Date(t))
+    }
+}

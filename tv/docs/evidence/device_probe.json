@@ -1,0 +1,59 @@
+{
+  "device": {
+    "adb": "emulator-5554",
+    "model": "NX789S",
+    "package": "com.cattv.tv",
+    "versionName": "1.3.4-TV-v84"
+  },
+  "apk": {
+    "path": "CatTV-TV-ARM32-v84-secv2.apk",
+    "bytes": 36562093,
+    "md5": "13f0c5210b021571ea5e25425d5233f7",
+    "sha256": "c0e06493980e6bdb27b6bd89804f7464ba7709794c61a88facafe791524ebb0b",
+    "entries": 1682,
+    "v2": true,
+    "v3": true,
+    "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded"
+  },
+  "backend_ini": {
+    "act": "ini",
+    "via": "secv2/v=2",
+    "endpoint": "http://fixbox.tmde.top",
+    "app_json": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
+    "app_jsonb": "",
+    "app_jsonc": "http://tv.tmde.top/box/duo.txt"
+  },
+  "tv_setting_ui": {
+    "vod_url": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
+    "live_url": "https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
+    "depot_panel_lines": [
+      "🚀番茄主",
+      "🚀番茄┃蜗牛",
+      "🚀番茄┃One线路",
+      "🚀番茄┃OK线路"
+    ],
+    "depot_entries_in_db": 36,
+    "depot_source": "http://tv.tmde.top/box/duo.txt"
+  },
+  "startup": {
+    "proxy_listen": "attachBaseContext",
+    "early_bind": "SecV2-EarlyBind 子线程 + join(3000)",
+    "handshake_sid_len": 76,
+    "https_fallback": "CN=auth-sq.tmde.top hostname mismatch",
+    "config_guard": "OK x3"
+  },
+  "errors": {
+    "ECONNREFUSED": 0,
+    "config_fetch_failed": 0,
+    "okhttp_url_null_npe": 0,
+    "fatal": 0
+  },
+  "proxy": {
+    "status": 200,
+    "api_json": 200,
+    "api_json_source": "ini.app_json",
+    "api_json_sites": 47
+  },
+  "backend_php_modified": false,
+  "acceptance": "PASS 51 / FAIL 0 / WAIVED 0"
+}

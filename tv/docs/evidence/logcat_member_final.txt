@@ -1,0 +1,608 @@
+--------- beginning of main
+12-14 13:57:28.591 16133 16133 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_close0.xml 
+12-14 13:57:28.591 16133 16133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:28.592 16133 16133 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:28.599 16133 16133 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:28.605 16133 16133 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:28.617 16133 16133 I main    : type=1400 audit(0.0:3968): avc: denied { open } for path="/data/local/cfg-zheni/app_xpt" dev="sdb2" ino=393426 scontext=u:r:shell:s0 tcontext=u:object_r:system_data_file:s0 tclass=file permissive=1
+12-14 13:57:28.617 16133 16133 I main    : type=1400 audit(0.0:3969): avc: denied { mounton } for path="/proc/cpuinfo" dev="proc" ino=4026531992 scontext=u:r:shell:s0 tcontext=u:object_r:proc_cpuinfo:s0 tclass=file permissive=1
+12-14 13:57:28.619 16133 16133 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:28.619 16133 16133 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:28.619 16133 16133 W app_process: Could not create mount namespace.
+12-14 13:57:28.619 16133 16133 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:28.619 16133 16133 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:28.619 16133 16133 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:28.619 16133 16133 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:28.630 16133 16133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+--------- beginning of system
+12-14 13:57:28.636  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:29.644 16133 16133 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-14 13:57:29.644  1590  2358 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4b6296c
+12-14 13:57:29.644  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:29.659 16133 16133 D AndroidRuntime: Shutting down VM
+12-14 13:57:29.799 16147 16147 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input keyevent 4 
+12-14 13:57:29.799 16147 16147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:29.800 16147 16147 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:29.807 16147 16147 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:29.813 16147 16147 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:29.826 16147 16147 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:29.826 16147 16147 W app_process: Could not create mount namespace.
+12-14 13:57:29.826 16147 16147 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:29.826 16147 16147 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:29.826 16147 16147 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:29.826 16147 16147 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:29.834 16147 16147 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:29.834 16147 16147 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20164980, downTime=20164980, deviceId=-1, source=0x101 }
+12-14 13:57:29.840 16147 16147 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20164980, downTime=20164980, deviceId=-1, source=0x101 }
+12-14 13:57:29.848  1590  7864 W SchedPolicy: add_tid_to_cgroup failed to write '2637' (No space left on device); fd=25
+12-14 13:57:29.851 16147 16147 D AndroidRuntime: Shutting down VM
+12-14 13:57:29.863  2637  2637 I RenderThread: type=1400 audit(0.0:3970): avc: denied { ioctl } for path="/dev/fastpipe" dev="tmpfs" ino=3122 ioctlcmd=6869 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:29.874  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:31.458 16157 16157 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_close1.xml 
+12-14 13:57:31.458 16157 16157 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:31.459 16157 16157 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:31.468 16157 16157 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:31.475 16157 16157 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:31.489 16157 16157 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:31.489 16157 16157 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:31.489 16157 16157 W app_process: Could not create mount namespace.
+12-14 13:57:31.489 16157 16157 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:31.489 16157 16157 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:31.489 16157 16157 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:31.489 16157 16157 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:31.501 16157 16157 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:31.514  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:32.520 16157 16157 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-14 13:57:32.520  1590  2358 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f2e1cb3
+12-14 13:57:32.524  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:32.531 16157 16157 D AndroidRuntime: Shutting down VM
+12-14 13:57:32.679 16171 16171 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input keyevent 4 
+12-14 13:57:32.679 16171 16171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:32.680 16171 16171 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:32.688 16171 16171 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:32.696 16171 16171 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:32.709 16171 16171 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:32.710 16171 16171 W app_process: Could not create mount namespace.
+12-14 13:57:32.710 16171 16171 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:32.710 16171 16171 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:32.710 16171 16171 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:32.710 16171 16171 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:32.718 16171 16171 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:32.718 16171 16171 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20167864, downTime=20167864, deviceId=-1, source=0x101 }
+12-14 13:57:32.727 16171 16171 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20167864, downTime=20167864, deviceId=-1, source=0x101 }
+12-14 13:57:32.739 16171 16171 D AndroidRuntime: Shutting down VM
+12-14 13:57:32.740  2177  2177 I oid.coreservice: type=1400 audit(0.0:3971): avc: denied { ioctl } for path="/dev/fastpipe" dev="tmpfs" ino=3122 ioctlcmd=6867 scontext=u:r:system_app:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:32.740 15351 15351 W InputEventReceiver: Attempted to finish an input event but the input event receiver has already been disposed.
+12-14 13:57:32.744  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:32.778  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:32.779  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 22 lines
+12-14 13:57:32.779  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:32.799  1457  1545 W SurfaceFlinger: Attempting to set client state on removed layer: Dim Layer for - Task=31#0
+12-14 13:57:32.799  1457  1545 W SurfaceFlinger: Attempting to set client state on removed layer: com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:32.799  1457  1545 W SurfaceFlinger: Attempting to destroy on removed layer: Dim Layer for - Task=31#0
+12-14 13:57:32.799  1457  1545 W SurfaceFlinger: Attempting to destroy on removed layer: com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:34.347 16181 16181 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_close2.xml 
+12-14 13:57:34.347 16181 16181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:34.348 16181 16181 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: |[seq:AMDC576] amdc request fail
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: java.net.SocketTimeoutException: failed to connect to /106.11.61.135 (port 80) from /172.16.1.15 (port 34264) after 20000ms
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at libcore.io.IoBridge.connect(IoBridge.java:129)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.net.Socket.connect(Socket.java:621)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:466)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:132)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:263)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.c.a(Taobao:59)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.c.a(Taobao:20)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.b$a.run(Taobao:10)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 13:57:34.349  2677 16112 E awcn.DispatchCore: 	at java.lang.Thread.run(Thread.java:764)
+12-14 13:57:34.357 16181 16181 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:34.362 16181 16181 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:34.377 16181 16181 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:34.377 16181 16181 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:34.377 16181 16181 W app_process: Could not create mount namespace.
+12-14 13:57:34.377 16181 16181 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:34.377 16181 16181 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:34.377 16181 16181 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:34.377 16181 16181 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:34.390 16181 16181 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:34.396  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:34.853  2637  2649 W System  : A resource failed to call close. 
+12-14 13:57:34.853  2637  2649 W System  : A resource failed to call close. 
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2bd5b; boundsInParent: Rect(0, 0 - 1824, 81); boundsInScreen: Rect(48, 1131 - 1872, 1080); packageName: com.cattv.tv; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.cattv.tv:id/danmaku; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2c11c; boundsInParent: Rect(0, 0 - 1824, 87); boundsInScreen: Rect(48, 1220 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2904f; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 1335 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 个性设置  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29410; boundsInParent: Rect(0, 0 - 1824, 1143); boundsInScreen: Rect(48, 1424 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@297d1; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2595 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 关于软件  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29b92; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2684 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:35.407 16181 16181 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-14 13:57:35.408  1590  2303 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@e2cda5d
+12-14 13:57:35.408  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:35.412 16181 16181 D AndroidRuntime: Shutting down VM
+12-14 13:57:35.548 16195 16195 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_top.xml 
+12-14 13:57:35.548 16195 16195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:35.549 16195 16195 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:35.556 16195 16195 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:35.563 16195 16195 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:35.576 16195 16195 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:35.576 16195 16195 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:35.576 16195 16195 W app_process: Could not create mount namespace.
+12-14 13:57:35.576 16195 16195 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:35.577 16195 16195 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:35.577 16195 16195 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:35.577 16195 16195 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:35.584 16195 16195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:35.592  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:36.427  1477  1477 W wificond: Scan already started
+12-14 13:57:36.604 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2bd65; boundsInParent: Rect(0, 0 - 1824, 81); boundsInScreen: Rect(48, 1131 - 1872, 1080); packageName: com.cattv.tv; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.cattv.tv:id/danmaku; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.604 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2c126; boundsInParent: Rect(0, 0 - 1824, 87); boundsInScreen: Rect(48, 1220 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.604 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29059; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 1335 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 个性设置  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.604 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2941a; boundsInParent: Rect(0, 0 - 1824, 1143); boundsInScreen: Rect(48, 1424 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.605 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@297db; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2595 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 关于软件  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.605 16195 16195 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29b9c; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2684 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:36.605 16195 16195 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-14 13:57:36.605  1590  2303 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c7fd7a0
+12-14 13:57:36.606  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:36.610 16195 16195 D AndroidRuntime: Shutting down VM
+12-14 13:57:36.748 16209 16209 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input tap 504 215 
+12-14 13:57:36.748 16209 16209 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:36.749 16209 16209 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:36.756 16209 16209 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:36.767 16209 16209 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:36.779 16209 16209 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:36.779 16209 16209 W app_process: Could not create mount namespace.
+12-14 13:57:36.779 16209 16209 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:36.779 16209 16209 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:36.779 16209 16209 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:36.779 16209 16209 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:36.786 16209 16209 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:36.787 16209 16209 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=504.0, y[0]=215.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20171932, downTime=20171932, deviceId=3, source=0x1002 }
+12-14 13:57:36.795 16209 16209 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=504.0, y[0]=215.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20171932, downTime=20171932, deviceId=3, source=0x1002 }
+12-14 13:57:36.804 16209 16209 D AndroidRuntime: Shutting down VM
+12-14 13:57:36.822  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:36.874  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:36.874  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 23 lines
+12-14 13:57:36.874  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:37.428  1590 15280 D WificondControl: Scan result ready event
+12-14 13:57:37.602 16219 16219 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input keyevent 66 
+12-14 13:57:37.602 16219 16219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:37.603 16219 16219 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:37.610 16219 16219 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:37.616 16219 16219 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:37.629 16219 16219 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:37.629 16219 16219 W app_process: Could not create mount namespace.
+12-14 13:57:37.629 16219 16219 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:37.629 16219 16219 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:37.629 16219 16219 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:37.629 16219 16219 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:37.637 16219 16219 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:37.637 16219 16219 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_ENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20172783, downTime=20172783, deviceId=-1, source=0x101 }
+12-14 13:57:37.647 16219 16219 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_ENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20172783, downTime=20172783, deviceId=-1, source=0x101 }
+12-14 13:57:37.650  1434  1434 I writer  : type=1400 audit(0.0:3972): avc: denied { ioctl } for path="/dev/fastpipe" dev="tmpfs" ino=3122 ioctlcmd=6867 scontext=u:r:hal_audio_default:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.654  1434  2616 D audio_hw_hal: raw_start_output_stream, stream=0xf5e1b000, sampleRate=48000, channel=2, bps=16, bufSize=4096
+12-14 13:57:37.665 16219 16219 D AndroidRuntime: Shutting down VM
+12-14 13:57:37.673  1444  1444 I allocator@2.0-s: type=1400 audit(0.0:3973): avc: denied { ioctl } for path="/dev/fastpipe" dev="tmpfs" ino=3122 ioctlcmd=6867 scontext=u:r:hal_graphics_allocator_default:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.676  1457  1968 D SurfaceFlinger: duplicate layer name: changing com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity to com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:37.677  1444  1444 I allocator@2.0-s: type=1400 audit(0.0:3974): avc: denied { read write } for name="fastpipe" dev="tmpfs" ino=3122 scontext=u:r:hal_graphics_allocator_default:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.677  1444  1444 I allocator@2.0-s: type=1400 audit(0.0:3975): avc: denied { open } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:hal_graphics_allocator_default:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.678  1590  2303 W SchedPolicy: add_tid_to_cgroup failed to write '2637' (No space left on device); fd=24
+12-14 13:57:37.680  1444  1444 I allocator@2.0-s: type=1400 audit(0.0:3976): avc: denied { read write } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.680  1457  1457 I Binder:1457_4: type=1400 audit(0.0:3977): avc: denied { getattr } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.680  1457  1457 I Binder:1457_4: type=1400 audit(0.0:3978): avc: denied { read write } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:untrusted_app:s0:c114,c256,c512,c768 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:37.682  1590  1603 E memtrack: Couldn't load memtrack module
+12-14 13:57:37.682  1590  1603 W android.os.Debug: failed to get memory consumption info: -1
+12-14 13:57:37.682  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:37.685 15351 15389 E EGL_emulation: tid 15389: eglSurfaceAttrib(1504): error 0x3009 (EGL_BAD_MATCH)
+12-14 13:57:37.685 15351 15389 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0xd45f2700, error=EGL_BAD_MATCH
+12-14 13:57:37.688  1590  1603 E memtrack: Couldn't load memtrack module
+12-14 13:57:37.688  1590  1603 W android.os.Debug: failed to get memory consumption info: -1
+12-14 13:57:37.696  1590  1603 E memtrack: Couldn't load memtrack module
+12-14 13:57:37.696  1590  1603 W android.os.Debug: failed to get memory consumption info: -1
+12-14 13:57:37.696  2177  2177 I chatty  : uid=1000(system) com.android.coreservice identical 2 lines
+12-14 13:57:37.697  1590 15280 D NotificationService: notify pkg=android pid=1590
+12-14 13:57:37.697  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:37.698  1590  2303 D NotificationService: notify pkg=android pid=1590
+12-14 13:57:37.715  2637 14878 E EGL_emulation: tid 14878: eglSurfaceAttrib(1504): error 0x3009 (EGL_BAD_MATCH)
+12-14 13:57:37.715  2637 14878 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0x763888a31700, error=EGL_BAD_MATCH
+12-14 13:57:39.062 16238 16238 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_login_dialog.xml 
+12-14 13:57:39.062 16238 16238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:39.063 16238 16238 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:39.070 16238 16238 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:39.077 16238 16238 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:39.088 16238 16238 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:39.089 16238 16238 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:39.089 16238 16238 W app_process: Could not create mount namespace.
+12-14 13:57:39.089 16238 16238 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:39.089 16238 16238 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:39.089 16238 16238 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:39.089 16238 16238 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:39.096 16238 16238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:39.103  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: |[seq:AMDC573] amdc request fail
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: java.net.SocketTimeoutException: failed to connect to /106.11.61.135 (port 80) from /172.16.1.15 (port 34272) after 20000ms
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at libcore.io.IoBridge.connectErrno(IoBridge.java:185)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at libcore.io.IoBridge.connect(IoBridge.java:129)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:137)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.net.Socket.connect(Socket.java:621)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:145)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:141)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:112)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:184)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:126)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:95)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:281)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:224)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:466)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:132)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:263)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.c.a(Taobao:59)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.c.a(Taobao:20)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at anet.channel.strategy.dispatch.b$a.run(Taobao:10)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:458)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:301)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 13:57:39.213  2718 16115 E awcn.DispatchCore: 	at java.lang.Thread.run(Thread.java:764)
+12-14 13:57:40.107 16238 16238 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-14 13:57:40.108  1590 15280 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ea62483
+12-14 13:57:40.108  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:40.118 16238 16238 D AndroidRuntime: Shutting down VM
+12-14 13:57:40.263 16254 16254 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:40.263 16254 16254 D vndksupport: Loading /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so from current namespace instead of sphal namespace.
+12-14 13:57:40.264 16254 16254 D vndksupport: Loading /vendor/lib64/hw/gralloc.default.so from current namespace instead of sphal namespace.
+12-14 13:57:40.266 16254 16254 I         : fastpipe: Connect success
+12-14 13:57:40.267 16254 16254 I         : fastpipe: Connect success
+12-14 13:57:40.267 16254 16254 D HostConnection: HostRPC::connect sucess: app=screencap, pid=16254, tid=16254, this=0x763893ee4540
+12-14 13:57:40.267 16254 16254 D HostConnection: queryAndSetGLESMaxVersion select gles-version: 3.1 hostGLVersion:46 process:screencap
+12-14 13:57:40.439 16256 16256 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input tap 477 491 
+12-14 13:57:40.439 16256 16256 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:40.440 16256 16256 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:40.447 16256 16256 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:40.453 16256 16256 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:40.466 16256 16256 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:40.467 16256 16256 W app_process: Could not create mount namespace.
+12-14 13:57:40.467 16256 16256 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:40.467 16256 16256 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:40.467 16256 16256 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:40.467 16256 16256 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:40.474 16256 16256 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:40.475 16256 16256 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=477.0, y[0]=491.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20175621, downTime=20175621, deviceId=3, source=0x1002 }
+12-14 13:57:40.484 16256 16256 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=477.0, y[0]=491.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20175621, downTime=20175621, deviceId=3, source=0x1002 }
+12-14 13:57:40.493 16256 16256 D AndroidRuntime: Shutting down VM
+12-14 13:57:40.493  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:40.493  1590  1600 D NotificationService: notify pkg=android pid=1590
+12-14 13:57:40.519  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:40.520  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 25 lines
+12-14 13:57:40.520  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:40.594 16266 16266 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input text tvsec2026 
+12-14 13:57:40.594 16266 16266 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:40.596 16266 16266 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:40.603 16266 16266 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:40.609 16266 16266 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:40.621 16266 16266 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:40.622 16266 16266 W app_process: Could not create mount namespace.
+12-14 13:57:40.622 16266 16266 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:40.622 16266 16266 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:40.622 16266 16266 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:40.622 16266 16266 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:40.629 16266 16266 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:40.630 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_T, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.637 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_T, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.644 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_V, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.652 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_V, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.659 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_S, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.667 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_S, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.674 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_E, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.681 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_E, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.689 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_C, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.697 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_C, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.705 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.714 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.724 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_0, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.733 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_0, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.740  1434  1571 D audio_hw_hal: log_func, out_standby
+12-14 13:57:40.740  1434  1571 D audio_hw_hal: raw_close_output_stream, dev=0xf5e18000, stream =0xf5e1b000
+12-14 13:57:40.740  1434  1571 D audio_hw_hal: raw_close_output_stream, stream=0xf5e1b000,  success!
+12-14 13:57:40.742 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.747  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:40.747  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 25 lines
+12-14 13:57:40.747  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:40.750 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.757 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_6, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.764 16266 16266 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_6, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20175776, downTime=20175776, deviceId=-1, source=0x101 }
+12-14 13:57:40.771 16266 16266 D AndroidRuntime: Shutting down VM
+12-14 13:57:40.870 16279 16279 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input tap 477 582 
+12-14 13:57:40.870 16279 16279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:40.871 16279 16279 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:40.879 16279 16279 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:40.885 16279 16279 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:40.898 16279 16279 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:40.898 16279 16279 W app_process: Could not create mount namespace.
+12-14 13:57:40.898 16279 16279 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:40.898 16279 16279 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:40.898 16279 16279 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:40.898 16279 16279 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:40.905 16279 16279 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:40.907 16279 16279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=477.0, y[0]=582.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20176052, downTime=20176052, deviceId=3, source=0x1002 }
+12-14 13:57:40.914 16279 16279 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=477.0, y[0]=582.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20176052, downTime=20176052, deviceId=3, source=0x1002 }
+12-14 13:57:40.922 16279 16279 D AndroidRuntime: Shutting down VM
+12-14 13:57:40.938  1590  1600 D NotificationService: notify pkg=android pid=1590
+12-14 13:57:40.939  2177  2177 I chatty  : uid=1000(system) com.android.coreservice identical 6 lines
+12-14 13:57:40.940  1590 15280 D NotificationService: notify pkg=android pid=1590
+12-14 13:57:40.940  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:41.018 16289 16289 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input text tvsec2026 
+12-14 13:57:41.018 16289 16289 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:41.019 16289 16289 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:41.026 16289 16289 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:41.032 16289 16289 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:41.046 16289 16289 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:41.046 16289 16289 W app_process: Could not create mount namespace.
+12-14 13:57:41.046 16289 16289 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:41.046 16289 16289 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:41.046 16289 16289 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:41.046 16289 16289 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:41.054 16289 16289 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:41.054 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_T, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.069 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_T, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.075 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_V, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.083 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_V, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.092 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_S, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.101 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_S, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.109 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_E, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.118  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:41.119  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 27 lines
+12-14 13:57:41.119  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:41.125 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_E, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.132 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_C, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.139 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_C, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.149 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.156 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.163 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_0, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.170 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_0, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.177 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.184 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_2, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.190 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_6, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.197 16289 16289 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_6, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20176201, downTime=20176201, deviceId=-1, source=0x101 }
+12-14 13:57:41.205 16289 16289 D AndroidRuntime: Shutting down VM
+12-14 13:57:41.238  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:41.238  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 29 lines
+12-14 13:57:41.238  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:41.795 16299 16299 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_login_filled.xml 
+12-14 13:57:41.795 16299 16299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:41.796 16299 16299 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:41.803 16299 16299 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:41.808 16299 16299 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:41.821 16299 16299 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:41.821 16299 16299 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:41.821 16299 16299 W app_process: Could not create mount namespace.
+12-14 13:57:41.821 16299 16299 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:41.821 16299 16299 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:41.821 16299 16299 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:41.821 16299 16299 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:41.828 16299 16299 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:41.837  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:42.843 16299 16299 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-14 13:57:42.843  1590  1600 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@c6b51d7
+12-14 13:57:42.843  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:42.856 16299 16299 D AndroidRuntime: Shutting down VM
+12-14 13:57:42.988 16313 16313 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input tap 1443 700 
+12-14 13:57:42.988 16313 16313 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:42.989 16313 16313 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:42.999 16313 16313 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:43.006 16313 16313 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:43.019 16313 16313 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:43.019 16313 16313 W app_process: Could not create mount namespace.
+12-14 13:57:43.019 16313 16313 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:43.019 16313 16313 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:43.019 16313 16313 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:43.019 16313 16313 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:43.026 16313 16313 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:43.028 16313 16313 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=1443.0, y[0]=700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20178172, downTime=20178172, deviceId=3, source=0x1002 }
+12-14 13:57:43.036 16313 16313 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=1443.0, y[0]=700.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20178172, downTime=20178172, deviceId=3, source=0x1002 }
+12-14 13:57:43.043 16313 16313 D AndroidRuntime: Shutting down VM
+12-14 13:57:43.051 15351 15351 W System.err: java.lang.Exception: Toast callstack! strTip=正在连接后台…
+12-14 13:57:43.052  1434  2616 D audio_hw_hal: raw_start_output_stream, stream=0xf5e1b000, sampleRate=48000, channel=2, bps=16, bufSize=4096
+12-14 13:57:43.052 15351 15351 W System.err: 	at android.widget.Toast.show(Toast.java:143)
+12-14 13:57:43.052 15351 15351 W System.err: 	at tvsec.SettingSections$MemberCenterUi$5.onClick(SettingSections.java:436)
+12-14 13:57:43.052 15351 15351 W System.err: 	at com.android.internal.app.AlertController$ButtonHandler.handleMessage(AlertController.java:172)
+12-14 13:57:43.052 15351 15351 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 13:57:43.052 15351 15351 W System.err: 	at android.os.Looper.loop(Looper.java:193)
+12-14 13:57:43.052 15351 15351 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:6838)
+12-14 13:57:43.052 15351 15351 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 13:57:43.052 15351 15351 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-14 13:57:43.052 15351 15351 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:860)
+12-14 13:57:43.054 15351 15389 D OpenGLRenderer: endAllActiveAnimators on 0xc3f44800 (RippleDrawable) with handle 0xc871b870
+12-14 13:57:43.077  1590  2303 W SchedPolicy: add_tid_to_cgroup failed to write '2637' (No space left on device); fd=25
+12-14 13:57:43.080 15351 15389 E EGL_emulation: tid 15389: eglSurfaceAttrib(1504): error 0x3009 (EGL_BAD_MATCH)
+12-14 13:57:43.080 15351 15389 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0xd45f2700, error=EGL_BAD_MATCH
+12-14 13:57:43.094  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:43.119  1457  1968 W SurfaceFlinger: Attempting to set client state on removed layer: com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:43.119  1457  1968 W SurfaceFlinger: Attempting to destroy on removed layer: com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:43.119  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:43.137  1457  1917 W SurfaceFlinger: Attempting to set client state on removed layer: Dim Layer for - Task=31#0
+12-14 13:57:43.137  1457  1917 W SurfaceFlinger: Attempting to destroy on removed layer: Dim Layer for - Task=31#0
+12-14 13:57:43.210 15351 16323 I SecV2   : MemberCenter: 登录成功：tvsec2026
+12-14 13:57:43.211 15351 15351 W System.err: java.lang.Exception: Toast callstack! strTip=登录成功：tvsec2026
+12-14 13:57:43.211 15351 15351 W System.err: 	at android.widget.Toast.show(Toast.java:143)
+12-14 13:57:43.211 15351 15351 W System.err: 	at tvsec.SettingSections$MemberCenterUi$5$1$1.run(SettingSections.java:451)
+12-14 13:57:43.211 15351 15351 W System.err: 	at android.os.Handler.handleCallback(Handler.java:873)
+12-14 13:57:43.211 15351 15351 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-14 13:57:43.211 15351 15351 W System.err: 	at android.os.Looper.loop(Looper.java:193)
+12-14 13:57:43.211 15351 15351 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:6838)
+12-14 13:57:43.211 15351 15351 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 13:57:43.211 15351 15351 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-14 13:57:43.211 15351 15351 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:860)
+12-14 13:57:43.213  1457  2315 D SurfaceFlinger: duplicate layer name: changing Surface(name=ada3565 Toast)/@0xaf2ac1d - animation-leash to Surface(name=ada3565 Toast)/@0xaf2ac1d - animation-leash#1
+12-14 13:57:43.214  1590  1600 W NotificationService: Toast already killed. pkg=com.cattv.tv callback=android.app.ITransientNotification$Stub$Proxy@bebbb24
+12-14 13:57:43.229  1457  2315 D SurfaceFlinger: duplicate layer name: changing Toast to Toast#1
+12-14 13:57:43.235 15351 15389 E EGL_emulation: tid 15389: eglSurfaceAttrib(1504): error 0x3009 (EGL_BAD_MATCH)
+12-14 13:57:43.235 15351 15389 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0xd45f2700, error=EGL_BAD_MATCH
+12-14 13:57:43.260  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:43.261  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 22 lines
+12-14 13:57:43.261  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:46.125  1434  1571 D audio_hw_hal: log_func, out_standby
+12-14 13:57:46.125  1434  1571 D audio_hw_hal: raw_close_output_stream, dev=0xf5e18000, stream =0xf5e1b000
+12-14 13:57:46.125  1434  1571 D audio_hw_hal: raw_close_output_stream, stream=0xf5e1b000,  success!
+12-14 13:57:46.566  1590  1613 W WindowManager: Unable to start animation, surface is null or no children.
+12-14 13:57:46.715  1590 15280 W NotificationService: Toast already killed. pkg=com.cattv.tv callback=android.app.ITransientNotification$Stub$Proxy@b7245c1
+12-14 13:57:46.871  1457  1544 W SurfaceFlinger: Attempting to destroy on removed layer: ae78042 Toast#0
+12-14 13:57:48.083  2637  2649 W System  : A resource failed to call close. 
+12-14 13:57:48.083  2637  2649 W System  : A resource failed to call close. 
+12-14 13:57:52.940  1457  1457 I Binder:1457_1: type=1400 audit(0.0:3983): avc: denied { read write } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:shell:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:52.940 16327 16327 I screencap: type=1400 audit(0.0:3984): avc: denied { open } for path="/dev/fastpipe" dev="tmpfs" ino=3122 scontext=u:r:shell:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:52.942 16327 16327 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:52.942 16327 16327 D vndksupport: Loading /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so from current namespace instead of sphal namespace.
+12-14 13:57:52.942 16327 16327 D vndksupport: Loading /vendor/lib64/hw/gralloc.default.so from current namespace instead of sphal namespace.
+12-14 13:57:52.943 16327 16327 I screencap: type=1400 audit(0.0:3985): avc: denied { ioctl } for path="/dev/fastpipe" dev="tmpfs" ino=3122 ioctlcmd=6864 scontext=u:r:shell:s0 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1
+12-14 13:57:52.947 16327 16327 I         : fastpipe: Connect success
+12-14 13:57:52.948 16327 16327 I         : fastpipe: Connect success
+12-14 13:57:52.948 16327 16327 D HostConnection: HostRPC::connect sucess: app=screencap, pid=16327, tid=16327, this=0x763893ee4540
+12-14 13:57:52.948 16327 16327 D HostConnection: queryAndSetGLESMaxVersion select gles-version: 3.1 hostGLVersion:46 process:screencap
+12-14 13:57:53.126 16329 16329 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_after_login.xml 
+12-14 13:57:53.126 16329 16329 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:53.127 16329 16329 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:53.135 16329 16329 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:53.141 16329 16329 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:53.155 16329 16329 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:53.155 16329 16329 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:53.156 16329 16329 W app_process: Could not create mount namespace.
+12-14 13:57:53.156 16329 16329 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:53.156 16329 16329 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:53.156 16329 16329 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:53.156 16329 16329 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:53.163 16329 16329 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:53.169  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2bd80; boundsInParent: Rect(0, 0 - 1824, 81); boundsInScreen: Rect(48, 1131 - 1872, 1080); packageName: com.cattv.tv; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.cattv.tv:id/danmaku; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2c141; boundsInParent: Rect(0, 0 - 1824, 87); boundsInScreen: Rect(48, 1220 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29074; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 1335 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 个性设置  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29435; boundsInParent: Rect(0, 0 - 1824, 1143); boundsInScreen: Rect(48, 1424 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@297f6; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2595 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 关于软件  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29bb7; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2684 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:54.182 16329 16329 W AccessibilityNodeInfoDumper: Fetch time: 8ms
+12-14 13:57:54.187  1590 15280 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@9463554
+12-14 13:57:54.188  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:54.192 16329 16329 D AndroidRuntime: Shutting down VM
+12-14 13:57:54.325 16343 16343 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_pre_vip.xml 
+12-14 13:57:54.325 16343 16343 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:54.326 16343 16343 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:54.333 16343 16343 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:54.339 16343 16343 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:54.352 16343 16343 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:54.352 16343 16343 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:54.352 16343 16343 W app_process: Could not create mount namespace.
+12-14 13:57:54.352 16343 16343 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:54.352 16343 16343 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:54.352 16343 16343 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:54.352 16343 16343 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:54.360 16343 16343 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:57:54.366  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:54.738  2777  2983 D TiktokSdkManager: The worker:sender start to work...
+12-14 13:57:54.738  2777  2983 D TiktokSdkManager: Send events with header:{"platform":"Android","sdk_lib":"Android","device_model":"NX789S","device_brand":"nubia","device_manufacturer":"nubia","cpu_abi":"arm64-v8a","sdk_target_version":29,"git_hash":"0122b9a","os":"Android","os_api":28,"os_version":"9","sdk_version":6160990,"sdk_version_code":16160589,"sdk_version_name":"6.16.9","channel":"zhanshenliege017","not_request_sender":0,"aid":"775067","density_dpi":280,"display_density":"xhdpi","resolution":"1080x1920","language":"zh","timezone":8,"region":"CN","tz_name":"Asia\/Shanghai","tz_offset":28800,"build_serial":"00c153fa","serial_number":"00c153fa","sim_serial_number":[{"sim_serial_number":"89014103211118510720"}],"access":"wifi","package":"com.zslg.a10017","app_version":"4.9.1","app_version_minor":"","version_code":400000086,"update_version_code":400000086,"manifest_version_code":400000086,"rom":"G9700FXXU1APFO","rom_version":"PQ3A.190705.09211140 release-keys","bd_did":"CPU6XHOUL6E2FANTQRFZNQJ3SOUMFMRR64ARHWU72THC5D2UA2UA01","install_id":"2407250423193657","ssid":"ce39b18e-bc10-4093-9f5e-1e4f751bbe03","register_time":1797225407188,"sig_hash":"e89b158e4bcf988ebd09eb83f5378e87","sim_region":"cn","carrier":"CHINA MOBILE","mcc_mnc":"46000","clientudid":"184ca307-2153-4892-b818-bf6109e35584","openudid":"31c5dc9f284bef2d","cdid":"30cbcbbc-81f3-4ae2-b9be-0ac3012367e5","click_id":"EOf-8qLWkasDGO6sn43BAiDo25CQwK28BzAMOMG4AkIiMjAyNjEyMTAxOTIwNTlDREE0QzE2QUE0QTBBRkE4MDQ2QkjBuAKQAQA","click_id_source":"APK","client_anpi":"fe80::2db:b1ff:fe32:8850%wlan0","ab_sdk_version":""}
+12-14 13:57:54.738  2777  2983 D TiktokSdkManager: Pack events for appId:775067 start...
+12-14 13:57:54.739  2777  2983 D TiktokSdkManager: 0 packs to be sent
+12-14 13:57:54.739  2777  2983 D TiktokSdkManager: The worker:sender worked:success.
+12-14 13:57:55.383 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2bd8c; boundsInParent: Rect(0, 0 - 1824, 81); boundsInScreen: Rect(48, 1131 - 1872, 1080); packageName: com.cattv.tv; className: androidx.appcompat.widget.LinearLayoutCompat; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.cattv.tv:id/danmaku; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.383 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2c14d; boundsInParent: Rect(0, 0 - 1824, 87); boundsInScreen: Rect(48, 1220 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.383 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29080; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 1335 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 个性设置  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.383 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29441; boundsInParent: Rect(0, 0 - 1824, 1143); boundsInScreen: Rect(48, 1424 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.384 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29802; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2595 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.TextView; text: 关于软件  ▾; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.384 16343 16343 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29bc3; boundsInParent: Rect(0, 0 - 1824, 89); boundsInScreen: Rect(48, 2684 - 1872, 1080); packageName: com.cattv.tv; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-14 13:57:55.384 16343 16343 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-14 13:57:55.384  1590  1600 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@ed58c43
+12-14 13:57:55.385  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:57:55.390 16343 16343 D AndroidRuntime: Shutting down VM
+12-14 13:57:55.518 16357 16357 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input tap 504 399 
+12-14 13:57:55.518 16357 16357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:55.519 16357 16357 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:55.526 16357 16357 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:55.532 16357 16357 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:55.545 16357 16357 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:55.545 16357 16357 W app_process: Could not create mount namespace.
+12-14 13:57:55.545 16357 16357 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:55.545 16357 16357 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:55.545 16357 16357 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:55.545 16357 16357 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:55.552 16357 16357 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:55.553 16357 16357 I Input   : injectMotionEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=504.0, y[0]=399.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20190698, downTime=20190698, deviceId=3, source=0x1002 }
+12-14 13:57:55.561 16357 16357 I Input   : injectMotionEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=504.0, y[0]=399.0, toolType[0]=TOOL_TYPE_UNKNOWN, buttonState=0, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=20190698, downTime=20190698, deviceId=3, source=0x1002 }
+12-14 13:57:55.568 16357 16357 D AndroidRuntime: Shutting down VM
+12-14 13:57:55.572  2177  2177 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1531 android.content.ContextWrapper.startService:664 android.content.ContextWrapper.startService:664 com.android.coreservice.CoreBroadcastReceiver.onReceive:70 android.app.ActivityThread.handleReceiver:3424 
+12-14 13:57:56.360 16371 16371 I appproc : app_process main with argv: /system/bin com.android.commands.input.Input keyevent 66 
+12-14 13:57:56.361 16371 16371 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:57:56.361 16371 16371 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:57:56.369 16371 16371 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:57:56.375 16371 16371 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:57:56.387 16371 16371 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:57:56.387 16371 16371 W app_process: Could not create mount namespace.
+12-14 13:57:56.387 16371 16371 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:57:56.387 16371 16371 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:57:56.387 16371 16371 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:57:56.387 16371 16371 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:57:56.395 16371 16371 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-14 13:57:56.395 16371 16371 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_ENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20191541, downTime=20191541, deviceId=-1, source=0x101 }
+12-14 13:57:56.397  1590  1590 I InputDispatcher: type=1400 audit(0.0:3986): avc: denied { call } for scontext=u:r:system_server:s0 tcontext=u:r:init:s0 tclass=binder permissive=1
+12-14 13:57:56.406 16371 16371 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_ENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=20191541, downTime=20191541, deviceId=-1, source=0x101 }
+12-14 13:57:56.414 16371 16371 D AndroidRuntime: Shutting down VM
+12-14 13:57:56.414  1434  2616 D audio_hw_hal: raw_start_output_stream, stream=0xf5e1b000, sampleRate=48000, channel=2, bps=16, bufSize=4096
+12-14 13:57:56.434  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:56.435  1590  1597 I chatty  : uid=1000(system) FinalizerDaemon identical 20 lines
+12-14 13:57:56.435  1590  1597 W System  : A resource failed to call close. 
+12-14 13:57:56.535  1457  1917 D SurfaceFlinger: duplicate layer name: changing com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity to com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity#1
+12-14 13:57:56.540 15351 15389 E EGL_emulation: tid 15389: eglSurfaceAttrib(1504): error 0x3009 (EGL_BAD_MATCH)
+12-14 13:57:56.540 15351 15389 W OpenGLRenderer: Failed to set EGL_SWAP_BEHAVIOR on surface 0xc8af1c80, error=EGL_BAD_MATCH
+12-14 13:57:57.716  1590  1590 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@4f9e8e2
+12-14 13:57:59.503  1434  1571 D audio_hw_hal: log_func, out_standby
+12-14 13:57:59.503  1434  1571 D audio_hw_hal: raw_close_output_stream, dev=0xf5e18000, stream =0xf5e1b000
+12-14 13:57:59.503  1434  1571 D audio_hw_hal: raw_close_output_stream, stream=0xf5e1b000,  success!
+12-14 13:58:00.679  2677  3111 I tnet-jni: 55 - [spdySessionCloseCallback] - errorCode = -3704
+12-14 13:58:00.679  2677  3111 I tnet-jni: 55 - [SpdySessionCallBack.spdySessionCloseCallback] - org.android.spdy.SpdySession@8ef719b
+12-14 13:58:00.679  2677  3111 D tnet-jni: 55 - [SpdySession.cleanUp] - 
+12-14 13:58:00.684  2677  3111 D tnet-jni: 55 - [SpdySession.cleanUp] - 
+12-14 13:58:01.804 16382 16382 I appproc : app_process main with argv: /system/bin com.android.commands.uiautomator.Launcher dump /sdcard/lv_vip_dialog.xml 
+12-14 13:58:01.804 16382 16382 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-14 13:58:01.806 16382 16382 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:58:01.813 16382 16382 V libnb   : enter native_bridge2_isCompatibleWith 3
+12-14 13:58:01.819 16382 16382 I libnb   : Found /system/lib64/libhoudini.so version 3
+12-14 13:58:01.833 16382 16382 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:58:01.833 16382 16382 I app_process: The ClassLoaderContext is a special shared library.
+12-14 13:58:01.833 16382 16382 W app_process: Could not create mount namespace.
+12-14 13:58:01.833 16382 16382 D nativebridge: PreInitializeNativeBridge name=unknown instruction_set=x86_64
+12-14 13:58:01.833 16382 16382 W nativebridge: Failed to bind-mount /data/local/cfg-zheni/ as /proc/cpuinfo: No such file or directory
+12-14 13:58:01.833 16382 16382 W nativebridge: Failed to bind-mount /system/lib64/x86_64/cpuinfo as /proc/cpuinfo: Operation not permitted
+12-14 13:58:01.833 16382 16382 D nativebridge: call UnloadNativeBridge! state=2
+12-14 13:58:01.841 16382 16382 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-14 13:58:01.847  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:58:02.853 16382 16382 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-14 13:58:02.853  1590 15280 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@5b33bee
+12-14 13:58:02.857  1590  1590 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-14 13:58:02.862 16382 16382 D AndroidRuntime: Shutting down VM
+12-14 13:58:03.000 16398 16398 E cutils-trace: Error opening trace file: No such file or directory (2)
+12-14 13:58:03.000 16398 16398 D vndksupport: Loading /vendor/lib64/hw/android.hardware.graphics.mapper@2.0-impl.so from current namespace instead of sphal namespace.
+12-14 13:58:03.000 16398 16398 D vndksupport: Loading /vendor/lib64/hw/gralloc.default.so from current namespace instead of sphal namespace.
+12-14 13:58:03.002 16398 16398 I         : fastpipe: Connect success
+12-14 13:58:03.003 16398 16398 I         : fastpipe: Connect success
+12-14 13:58:03.003 16398 16398 D HostConnection: HostRPC::connect sucess: app=screencap, pid=16398, tid=16398, this=0x763893ee4540
+12-14 13:58:03.003 16398 16398 D HostConnection: queryAndSetGLESMaxVersion select gles-version: 3.1 hostGLVersion:46 process:screencap

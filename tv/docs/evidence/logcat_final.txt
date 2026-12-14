@@ -1,0 +1,34 @@
+12-14 12:06:50.889  7586  7586 I SecV2   : SecProxy: listening 127.0.0.1:9979
+12-14 12:06:50.924  7586  7604 I SecV2   : SecConfigInject: scan /data/user/0/com.cattv.tv/databases files=[]
+12-14 12:06:50.934  7586  7604 I SecV2   : SecConfigInject: config -> http://127.0.0.1:9979/api.json via created tv
+12-14 12:06:50.935  7586  7604 I SecV2   : SecBootstrap: early config injected via tv
+12-14 12:06:51.255  7586  7604 W SecV2   : SecureLinkV2: handshake via https://fixbox.tmde.top failed: Hostname fixbox.tmde.top not verified:
+12-14 12:06:51.255  7586  7604 W SecV2   :     certificate: sha1/zlhNkeMW9z8FUd2cQdhXnxDG4jU=
+12-14 12:06:51.255  7586  7604 W SecV2   :     DN: CN=auth-sq.tmde.top
+12-14 12:06:51.255  7586  7604 W SecV2   :     subjectAltNames: [auth-sq.tmde.top]
+12-14 12:06:51.376  7586  7604 I SecV2   : SecConfigInject: scan /data/user/0/com.cattv.tv/databases files=[tv:77824]
+12-14 12:06:51.382  7586  7604 I SecV2   : SecConfigInject: config -> http://127.0.0.1:9979/api.json via tv
+12-14 12:06:51.382  7586  7604 I SecV2   : SecBootstrap: config injected via tv
+12-14 12:06:51.382  7586  7604 I SecV2   : SecBootstrap: ready {"secv2_ready":true,"handshake":true,"endpoint":"http:\/\/fixbox.tmde.top","sid_len":76,"user":"","config_cached":true,"proxy_port":9979,"api_url":"http:\/\/127.0.0.1:9979\/api.json"}
+12-14 12:06:52.940  7586  7663 W System.err: java.util.concurrent.ExecutionException: com.whl.quickjs.wrapper.QuickJSException: unexpected token in expression: '<'
+12-14 12:06:52.941  7586  7663 W System.err:     at http://fixbox.tmde.top/app/demo_public_vod.json:1
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.FutureTask.report(FutureTask.java:123)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.FutureTask.get(FutureTask.java:193)
+12-14 12:06:52.941  7586  7663 W System.err: 	at com.fongmi.quickjs.crawler.Spider.init(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:13)
+12-14 12:06:52.941  7586  7663 W System.err: 	at re1.apply(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:61)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1715)
+12-14 12:06:52.941  7586  7663 W System.err: 	at ya.q(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:53)
+12-14 12:06:52.941  7586  7663 W System.err: 	at com.fongmi.android.tv.bean.Site.spider(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:19)
+12-14 12:06:52.941  7586  7663 W System.err: 	at u33.call(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:20)
+12-14 12:06:52.941  7586  7663 W System.err: 	at fo3.run(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:40)
+12-14 12:06:52.941  7586  7663 W System.err: 	at go3.run(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:4)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.lang.Thread.run(Thread.java:764)
+12-14 12:06:52.941  7586  7663 W System.err: Caused by: com.whl.quickjs.wrapper.QuickJSException: unexpected token in expression: '<'
+12-14 12:06:52.941  7586  7663 W System.err:     at http://fixbox.tmde.top/app/demo_public_vod.json:1
+12-14 12:06:52.941  7586  7663 W System.err: 	at com.whl.quickjs.wrapper.QuickJSContext.evaluateModule(Native Method)
+12-14 12:06:52.941  7586  7663 W System.err: 	at com.whl.quickjs.wrapper.QuickJSContext.evaluateModule(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:10)
+12-14 12:06:52.941  7586  7663 W System.err: 	at v63.call(r8-map-id-d026c2a87fca83eb3fbc9bc4a543945c42d4a04731bc8adb7538b02789827cfe:121)
+12-14 12:06:52.941  7586  7663 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-14 12:06:52.941  7586  7663 W System.err: 	... 3 more

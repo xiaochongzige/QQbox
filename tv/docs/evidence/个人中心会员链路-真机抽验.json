@@ -1,0 +1,51 @@
+{
+  "top": [
+    "个人中心  ▾",
+    "登录",
+    "注册",
+    "我的会员",
+    "退出登录",
+    "订阅管理  ▾",
+    "点播 · 后台下发",
+    "直播 · 后台下发",
+    "壁纸 · 后台下发",
+    "播放设置  ▾",
+    "播放参数"
+  ],
+  "login_dialog": [
+    "登录",
+    "账号",
+    "密码（6-18 位）",
+    "取消",
+    "登录"
+  ],
+  "login_dialog_png": 114988,
+  "submit": true,
+  "login_result_png": 155627,
+  "after_login": [
+    "个人中心  ▾",
+    "登录",
+    "注册",
+    "我的会员",
+    "退出登录",
+    "订阅管理  ▾",
+    "点播 · 后台下发",
+    "直播 · 后台下发",
+    "壁纸 · 后台下发",
+    "播放设置  ▾",
+    "播放参数"
+  ],
+  "vip_dialog": [
+    "我的会员",
+    "账号 tvsec2026 · 会员到期 1797229563&#10;会员校验成功：验证成功",
+    "知道了"
+  ],
+  "vip_png": 130730,
+  "key_logs": [
+    "12-14 13:57:43.051 15351 15351 W System.err: java.lang.Exception: Toast callstack! strTip=正在连接后台…",
+    "12-14 13:57:43.052 15351 15351 W System.err: \tat tvsec.SettingSections$MemberCenterUi$5.onClick(SettingSections.java:436)",
+    "12-14 13:57:43.210 15351 16323 I SecV2   : MemberCenter: 登录成功：tvsec2026",
+    "12-14 13:57:43.211 15351 15351 W System.err: java.lang.Exception: Toast callstack! strTip=登录成功：tvsec2026",
+    "12-14 13:57:43.211 15351 15351 W System.err: \tat tvsec.SettingSections$MemberCenterUi$5$1$1.run(SettingSections.java:451)"
+  ]
+}

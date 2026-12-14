@@ -1,0 +1,23 @@
+12-14 12:51:21.480 10754 10754 I SecV2   : SecProxy: listening 127.0.0.1:9979
+12-14 12:51:21.674 10754 10771 W SecV2   : SecureLinkV2: handshake via https://fixbox.tmde.top failed: Hostname fixbox.tmde.top not verified:
+12-14 12:51:21.674 10754 10771 W SecV2   :     certificate: sha1/zlhNkeMW9z8FUd2cQdhXnxDG4jU=
+12-14 12:51:21.674 10754 10771 W SecV2   :     DN: CN=auth-sq.tmde.top
+12-14 12:51:21.674 10754 10771 W SecV2   :     subjectAltNames: [auth-sq.tmde.top]
+12-14 12:51:21.950 10754 10771 I SecV2   : BackendIni: ini app_json=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json app_jsonc=http://tv.tmde.top/box/duo.txt app_jsonb=
+12-14 12:51:21.959 10754 10771 I SecV2   : SecConfigInject: config -> http://127.0.0.1:9979/api.json via created tv
+12-14 12:51:22.116 10754 10771 I SecV2   : SecConfigInject: depot entries 36 from http://tv.tmde.top/box/duo.txt
+12-14 12:51:22.117 10754 10771 I SecV2   : SecBootstrap: early backend config vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via created tv depot_entries=36
+12-14 12:51:22.297 10754 10782 W SecV2   : SecureLinkV2: handshake via https://fixbox.tmde.top failed: Hostname fixbox.tmde.top not verified:
+12-14 12:51:22.297 10754 10782 W SecV2   :     certificate: sha1/zlhNkeMW9z8FUd2cQdhXnxDG4jU=
+12-14 12:51:22.297 10754 10782 W SecV2   :     DN: CN=auth-sq.tmde.top
+12-14 12:51:22.297 10754 10782 W SecV2   :     subjectAltNames: [auth-sq.tmde.top]
+12-14 12:51:22.514 10754 10782 I SecV2   : BackendIni: ini app_json=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json app_jsonc=http://tv.tmde.top/box/duo.txt app_jsonb=
+12-14 12:51:22.514 10754 10782 I SecV2   : SecConfigInject: backend config -> vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via tv
+12-14 12:51:22.514 10754 10782 I SecV2   : SecBootstrap: backend config vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via tv depot_entries=0
+12-14 12:51:23.073 10754 10782 I SecV2   : SecBootstrap: ready {"secv2_ready":true,"handshake":true,"endpoint":"http:\/\/fixbox.tmde.top","sid_len":76,"user":"","config_cached":true,"proxy_port":9979,"api_url":"http:\/\/127.0.0.1:9979\/api.json"} backend=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json depot=http://tv.tmde.top/box/duo.txt
+12-14 12:51:24.277 10754 10830 I SecV2   : SecConfigInject: backend config -> vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via tv
+12-14 12:51:24.278 10754 10830 I SecV2   : SecBootstrap: backend guard OK
+12-14 12:51:27.280 10754 10830 I SecV2   : SecConfigInject: backend config -> vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via tv
+12-14 12:51:27.281 10754 10830 I SecV2   : SecBootstrap: backend guard OK
+12-14 12:51:33.782 10754 10830 I SecV2   : SecConfigInject: backend config -> vod=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, live=https://gh-proxy.org/raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json, depot=http://tv.tmde.top/box/duo.txt via tv
+12-14 12:51:33.783 10754 10830 I SecV2   : SecBootstrap: backend guard OK
