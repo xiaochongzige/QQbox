@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-14 16:54:00",
+  "generated": "2026-12-14 16:55:51",
   "zip": "TV端APK-源码.zip",
-  "zip_bytes": 442790,
-  "zip_sha256": "d57391359b0ef10c656a2355635358e842450b1a376042443b410b722c5dc9da",
+  "zip_bytes": 442853,
+  "zip_sha256": "738e4d1651dd41a142ce1c6a1ae823e0b2dabd23d6f3b38ea79990cee248def9",
   "apk": {
     "bytes": 36574381,
     "md5": "6836604a6baba5489c85436555d9e049",
@@ -81,8 +81,8 @@
     },
     {
       "path": "backend-apkgen-patch/tools/deploy_backend_patch.py",
-      "bytes": 3914,
-      "sha256": "22f3af11083f597143c29bc3039344c8c5103f63a97a983994a9975df4617f80"
+      "bytes": 4033,
+      "sha256": "bc234b0a9eb590b80fb11a92d2cb6f79107db95d0bc7b867b4e331b54e113f4c"
     },
     {
       "path": "backend-apkgen-patch/tools/upload_tv_base.py",
@@ -222,12 +222,12 @@
     {
       "path": "docs/hash_baseline.json",
       "bytes": 16722,
-      "sha256": "adba51ffd62bca6c3f1a07c6bab3329af558a669170ab2878dc98b942bbbba83"
+      "sha256": "0480d2697929f46f3e6c13c00ce18579d02d4bad9144acda9134e5e88aec82d5"
     },
     {
       "path": "docs/manifest.json",
       "bytes": 20321,
-      "sha256": "9ae12665e09ac572c6f290d01e6adb10936188ecac90402fcfcb18a48e6b64a2"
+      "sha256": "16227d0de2f43eb6538c5b5231a222ca9ac089f5e72146baeabbdc7a7d432eca"
     },
     {
       "path": "docs/test_domain_result.json",
@@ -241,8 +241,8 @@
     },
     {
       "path": "docs/后台生成TV端APK-交付说明.md",
-      "bytes": 5238,
-      "sha256": "f7bb2c39a61817370cd0217e74e72c9049138eeef2d61b9c6867384350bc489e"
+      "bytes": 5377,
+      "sha256": "1de16f37dbb3cb8c960b528cff59e8abbb2e23b77d993d2680c3fef8b812e7e3"
     },
     {
       "path": "docs/对接方案-后端零改动.md",
@@ -251,8 +251,8 @@
     },
     {
       "path": "docs/验收报告.md",
-      "bytes": 7002,
-      "sha256": "3484e3105baeef5f49c3647b03f0ce3643cb31584405c1d189b4946358952fda"
+      "bytes": 6989,
+      "sha256": "d6a1a82fda13f2dc375c957c678813cab270a5aeceea44e3ec3f4ceca3844e19"
     },
     {
       "path": "src/tvsec/BackendIni.java",
