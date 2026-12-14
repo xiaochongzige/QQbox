@@ -6,6 +6,7 @@ BASE = "http://fixbox.tmde.top/admin/"
 USER, PWD = "xiaochongge", "131521a"
 APPKEY = "iiS2JrzJzNJ5jw6JhtKbcBdbwYNjzM72"
 FLAVOR = sys.argv[1] if len(sys.argv) > 1 else "tv"
+BASE_PATH = sys.argv[2] if len(sys.argv) > 2 else ""
 
 cj = http.cookiejar.CookieJar()
 op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
@@ -26,7 +27,7 @@ def call(act, data=None, timeout=120):
 t0 = time.time()
 d = call("async", {
     "endpoint": "http://fixbox.tmde.top", "appid": "10000", "appkey": APPKEY,
-    "app_name": "avbox", "flavor": FLAVOR, "base_path": "", "base_abs": "",
+    "app_name": "avbox", "flavor": FLAVOR, "base_path": BASE_PATH, "base_abs": "",
 })
 print("[SUBMIT] %.1fs %s" % (time.time() - t0, json.dumps(d, ensure_ascii=False)[:400]))
 if d.get("code") != 200:

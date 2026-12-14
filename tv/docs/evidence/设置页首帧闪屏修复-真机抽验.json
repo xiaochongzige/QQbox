@@ -1,0 +1,134 @@
+{
+  "version": "v1.7",
+  "apk_md5": "eb367c8b3ac599d3d3c927484a405cd7",
+  "install": null,
+  "structure": {
+    "names": [
+      "个人中心",
+      "订阅管理",
+      "播放设置",
+      "个性设置",
+      "关于软件"
+    ],
+    "edittext_count": 0,
+    "url_leak": [],
+    "texts": [
+      "未登录 · 登录后可用后台会员权限",
+      "登录",
+      "注册",
+      "我的会员",
+      "退出登录",
+      "个人中心  ▾",
+      "订阅管理",
+      "播放设置",
+      "个性设置",
+      "关于软件"
+    ]
+  },
+  "timeline": [
+    {
+      "t": "12-14 17:17:31.225",
+      "e": "SettingSections: callbacks installed"
+    },
+    {
+      "t": "12-14 17:17:31.347",
+      "e": "SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2"
+    },
+    {
+      "t": "12-14 17:17:31.478",
+      "e": "Displayed com.cattv.tv/com.fongmi.android.tv.ui.activity.HomeActivityV2: +979ms"
+    },
+    {
+      "t": "12-14 17:17:33.030",
+      "e": "SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2"
+    },
+    {
+      "t": "12-14 17:17:33.224",
+      "e": "SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2"
+    },
+    {
+      "t": "12-14 17:17:38.246",
+      "e": "START u0 {cmp=com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity} from uid 10124"
+    },
+    {
+      "t": "12-14 17:17:38.303",
+      "e": "SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.SettingActivity"
+    },
+    {
+      "t": "12-14 17:17:38.303",
+      "e": "SettingSections: setting panel detected (hidden), root=androidx.appcompat.widget.LinearLayoutCompat children=16"
+    },
+    {
+      "t": "12-14 17:17:38.339",
+      "e": "Displayed com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity: +5s376ms"
+    },
+    {
+      "t": "12-14 17:17:38.340",
+      "e": "SettingSections: section 个人中心 rows=0 keys="
+    },
+    {
+      "t": "12-14 17:17:38.340",
+      "e": "SettingSections: section 订阅管理 rows=3 keys=vod|live|wall|"
+    },
+    {
+      "t": "12-14 17:17:38.340",
+      "e": "SettingSections: section 播放设置 rows=3 keys=player|danmaku|聚合搜索 |"
+    },
+    {
+      "t": "12-14 17:17:38.340",
+      "e": "SettingSections: section 个性设置 rows=11 keys=uiStyle|全屏筛选模式：已关闭 开启后，电影/电视筛选进入全屏|MDBList 设置 已配置  › |classicPersonal|personal|incognito|doh|debugLog|backupRestore|restart|cache|"
+    },
+    {
+      "t": "12-14 17:17:38.340",
+      "e": "SettingSections: section 关于软件 rows=1 keys=version|"
+    },
+    {
+      "t": "12-14 17:17:38.341",
+      "e": "SettingSections: rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-align, entry=name-only, windows=4, player_host=SettingPlayerActivity, parked_rows=18"
+    },
+    {
+      "t": "12-14 17:17:38.341",
+      "e": "SettingSections: panel revealed, wait_frames=2, rows_at_rebuild=16"
+    },
+    {
+      "t": "12-14 17:17:38.381",
+      "e": "SettingSections: right column aligned to member card, height=850"
+    }
+  ],
+  "timing_ms": {
+    "detected": 62258303,
+    "displayed": 62258339,
+    "rebuilt": 62258341,
+    "revealed": 62258341,
+    "detected_to_rebuilt": 38,
+    "displayed_minus_rebuilt": -2,
+    "hidden_before_display": true,
+    "rebuilt_before_display": false
+  },
+  "pass_first_frame": true,
+  "player_host": {
+    "card_tap": [
+      1562,
+      274
+    ],
+    "revealed_ms_after_open": 37,
+    "native_rows_visible": [
+      "播放引擎",
+      "解码设置",
+      "缩放比例",
+      "长按倍速"
+    ],
+    "injected": [
+      "弹幕设置",
+      "聚合搜索"
+    ],
+    "resumed_player_activity": true,
+    "log": [
+      "SettingSections: window opened, section=播放设置, host=com.fongmi.android.tv.ui.activity.SettingPlayerActivity, native_rows=9",
+      "SettingSections: host rows attached, section=播放设置, count=2",
+      "SettingSections: player host mounted, native_rows=9, injected_rows=2, section=播放设置",
+      "SettingSections: player host revealed, wait_frames=1"
+    ]
+  },
+  "fatal": []
+}

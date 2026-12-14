@@ -47,6 +47,12 @@ import java.util.Map;
  *  - 四个入口卡只显示板块名并居中，整块可点（去掉进入提示与底部标题条）；
  *  - 播放参数不再作为二级入口：直接进入原生 SettingPlayerActivity，把
  *    弹幕设置 / 聚合搜索两行注入其容器，与原生 9 项功能同级平铺。
+ *
+ * v1.7（首帧闪旧界面修复）：
+ *  - probe 命中即在 draw 之前把原条目容器设为 INVISIBLE 并刷新 decor 背景，
+ *    重组完成才恢复 VISIBLE，原生旧界面一帧都不绘制；
+ *  - 用「连续两帧子行数稳定」替代固定 300ms postDelayed 等动态条目；
+ *  - 播放设置宿主页同样用预隐藏 + 容器就绪判据替代固定 200ms 延时。
  */
 public final class SettingSections implements Application.ActivityLifecycleCallbacks {
 
@@ -106,34 +112,45 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         try {
             final int vodId = a.getResources().getIdentifier("vod", "id", a.getPackageName());
             if (vodId == 0) return;
-            // 设置页不是独立 Activity，而是 HomeActivityV2 内切换出来的全屏面板，
-            // 不会触发第二次 onActivityResumed。用 DecorView 的全局布局监听捕捉它出现。
+            // 真机上设置页是独立 SettingActivity（不是 HomeActivityV2 内的面板），
+            // onActivityResumed 时 View 树已加载完，处于首帧 draw 之前。
             final View decor = a.getWindow().getDecorView();
             decor.getViewTreeObserver().addOnGlobalLayoutListener(
                     new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
                         @Override public void onGlobalLayout() { probe(a, decor, vodId); }
                     });
             SecLog.i("SettingSections", "layout watcher installed on " + a.getClass().getName());
-            // onResume 时 View 树常常已经布局完毕，之后不会再有 global layout 事件；
-            // 立即探测一次，listener 只作动态条目补齐后的兜底。
+            // 立即探测一次；listener 只作 View 树晚到 / 动态条目补齐后的兜底。
+            // probe 在命中当帧就隐藏原条目容器，所以两条路径都不会画出旧界面。
             probe(a, decor, vodId);
         } catch (Throwable t) {
             SecLog.w("SettingSections", "install: " + t.getClass().getSimpleName() + " " + t.getMessage());
         }
     }
 
-    /** 播放参数原生页：onResume 后等一帧再改 View 树，避开 onCreate 的动态初始化 */
+    /** 播放参数原生页：首帧前隐藏 content，等原生 9 行容器就绪再注入并显示 */
     private static void onPlayerHostResumed(final Activity a) {
         final View decor = a.getWindow().getDecorView();
-        decor.postDelayed(new Runnable() {
+        final ViewGroup content = (ViewGroup) decor.findViewById(android.R.id.content);
+        if (content != null) content.setVisibility(View.INVISIBLE);
+        decor.setBackgroundColor(BG_PAGE);
+        final int[] frames = {0};
+        decor.post(new Runnable() {
             @Override public void run() {
+                frames[0]++;
+                ViewGroup list = findPlayerHostList(decor);
+                // 原生 onCreate 的动态 addView 未完成时不注入；最多等 8 帧后按现状处理
+                if (list == null && frames[0] < 8) { decor.post(this); return; }
                 try { mountPlayerHost(a, decor); }
                 catch (Throwable t) {
                     SecLog.e("SettingSections", "mountPlayerHost: " + t.getClass().getSimpleName()
                             + " " + t.getMessage());
+                } finally {
+                    if (content != null) content.setVisibility(View.VISIBLE);
+                    SecLog.i("SettingSections", "player host revealed, wait_frames=" + frames[0]);
                 }
             }
-        }, 200);
+        });
     }
 
     private static void mountPlayerHost(Activity a, View decor) {
@@ -201,18 +218,41 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         }
         if (TAG_ROOT.equals(root.getTag())) return;
         root.setTag(TAG_ROOT);
-        SecLog.i("SettingSections", "setting panel detected, root="
+
+        // 关键：onResume / onGlobalLayout 都在 ViewRootImpl 的 draw 之前，
+        // 这里立刻隐藏原生条目容器，系统「Displayed +Xms」那一帧就只会画新版背景色，
+        // 不会出现旧网址输入框列表一闪而过的 300ms 空窗。
+        root.setVisibility(View.INVISIBLE);
+        decor.setBackgroundColor(BG_PAGE);
+        SecLog.i("SettingSections", "setting panel detected (hidden), root="
                 + root.getClass().getName() + " children=" + root.getChildCount());
-        root.postDelayed(new Runnable() {
+
+        // 用「连续两帧子行数稳定」代替固定 300ms 延时等动态条目
+        // （聚合搜索 / 全屏筛选 / 桌面图标）；通常 2 帧 ≈ 33ms 完成重组。
+        final int[] last = {-1};
+        final int[] frames = {0};
+        root.post(new Runnable() {
             @Override public void run() {
-                try { rebuild(a, root); }
-                catch (Throwable t) {
-                    root.setTag(null);   // 允许下一次布局重试，不静默吞掉失败
+                int n = root.getChildCount();
+                frames[0]++;
+                if ((n < 5 || n != last[0]) && frames[0] < 6) {
+                    last[0] = n;
+                    root.post(this);
+                    return;
+                }
+                try {
+                    rebuild(a, root);
+                    root.setVisibility(View.VISIBLE);
+                    SecLog.i("SettingSections", "panel revealed, wait_frames=" + frames[0]
+                            + ", rows_at_rebuild=" + n);
+                } catch (Throwable t) {
+                    root.setTag(null);             // 允许下一次布局重试，不静默吞掉失败
+                    root.setVisibility(View.VISIBLE);  // 失败也不能留空白页
                     SecLog.e("SettingSections", "rebuild: " + t.getClass().getSimpleName()
                             + " " + t.getMessage());
                 }
             }
-        }, 300);  // 等动态条目（聚合搜索 / 全屏筛选 / 桌面图标）addView 完成
+        });
     }
 
     /** 从 vod 行向上找到 ScrollView 里的纵向内容容器 */
