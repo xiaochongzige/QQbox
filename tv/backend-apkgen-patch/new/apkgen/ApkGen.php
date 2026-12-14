@@ -63,6 +63,13 @@ class ApkGen
     /** 环境自检：给界面「说明页」用 */
     public function health()
     {
+        // 异步出包需要的 CLI PHP 与 exec 能力探测（HTTP 大包会撞 FPM 超时）
+        $cliCandidates = array('/www/server/php/74/bin/php', '/usr/bin/php',
+            '/usr/local/bin/php', '/www/server/php/74/bin/php-cli');
+        $cli = '';
+        foreach ($cliCandidates as $c) { if (is_file($c)) { $cli = $c; break; } }
+        $out = array(); $rc = 1;
+        if (function_exists('exec')) @exec('echo QQBOX_EXEC_OK', $out, $rc);
         return array(
             'php'            => PHP_VERSION,
             'openssl'        => extension_loaded('openssl'),
@@ -85,7 +92,8 @@ class ApkGen
             'max_execution_time' => ini_get('max_execution_time'),
             'fastcgi_finish_request' => function_exists('fastcgi_finish_request'),
             'disable_functions' => ini_get('disable_functions'),
-            'cli_php' => trim((string)@shell_exec('command -v php 2>/dev/null')),
+            'cli_php' => $cli,
+            'exec_probe' => ($rc === 0 && in_array('QQBOX_EXEC_OK', $out)) ? 'ok' : 'fail',
         );
     }
 
