@@ -38,7 +38,7 @@
 
 ## 三、服务器实测结果
 
-- 母包列表：`5ea04b136dc3_secv2_master_cattv_tv.apk`（36,574,381 B, flavor=tv）、`secv2_master_avbox.apk`（42,689,795 B, flavor=mobile），`flavor_counts = {mobile:1, tv:1}`。
+- 母包列表（v1.7 更新）：`9f89af27c326_secv2_master_cattv_tv.apk`（36,574,381 B, flavor=tv，**修复版现行母版**，sha256 `9f89af27c32626383939e90640ab093ee4408012ca2c43089d4320fa0fe12888`）、`5ea04b136dc3_secv2_master_cattv_tv.apk`（旧 TV 母版，保留可回滚）、`secv2_master_avbox.apk`（42,689,795 B, flavor=mobile），`flavor_counts = {mobile:1, tv:2}`。`bases('tv')` 按 mtime 降序，新母版排第一为默认。
 - 页面 `admin/?app_apkgen` 含 `data-flavor="tv"` / `data-flavor="mobile"` 两个按钮，JS 走 `async` + `status` 轮询。
 - TV 版异步出包（endpoint `http://fixbox.tmde.top`, appid 10000）：
   - 耗时 126.5s，记录 id=4，`status=ok`
@@ -47,6 +47,8 @@
   - 66 片 / 6 载体 6/6，`dex_patched=true`，`pt_hits=0`，`v2_verified=true`
   - 下载 `app_apkgen_download&id=4` → `CatTV_TV_avbox_4.apk`，36,574,275 B
 - 同步出包 `app_apkgen_build` 保留作兼容入口；界面两端均已改走异步。
+- **v1.7 修复版母版出包**（`base_path=9f89af27c326_secv2_master_cattv_tv.apk`）：耗时 143s，记录 id=7，`status=ok`，成品 36,574,272 B，SHA256 `0bef3ea835828733ec3250705ec733bde81d6749637437f44cebf696d67674f4`，66 片 / 6 载体 6/6、`dex_patched=true`、`pt_hits=0`、`v2_verified=true`，下载 `CatTV_TV_avbox_7.apk`。
+  该包已下载安装到真机复验：detected→rebuilt 37ms、首帧显示前已隐藏、5/5 板块名、EditText=0、无 URL 泄漏、无 FATAL，见 `evidence/后台生成TV端APK-首帧抽验.json` 与 `设置页首帧闪屏-排查与修复.md`。
 
 ## 四、使用
 

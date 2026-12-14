@@ -33,7 +33,7 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build\\stub\\com\\fongmi\\android\\tv\\App.java"
       ],
       "rc": 0,
-      "seconds": 1.84,
+      "seconds": 1.83,
       "output": "ע: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��\nע: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣\n"
     },
     {
@@ -99,7 +99,7 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build\\classes\\tvsec\\TvAuthFilter.class"
       ],
       "rc": 0,
-      "seconds": 1.31,
+      "seconds": 1.25,
       "output": ""
     },
     {
@@ -151,7 +151,7 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build\\release.x509.der"
       ],
       "rc": 0,
-      "seconds": 0.41,
+      "seconds": 0.43,
       "output": "pk8 1217 bytes cert DER 845 bytes key_size 2048\n"
     },
     {
@@ -179,7 +179,7 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build\\aligned.apk"
       ],
       "rc": 0,
-      "seconds": 1.64,
+      "seconds": 1.71,
       "output": ""
     },
     {
@@ -195,7 +195,7 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\CatTV-TV-ARM32-v84-secv2.apk"
       ],
       "rc": 0,
-      "seconds": 0.38,
+      "seconds": 0.34,
       "output": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): true\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nSigner #1 certificate DN: CN=AVBox APK Generator, OU=Backend, O=AVBox, L=CN, ST=CN, C=CN\nSigner #1 certificate SHA-256 digest: 4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded\nSigner #1 certificate SHA-1 digest: d9e7e1f907f7f08efaab4edaee934c4574407307\nSigner #1 certificate MD5 digest: e398cb59c7dc217b2f3cdddb385b9898\nSigner #1 key algorithm: RSA\nSigner #1 key size (bits): 2048\nSigner #1 public key SHA-256 digest: 51558d0bcd7c50dc565fd125df40a1bbfb0665ca36bf06283a01ac4ee7115d2f\nSigner #1 public key SHA-1 digest: 240fa68319a346aaaaae652c5c72ab5d7fb719be\nSigner #1 public key MD5 digest: fa97ec717fff96734400d0fc6bda4d3c\n"
     },
     {
@@ -224,11 +224,11 @@
         "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\verify_final_shards.json"
       ],
       "rc": 0,
-      "seconds": 0.27,
+      "seconds": 0.29,
       "output": "==== 分片解密实证\n  cert DER sha256 : 4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded\n  shardKey sha256 : e9dbf12627e8de426fbc198735e2b05c891ab37841fd04af67f8d9abde71bb75\n  载体            : 6 / 6\n     0 assets/sec/a/n0.dat 305 078e25a380c4317c4228\n     1 assets/fonts/n1.dat 305 262288ec9296bb411e3e\n     2 res/IT.dat 334 2f3dcb8fc7c37a56ac31\n     3 assets/lib/arm64-v8a/libn3.so 305 5d9e4b0850a835567462\n     4 assets/cache/n4.dex 305 c964e9b038c5b6482ba6\n     5 classes10.dex 1344 596009e94874ec1e4250\n  dex 载体裁剪    : cut= 0 str_len= 1793\n\n  解出的 11 条对接信息（敏感值仅显前缀）：\n     ep_https   https://fixb...(len=23)\n     ep_http    http://fixbo...(len=22)\n     api_path   /api.php\n     hs_act     s56506e\n     appid      10000\n     appkey     iiS2JrzJzNJ5...(len=32)\n     build_id   278b7f6027a6...(len=24)\n     epoch      1\n     master     72a1839cb6f0...(len=64)\n     verify     b3b6775c4fdc...(len=64)\n     pin        \n\n  对账结果：\n     value_build_id               PASS\n     value_appid                  PASS\n     value_ep_http                PASS\n     value_hs_act                 PASS\n     value_epoch                  PASS\n     master_eq_probe              PASS\n     verify_eq_probe              PASS\n     sig_digest_eq_cert           PASS\n     master_eff_eq_probe          PASS\n\n  总判定: PASS —— 同证书重签后分片可解，后端零改动成立\n  后端 PHP 改动: 无\n  报告: C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\verify_final_shards.json\n"
     }
   ],
-  "started": "2026-12-14 16:53:40",
+  "started": "2026-12-14 17:12:35",
   "environment": {
     "jdk": "C:\\Users\\Administrator\\.workbuddy\\binaries\\jdk\\jdk-17",
     "build_tools": "C:\\Users\\Administrator\\.workbuddy\\binaries\\android-sdk\\build-tools\\35.0.0",
@@ -284,18 +284,18 @@
     "tvsec\\ShardMeta.class",
     "tvsec\\TvAuthFilter.class"
   ],
-  "dex_bytes": 74860,
+  "dex_bytes": 75664,
   "manifest_patch": {
     "old": "com.fongmi.android.tv.App",
     "new": "tvsec.SecApplication",
     "string_idx": 217,
     "dex_entry": "classes11.dex",
-    "size": 36421429
+    "size": 36421907
   },
   "final": {
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\CatTV-TV-ARM32-v84-secv2.apk",
     "bytes": 36574381,
-    "md5": "6836604a6baba5489c85436555d9e049",
+    "md5": "eb367c8b3ac599d3d3c927484a405cd7",
     "entries": 1682,
     "dex": [
       "classes.dex",
@@ -316,5 +316,5 @@
       "META-INF/MANIFEST.MF"
     ]
   },
-  "finished": "2026-12-14 16:53:52"
+  "finished": "2026-12-14 17:12:48"
 }

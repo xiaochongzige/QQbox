@@ -57,12 +57,18 @@ TOOLS_IN_ANALYSIS = [
     "final_verify.py", "login_verify.py", "verify_sections.py",
     "expand_sections.py", "capture_sections.py",
     "grid_verify.py", "grid_verify2.py", "entry_verify.py", "build_qqbox.py",
-    "gen_rules.py", "gen_docs.py",
+    "gen_rules.py", "gen_docs.py", "v15_verify.py", "v15_player_scroll.py",
+    "v17_flash_verify.py", "verify_async_build.py", "v17_backend_apk_verify.py",
 ]
 DOCS = [
     "对接方案-后端零改动.md", "build_report.json", "验收报告.md",
     "version_matrix.json", "manifest.json", "hash_baseline.json",
-    "test_domain_result.json",
+    "test_domain_result.json", "后台生成TV端APK-交付说明.md",
+    "设置页首帧闪屏-排查与修复.md",
+    os.path.join("源码快照-闪屏修复前", "SettingSections.java"),
+    os.path.join("evidence", "后台双端生成-服务器验收.json"),
+    os.path.join("evidence", "设置页首帧闪屏修复-真机抽验.json"),
+    os.path.join("evidence", "后台生成TV端APK-首帧抽验.json"),
     os.path.join("evidence", "device_probe.json"),
     os.path.join("evidence", "logcat_backend_ini.txt"),
     os.path.join("evidence", "设置界面改版-真机抽验.json"),
@@ -73,6 +79,9 @@ DOCS = [
     os.path.join("evidence", "logcat_grid_final.txt"),
     os.path.join("evidence", "设置界面入口窗口化-真机抽验.json"),
     os.path.join("evidence", "logcat_entry_final.txt"),
+    os.path.join("evidence", "设置界面v15-真机抽验.json"),
+    os.path.join("evidence", "播放参数平铺-真机抽验.json"),
+    os.path.join("evidence", "logcat_v15_final.txt"),
 ]
 UPSTREAM_FILES = [
     r"app\src\main\java\com\github\avbox\osc\api\ConfigLoader.kt",
@@ -129,6 +138,15 @@ def collect():
         add("docs/" + n.replace("\\", "/"), os.path.join(ROOT, n))
     for rel in UPSTREAM_FILES:
         add("upstream-reference/" + rel.replace("\\", "/"), os.path.join(UPSTREAM, rel))
+    # 后台双端生成补丁：new/orig 完整 PHP 源码 + 完整 diff + 部署与验证脚本
+    bp = os.path.join(ROOT, "backend-apkgen-patch")
+    for sub in ("new", "orig", "tools"):
+        for dirpath, _, names in os.walk(os.path.join(bp, sub)):
+            for n in sorted(names):
+                p = os.path.join(dirpath, n)
+                arc = "backend-apkgen-patch/" + os.path.relpath(p, bp).replace("\\", "/")
+                add(arc, p)
+    add("backend-apkgen-patch/patch.diff", os.path.join(bp, "patch.diff"))
     return items, missing
 
 
@@ -176,6 +194,9 @@ def readme(apkmeta, files):
 | `tools/test_domain.py` | 域名对接一键自检（分片、握手、门禁、代理、ini 真实接口、后台会员链路） |
 | `tools/final_verify.py` / `login_verify.py` | 设置界面五板块与去输入框抽验、个人中心注册登录会员闭环抽验 |
 | `tools/entry_verify.py` | 四卡入口窗口化抽验：框内无参数条目、四窗口逐一开关、BACK 返回不泄露 |
+| `tools/v15_verify.py` | 四卡对齐 / 只显示板块名 / 整卡点击范围 / 四窗口内容抽验（TV 端 tap 落焦点 + OK 键触发） |
+| `tools/v15_player_scroll.py` | 播放设置窗口滚动到底：9 项播放参数全可见、弹幕设置与聚合搜索同级、无「播放参数」二级入口 |
+| `tools/v17_flash_verify.py` | 首帧闪屏修复抽验：detected/Displayed/rebuilt 时序、五板块结构、EditText/URL 泄漏、播放设置宿主注入时序 |
 | `tools/build_manifest.py` | 交付清单与版本矩阵生成 |
 | `tools/pack_tv_source.py` | 本源码包生成器（幂等） |
 | `tools/*.py`（其余） | 反汇编取证、证书绑定校验、后台联调抽验等分析脚本 |
@@ -183,7 +204,8 @@ def readme(apkmeta, files):
 | `build-inputs/carriers/` | 6 个 secv2 分片载体，直接从当前 APK 抽出 |
 | `build-inputs/BASELINE.md` | 原始基线 APK 路径、哈希、unsigned 包生成命令 |
 | `upstream-reference/` | CatTV 仓库 TV 分支关键 Kotlin 源码（参数分析参考，非编译输入） |
-| `docs/` | 方案、编译过程报告、验收报告、版本矩阵、真机抽验 JSON 与 logcat 摘录 |
+| `backend-apkgen-patch/` | 后台「生成 APK」双端补丁：`new/`（5 个 PHP 现行源码）、`orig/`（改前原样，可回滚）、`patch.diff`（完整差异）、`tools/`（部署、母版上传、双端异步出包验证脚本） |
+| `docs/` | 方案、编译过程报告、验收报告、版本矩阵、后台交付说明、真机抽验 JSON 与 logcat 摘录 |
 | `源码清单.json` | 包内每个文件的 SHA256、大小，及对应 APK/构建报告哈希 |
 
 包内文件：
