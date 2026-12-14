@@ -3,10 +3,12 @@ package tvsec;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.InputType;
@@ -15,9 +17,11 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -44,7 +48,7 @@ import java.util.Map;
  */
 public final class SettingSections implements Application.ActivityLifecycleCallbacks {
 
-    private static final String TAG_ROOT = "tvsec_sections_v2";
+    private static final String TAG_ROOT = "tvsec_sections_v3";
     private static final String[] NAMES = {
             "个人中心", "订阅管理", "播放设置", "个性设置", "关于软件"
     };
@@ -53,8 +57,12 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     private static final int BG_PAGE = 0xFF3C5069;
     private static final int BG_CARD = 0xFF2F4258;
     private static final int BG_TITLE = 0xFF22303F;
+    private static final int BG_ENTRY = 0xFF364C64;
     private static final int TXT_MAIN = 0xFFDCE9FF;
     private static final int TXT_SUB = 0xFFAFC2D8;
+
+    /** 已打开的参数设定窗口，Activity 销毁时统一 dismiss，避免 WindowLeaked */
+    private static final List<SectionWindow> WINDOWS = new ArrayList<SectionWindow>();
 
     /** 已知条目 id → 板块下标；未命中的按文本再判一次，仍不中则归到个性设置 */
     private static final Map<String, Integer> BY_ID = new HashMap<String, Integer>();
@@ -187,12 +195,9 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
                     + groups.get(i).size() + " keys=" + sb);
         }
 
-        // 5 参考布局：左侧个人中心大卡 + 右侧 2×2 四卡 + 底部信息栏。
-        //   只换容器和配色；板块名、条目名、点击行为、开关状态、焦点顺序全部不变。
-        View sample = null;
-        for (View r : flat) {
-            if (r.getBackground() != null) { sample = r; break; }
-        }
+        // 5 参考布局：左侧个人中心大卡不动；右侧 2×2 四卡只放板块入口。
+        //   四个框内不出现任何参数条目，条目行统一停放在 SectionWindow 的暂存列表里，
+        //   点开入口/标题条后才在新窗口 attach，View 对象与监听器/开关状态全部保留。
         root.setBackgroundColor(BG_PAGE);
 
         LinearLayout grid = new LinearLayout(a);
@@ -201,19 +206,24 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         root.addView(grid, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        Card[] cards = new Card[NAMES.length];
-        for (int i = 0; i < NAMES.length; i++) cards[i] = newCard(a, NAMES[i]);
-
-        // 原条目行 detach 后原样 attach，View 对象本身不变，监听器/状态全保留
-        for (int i = 0; i < NAMES.length; i++) {
+        SectionWindow[] windows = new SectionWindow[NAMES.length];
+        for (int i = 1; i < NAMES.length; i++) {
+            // 原条目行已从 root detach，先全部归零 parent，交给窗口按需 attach
             for (View r : groups.get(i)) {
                 ViewGroup old = (ViewGroup) r.getParent();
                 if (old != null) old.removeView(r);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-                lp.topMargin = dp(a, 2);
-                cards[i].body.addView(r, lp);
             }
+            windows[i] = new SectionWindow(a, NAMES[i], groups.get(i));
+            WINDOWS.add(windows[i]);
+        }
+        Card[] cards = new Card[NAMES.length];
+        for (int i = 0; i < NAMES.length; i++) cards[i] = newCard(a, NAMES[i], windows[i]);
+
+        for (int i = 1; i < NAMES.length; i++) {
+            final SectionWindow wi = windows[i];
+            cards[i].body.addView(entryView(a, NAMES[i], new View.OnClickListener() {
+                @Override public void onClick(View v) { wi.open(); }
+            }));
         }
         // 个人中心大卡：头像图形 + 会员信息 + 原有四个功能行（名称与行为不变）
         cards[0].body.addView(avatarView(a));
@@ -224,72 +234,149 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         col.setOrientation(LinearLayout.VERTICAL);
         LinearLayout r1 = new LinearLayout(a); r1.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout r2 = new LinearLayout(a); r2.setOrientation(LinearLayout.HORIZONTAL);
+        // 四个橙框等高等宽，严格对应参考图 2×2 网格
         addToRow(a, r1, cards[1], false);
         addToRow(a, r1, cards[2], true);
         addToRow(a, r2, cards[3], false);
         addToRow(a, r2, cards[4], true);
-        LinearLayout.LayoutParams rowLp1 = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        col.addView(r1, rowLp1);
+        col.addView(r1, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams rowLp2 = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         rowLp2.topMargin = dp(a, 12);
         col.addView(r2, rowLp2);
 
-        // 36:64 对应参考图左大卡与右列宽度比
+        // 36:64 对应参考图左大卡与右列宽度比。
+        // 左卡按内容测高（WRAP_CONTENT），不强行对齐右列高度：
+        // 之前 MATCH_PARENT + post 对齐会把头像/四行/标题条裁掉「退出登录」。
         grid.addView(cards[0].shell,
-                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 36f));
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 36f));
         LinearLayout.LayoutParams colLp =
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 64f);
         colLp.leftMargin = dp(a, 12);
         grid.addView(col, colLp);
-
-        // 底部栏：左边用 version 行的原文，右边复用「关于软件」板块名，不新增名称与功能
-        LinearLayout footer = new LinearLayout(a);
-        footer.setOrientation(LinearLayout.HORIZONTAL);
-        footer.setPadding(dp(a, 24), dp(a, 10), dp(a, 24), dp(a, 16));
-        String vtxt = "";
-        for (View r : groups.get(4)) {
-            String s = allText(r).trim();
-            if (!s.isEmpty()) { vtxt = s; break; }
-        }
-        TextView vl = footerText(a, vtxt);
-        vl.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-        TextView vr = footerText(a, NAMES[4]);
-        vr.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        footer.addView(vl, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        footer.addView(vr, new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        root.addView(footer, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        // 横向 LinearLayout 且父高 WRAP_CONTENT 时 MATCH_PARENT 子高按内容测，
-        // 布局完成后把左卡高度对齐右列，保持参考图左大卡贯通两行的视觉。
-        final LinearLayout leftShell = cards[0].shell;
-        final LinearLayout rightCol = col;
-        root.post(new Runnable() {
-            @Override public void run() {
-                int h = rightCol.getHeight();
-                if (h > 0) {
-                    LinearLayout.LayoutParams lp =
-                            (LinearLayout.LayoutParams) leftShell.getLayoutParams();
-                    if (lp.height != h) { lp.height = h; leftShell.setLayoutParams(lp); }
-                }
-            }
-        });
         SecLog.i("SettingSections", "rebuilt 5 sections, rows=" + flat.size()
-                + ", input_disabled=3, member_rows=4, layout=card-grid");
+                + ", input_disabled=3, member_rows=4, layout=card-entry, windows=4"
+                + ", parked_rows=" + (flat.size() - groups.get(0).size()));
     }
 
-    /** 卡片：圆角外框 + 内容区 + 底部深色标题条（标题条点击可收起，行为与原板块标题一致） */
+    /** 橙框内的板块入口：只显示板块名与进入提示，不显示任何参数条目 */
+    private static View entryView(Activity a, String name, View.OnClickListener open) {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundDrawable(roundRect(BG_ENTRY, dp(a, 8)));
+        box.setFocusable(true);
+        box.setFocusableInTouchMode(true);
+        box.setClickable(true);
+        box.setOnClickListener(open);
+
+        TextView t = new TextView(a);
+        t.setText(name);
+        t.setTextColor(TXT_MAIN);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        t.setGravity(Gravity.CENTER);
+        box.addView(t, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        TextView s = new TextView(a);
+        s.setText("点击进入设置");
+        s.setTextColor(TXT_SUB);
+        s.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        s.setGravity(Gravity.CENTER);
+        s.setPadding(0, dp(a, 8), 0, 0);
+        box.addView(s, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        box.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
+        return box;
+    }
+
+    /**
+     * 参数设定新窗口：全屏 Dialog，展示该板块原有条目行。
+     * 关闭时把行从窗口容器 detach 回暂存状态，保证可重复进入且不会「View 已有 parent」。
+     */
+    static final class SectionWindow {
+        private final Activity a;
+        private final String name;
+        private final List<View> rows;
+        private Dialog dialog;
+        private LinearLayout list;
+
+        SectionWindow(Activity a, String name, List<View> rows) {
+            this.a = a; this.name = name; this.rows = rows;
+        }
+
+        void open() {
+            if (dialog != null && dialog.isShowing()) return;
+            if (a.isFinishing()) return;
+            Dialog d = new Dialog(a);
+            d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+            LinearLayout outer = new LinearLayout(a);
+            outer.setOrientation(LinearLayout.VERTICAL);
+            outer.setBackgroundColor(BG_PAGE);
+            outer.setPadding(dp(a, 36), dp(a, 24), dp(a, 36), dp(a, 24));
+            TextView title = new TextView(a);
+            title.setText(name);
+            title.setTextColor(TXT_MAIN);
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
+            title.setGravity(Gravity.CENTER);
+            title.setPadding(0, 0, 0, dp(a, 18));
+            outer.addView(title, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+            ScrollView sv = new ScrollView(a);
+            list = new LinearLayout(a);
+            list.setOrientation(LinearLayout.VERTICAL);
+            sv.addView(list, new ScrollView.LayoutParams(
+                    ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
+            outer.addView(sv, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+            for (View r : rows) {
+                ViewGroup old = (ViewGroup) r.getParent();
+                if (old != null) old.removeView(r);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = dp(a, 4);
+                list.addView(r, lp);
+            }
+            d.setContentView(outer);
+            final Dialog fd = d;
+            d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                @Override public void onDismiss(DialogInterface di) {
+                    if (list != null) {
+                        for (View r : rows) list.removeView(r);
+                    }
+                    dialog = null;
+                    SecLog.i("SettingSections", "window closed, section=" + name
+                            + ", rows=" + rows.size());
+                }
+            });
+            Window w = d.getWindow();
+            if (w != null) {
+                w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT);
+                w.setBackgroundDrawable(new ColorDrawable(BG_PAGE));
+            }
+            fd.show();
+            dialog = fd;
+            SecLog.i("SettingSections", "window opened, section=" + name + ", rows=" + rows.size());
+        }
+
+        void close() {
+            if (dialog != null && dialog.isShowing()) dialog.dismiss();
+        }
+    }
+
+    /** 卡片：圆角外框 + 内容区 + 底部深色标题条（入口卡点击进新窗口，个人中心保持原折叠） */
     static final class Card {
         LinearLayout shell;
         LinearLayout body;
         TextView title;
     }
 
-    private static Card newCard(final Activity a, String name) {
+    private static Card newCard(final Activity a, String name, final SectionWindow w) {
         Card c = new Card();
         c.shell = new LinearLayout(a);
         c.shell.setOrientation(LinearLayout.VERTICAL);
@@ -299,12 +386,18 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
 
         c.body = new LinearLayout(a);
         c.body.setOrientation(LinearLayout.VERTICAL);
-        c.body.setVisibility(View.VISIBLE);   // 五个板块默认展开
-        c.shell.addView(c.body, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        c.body.setVisibility(View.VISIBLE);
+        // 入口卡内容区用 weight 吃满剩余高度；个人中心卡按内容测，保持左侧大卡原样
+        if (w != null) {
+            c.shell.addView(c.body, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        } else {
+            c.shell.addView(c.body, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }
 
         final TextView t = new TextView(a);
-        t.setText(name + "  ▾");
+        t.setText(name + (w != null ? "  ▸" : "  ▾"));
         t.setTextColor(TXT_MAIN);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
         t.setGravity(Gravity.CENTER);
@@ -321,13 +414,12 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
         tlp.topMargin = dp(a, 8);
         c.shell.addView(t, tlp);
         final LinearLayout body = c.body;
+        final String base = name;
         t.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
+                if (w != null) { w.open(); return; }
                 boolean open = body.getVisibility() == View.VISIBLE;
                 body.setVisibility(open ? View.GONE : View.VISIBLE);
-                String s = t.getText().toString();
-                int k = s.indexOf(' ');
-                String base = k > 0 ? s.substring(0, k) : s;
                 t.setText(base + (open ? "  ▸" : "  ▾"));
             }
         });
@@ -336,8 +428,7 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     }
 
     private static void addToRow(Activity a, LinearLayout row, Card c, boolean gap) {
-        LinearLayout.LayoutParams lp =
-                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(a, 150), 1f);
         if (gap) lp.leftMargin = dp(a, 12);
         row.addView(c.shell, lp);
     }
@@ -660,5 +751,13 @@ public final class SettingSections implements Application.ActivityLifecycleCallb
     @Override public void onActivityPaused(Activity a) {}
     @Override public void onActivityStopped(Activity a) {}
     @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
-    @Override public void onActivityDestroyed(Activity a) {}
+    @Override public void onActivityDestroyed(Activity a) {
+        // 新窗口依附于设置页 Activity，页面销毁时统一关闭，避免 WindowLeaked
+        synchronized (WINDOWS) {
+            for (SectionWindow w : WINDOWS) {
+                if (w != null) w.close();
+            }
+            WINDOWS.clear();
+        }
+    }
 }

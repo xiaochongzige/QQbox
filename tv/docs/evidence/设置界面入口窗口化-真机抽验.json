@@ -1,0 +1,168 @@
+{
+  "layout": "card-entry (left 36% member + right 2x2 entry cards)",
+  "home_texts": [
+    "未登录 · 登录后可用后台会员权限",
+    "登录",
+    "注册",
+    "我的会员",
+    "退出登录",
+    "个人中心  ▾",
+    "订阅管理",
+    "点击进入设置",
+    "订阅管理  ▸",
+    "播放设置",
+    "点击进入设置",
+    "播放设置  ▸",
+    "个性设置",
+    "点击进入设置",
+    "个性设置  ▸",
+    "关于软件",
+    "点击进入设置",
+    "关于软件  ▸"
+  ],
+  "entry_hints": 4,
+  "content_leak_in_cards": [],
+  "member_rows": {
+    "登录": true,
+    "注册": true,
+    "我的会员": true,
+    "退出登录": true
+  },
+  "card_title_bounds": {
+    "订阅管理": [
+      751,
+      276,
+      1249,
+      368
+    ],
+    "播放设置": [
+      1313,
+      276,
+      1812,
+      368
+    ],
+    "个性设置": [
+      751,
+      600,
+      1249,
+      692
+    ],
+    "关于软件": [
+      1313,
+      600,
+      1812,
+      692
+    ]
+  },
+  "windows": {
+    "订阅管理": {
+      "opened": true,
+      "hit": [
+        "点播",
+        "直播",
+        "壁纸"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "订阅管理",
+        "点播",
+        "直播",
+        "壁纸"
+      ],
+      "back_to_setting": true,
+      "content_hidden_after_back": true
+    },
+    "播放设置": {
+      "opened": true,
+      "hit": [
+        "播放参数",
+        "弹幕设置",
+        "聚合搜索"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "播放设置",
+        "播放参数",
+        "弹幕设置",
+        "聚合搜索",
+        "关闭"
+      ],
+      "back_to_setting": true,
+      "content_hidden_after_back": true
+    },
+    "个性设置": {
+      "opened": true,
+      "hit": [
+        "全屏筛选",
+        "桌面图标",
+        "MDBList",
+        "无痕模式",
+        "缓存"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "个性设置",
+        "标准模式",
+        "长辈模式",
+        "全屏筛选模式：已关闭 关闭",
+        "开启后，电影/电视筛选进入全屏海报列表",
+        "桌面图标    ›",
+        "MDBList 设置",
+        "已配置  ›",
+        "海报个性设置",
+        "无痕模式",
+        "关",
+        "DoH",
+        "系统",
+        "调试日志",
+        "关",
+        "备份恢复",
+        "强制重启",
+        "缓存",
+        "4.8 MB"
+      ],
+      "back_to_setting": true,
+      "content_hidden_after_back": true
+    },
+    "关于软件": {
+      "opened": true,
+      "hit": [
+        "版本"
+      ],
+      "other_leak": [],
+      "edittext_count": 0,
+      "texts": [
+        "关于软件",
+        "版本",
+        "1.3.4-TV-v84 · 最新：查询失败"
+      ],
+      "back_to_setting": true,
+      "content_hidden_after_back": true
+    }
+  },
+  "key_logs": [
+    "12-14 15:26:04.588 20054 20054 I SecV2   : SettingSections: callbacks installed",
+    "12-14 15:26:04.716 20054 20054 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2",
+    "12-14 15:26:17.592 20054 20054 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.HomeActivityV2",
+    "12-14 15:26:33.833 20054 20054 I SecV2   : SettingSections: layout watcher installed on com.fongmi.android.tv.ui.activity.SettingActivity",
+    "12-14 15:26:33.833 20054 20054 I SecV2   : SettingSections: setting panel detected, root=androidx.appcompat.widget.LinearLayoutCompat children=16",
+    "12-14 15:26:34.142 20054 20054 I SecV2   : SettingSections: section 个人中心 rows=0 keys=",
+    "12-14 15:26:34.142 20054 20054 I SecV2   : SettingSections: section 订阅管理 rows=3 keys=vod|live|wall|",
+    "12-14 15:26:34.142 20054 20054 I SecV2   : SettingSections: section 播放设置 rows=3 keys=player|danmaku|聚合搜索 |",
+    "12-14 15:26:34.142 20054 20054 I SecV2   : SettingSections: section 个性设置 rows=11 keys=uiStyle|全屏筛选模式：已关闭 开启后，电影/电视筛选进入全屏|MDBList 设置 已配置  › |classicPersonal|personal|incognito|doh|debugLog|backupRestore|restart|cache|",
+    "12-14 15:26:34.142 20054 20054 I SecV2   : SettingSections: section 关于软件 rows=1 keys=version|",
+    "12-14 15:26:34.143 20054 20054 I SecV2   : SettingSections: rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-entry, windows=4, parked_rows=18",
+    "12-14 15:26:43.854 20054 20054 I SecV2   : SettingSections: window opened, section=订阅管理, rows=3",
+    "12-14 15:26:47.353 20054 20054 I SecV2   : SettingSections: window closed, section=订阅管理, rows=3",
+    "12-14 15:26:54.208 20054 20054 I SecV2   : SettingSections: window opened, section=播放设置, rows=3",
+    "12-14 15:26:57.728 20054 20054 I SecV2   : SettingSections: window closed, section=播放设置, rows=3",
+    "12-14 15:27:04.602 20054 20054 I SecV2   : SettingSections: window opened, section=个性设置, rows=11",
+    "12-14 15:27:11.316 20054 20054 I SecV2   : SettingSections: window closed, section=个性设置, rows=11",
+    "12-14 15:27:18.180 20054 20054 I SecV2   : SettingSections: window opened, section=关于软件, rows=1",
+    "12-14 15:27:21.679 20054 20054 I SecV2   : SettingSections: window closed, section=关于软件, rows=1"
+  ],
+  "fatal": []
+}

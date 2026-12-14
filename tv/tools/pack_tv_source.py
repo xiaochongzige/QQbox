@@ -56,6 +56,8 @@ TOOLS_IN_WORKSPACE = [
 TOOLS_IN_ANALYSIS = [
     "final_verify.py", "login_verify.py", "verify_sections.py",
     "expand_sections.py", "capture_sections.py",
+    "grid_verify.py", "grid_verify2.py", "entry_verify.py", "build_qqbox.py",
+    "gen_rules.py", "gen_docs.py",
 ]
 DOCS = [
     "对接方案-后端零改动.md", "build_report.json", "验收报告.md",
@@ -65,8 +67,12 @@ DOCS = [
     os.path.join("evidence", "logcat_backend_ini.txt"),
     os.path.join("evidence", "设置界面改版-真机抽验.json"),
     os.path.join("evidence", "个人中心会员链路-真机抽验.json"),
+    os.path.join("evidence", "设置界面卡片网格-真机抽验.json"),
     os.path.join("evidence", "logcat_sections_final.txt"),
     os.path.join("evidence", "logcat_member_final.txt"),
+    os.path.join("evidence", "logcat_grid_final.txt"),
+    os.path.join("evidence", "设置界面入口窗口化-真机抽验.json"),
+    os.path.join("evidence", "logcat_entry_final.txt"),
 ]
 UPSTREAM_FILES = [
     r"app\src\main\java\com\github\avbox\osc\api\ConfigLoader.kt",
@@ -169,6 +175,7 @@ def readme(apkmeta, files):
 | `tools/secv2_probe.py` | secv2 握手 / `ini` / `get_info` 探测 |
 | `tools/test_domain.py` | 域名对接一键自检（分片、握手、门禁、代理、ini 真实接口、后台会员链路） |
 | `tools/final_verify.py` / `login_verify.py` | 设置界面五板块与去输入框抽验、个人中心注册登录会员闭环抽验 |
+| `tools/entry_verify.py` | 四卡入口窗口化抽验：框内无参数条目、四窗口逐一开关、BACK 返回不泄露 |
 | `tools/build_manifest.py` | 交付清单与版本矩阵生成 |
 | `tools/pack_tv_source.py` | 本源码包生成器（幂等） |
 | `tools/*.py`（其余） | 反汇编取证、证书绑定校验、后台联调抽验等分析脚本 |
@@ -301,7 +308,7 @@ def main():
         "sha256": hashlib.sha256(apk_bytes).hexdigest(),
         "entries": len(zipfile.ZipFile(APK).namelist()),
         "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
-        "version": "1.2 / 设置界面五板块改版 + 个人中心会员链路",
+        "version": "1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核",
     }
     files, missing = collect()
     blobs = carrier_blobs()

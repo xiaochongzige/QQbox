@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14 14:57:26",
-  "rules": 23,
+  "generated": "2026-12-14 15:32:48",
+  "rules": 24,
   "sides": {
     "tv": {
       "range": "7f70b5f3534770ff7ca607aa6177f00f5efc056a..HEAD",
@@ -21,5 +21,7 @@
   },
   "items": [],
   "replay": [],
-  "apply": null
+  "apply": null,
+  "fetch": [],
+  "apply_safe": null
 }

@@ -135,8 +135,8 @@
   {
     "name": "TV端·最终成品 secv2.apk",
     "kind": "executable",
-    "bytes": 36570285,
-    "md5": "ee8ba0d99ebd1ede2aa6a72a62ad1661",
+    "bytes": 36574381,
+    "md5": "4f5b9ce64a377f878bd7e2cd3881fe5c",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\CatTV-TV-ARM32-v84-secv2.apk"
   },
   {
@@ -198,29 +198,29 @@
   {
     "name": "工具·pack_tv_source.py 源码打包",
     "kind": "executable",
-    "bytes": 17516,
-    "md5": "c3926c1faab48cfbac0ec32a7c5b7ac7",
+    "bytes": 17793,
+    "md5": "9098d4fcf38f5fb5612cccfd25f5aa4f",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\pack_tv_source.py"
   },
   {
     "name": "源码·TV端APK-源码.zip 完整源码包",
     "kind": "executable",
-    "bytes": 283460,
-    "md5": "e7b2ec756984b13ec7d6b788c070bede",
+    "bytes": 323267,
+    "md5": "b8725d595605cbc5be4760885e3baf18",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\TV端APK-源码.zip"
   },
   {
     "name": "文档·对接方案-后端零改动.md",
     "kind": "doc",
-    "bytes": 32333,
-    "md5": "3ac01297f4d8b0aa2844749a2f23f91a",
+    "bytes": 35722,
+    "md5": "ad1a64a8714948a64fd3e0bfabed2d3e",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\对接方案-后端零改动.md"
   },
   {
     "name": "数据·build_report.json 编译过程",
     "kind": "data",
-    "bytes": 30179,
-    "md5": "880dede90a6791039b2403d276cc4a6f",
+    "bytes": 30618,
+    "md5": "f75bd0c60fc61b4a7d7a09427e30ca34",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\build_report.json"
   },
   {
@@ -262,14 +262,14 @@
     "name": "数据·test_domain_result.json 域名自检结果",
     "kind": "data",
     "bytes": 13623,
-    "md5": "fe370ebaa0bada407d83a99cae0de714",
+    "md5": "90e00d8a4f974bc4c78b34d580d3e91c",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\test_domain_result.json"
   },
   {
     "name": "数据·源码清单.json",
     "kind": "data",
-    "bytes": 14255,
-    "md5": "b4bab655ceb6f279ed94aa64ad646a02",
+    "bytes": 14787,
+    "md5": "d6cc5eb06ae4b04b4bcf1f755ab8f194",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\源码清单.json"
   },
   {
@@ -299,6 +299,34 @@
     "bytes": 100352,
     "md5": "167274c9a05d986f3a17c724b0bd9bca",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\logcat_member_final.txt"
+  },
+  {
+    "name": "数据·设置界面卡片网格-真机抽验.json",
+    "kind": "data",
+    "bytes": 790,
+    "md5": "89918e50e3f0989dfb307de164f1fe99",
+    "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\设置界面卡片网格-真机抽验.json"
+  },
+  {
+    "name": "数据·logcat_grid_final.txt",
+    "kind": "data",
+    "bytes": 350483,
+    "md5": "9dfe866248942e348e4db1ad5af28aad",
+    "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\logcat_grid_final.txt"
+  },
+  {
+    "name": "数据·设置界面入口窗口化-真机抽验.json",
+    "kind": "data",
+    "bytes": 5633,
+    "md5": "d9b2b2d4df4300f1b128c3b8c1f129c8",
+    "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\设置界面入口窗口化-真机抽验.json"
+  },
+  {
+    "name": "数据·logcat_entry_final.txt",
+    "kind": "data",
+    "bytes": 287164,
+    "md5": "88d075d5c8fc83a60add30456d6cf4ea",
+    "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\evidence\\logcat_entry_final.txt"
   },
   {
     "name": "源码·tvsec/BackendIni.java",
@@ -373,8 +401,8 @@
   {
     "name": "源码·tvsec/SettingSections.java",
     "kind": "executable",
-    "bytes": 31332,
-    "md5": "3923bbf4b2812be0bf4c0accf40bca52",
+    "bytes": 35759,
+    "md5": "ccccba1313b75e7fa55ebe347aaf894e",
     "path": "C:\\Users\\Administrator\\WorkBuddy\\2026-12-14-09-19-02\\交付\\AVBox-CatTV对接梳理-v0.1\\tvsec\\SettingSections.java"
   },
   {

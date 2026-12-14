@@ -3,7 +3,7 @@
     {
       "check": "规则 ID 唯一",
       "ok": true,
-      "detail": "23 条规则"
+      "detail": "24 条规则"
     },
     {
       "check": "规则字段齐全",
@@ -63,7 +63,7 @@
   ],
   "pass": 12,
   "fail": 0,
-  "rules": 23,
+  "rules": 24,
   "diff_stats": {
     "upstream_files": 1462,
     "local_files": 1036,

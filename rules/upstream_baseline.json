@@ -2306,7 +2306,7 @@
     "tools/prepare-quickjs.ps1"
   ],
   "tv_apk": {
-    "bytes": 36570285,
+    "bytes": 36574381,
     "signature_der_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
     "application": "tvsec.SecApplication",
     "injected_dex": "classes11.dex",

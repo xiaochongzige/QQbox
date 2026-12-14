@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-14 15:05:19",
+  "generated": "2026-12-14 15:32:28",
   "zip": "TV端APK-源码.zip",
-  "zip_bytes": 283460,
-  "zip_sha256": "792dde841225491caa1f46457ea5b467caccceb703174bcb9c356876e5c3cae8",
+  "zip_bytes": 323267,
+  "zip_sha256": "11e324b3a9d6d466d14169c554f220c9f81f8326518d16f93fc7eb29fa56be81",
   "apk": {
-    "bytes": 36570285,
-    "md5": "ee8ba0d99ebd1ede2aa6a72a62ad1661",
-    "sha256": "825a0f0f79c15bd62acd51a0a5b4c16f41557c7419bbe61a59a3e3f6e1187049",
+    "bytes": 36574381,
+    "md5": "4f5b9ce64a377f878bd7e2cd3881fe5c",
+    "sha256": "bbee2f5076b9e0d52e34c668713f1ca6d7395b93bbaa640e9bb132ffa0a2424e",
     "entries": 1682,
     "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
-    "version": "1.3 / 参考图卡片网格布局 + 去后台下发后缀 + QQbox 双端源码与上游差异规则"
+    "version": "1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核"
   },
-  "build_report_sha256": "50ab151c3cac6a809031ef49b5418b11dfa29822ecce33914b3677ca8792207d",
-  "file_count": 77,
+  "build_report_sha256": "0f089cef187255f218f3e71ada8f2f0ceeb88b52aec40ce78555e1cbbfba0d4f",
+  "file_count": 80,
   "files": [
     {
       "path": "README-源码说明与重建.md",
-      "bytes": 9609,
-      "sha256": "c86d4d594f0422c8bf384b400f90c5461eed7ee42e8b7bb71313f0c824ecc9f4"
+      "bytes": 9863,
+      "sha256": "784a6276c5cae1649fb24798ec877b23dbd85e0fae369b9bb69c27bf765e8500"
     },
     {
       "path": "build-inputs/BASELINE.md",
@@ -66,8 +66,8 @@
     },
     {
       "path": "docs/build_report.json",
-      "bytes": 30179,
-      "sha256": "50ab151c3cac6a809031ef49b5418b11dfa29822ecce33914b3677ca8792207d"
+      "bytes": 30618,
+      "sha256": "0f089cef187255f218f3e71ada8f2f0ceeb88b52aec40ce78555e1cbbfba0d4f"
     },
     {
       "path": "docs/evidence/device_probe.json",
@@ -78,6 +78,11 @@
       "path": "docs/evidence/logcat_backend_ini.txt",
       "bytes": 4242,
       "sha256": "dfdb52741559c545ebb22e8acd3fd7f63e56bee0f921015f1972663ff484972c"
+    },
+    {
+      "path": "docs/evidence/logcat_entry_final.txt",
+      "bytes": 287164,
+      "sha256": "5845270711aeba570a3a11d0e9055708491b3fbde553dc9630ae3a1a604c76ab"
     },
     {
       "path": "docs/evidence/logcat_grid_final.txt",
@@ -100,6 +105,11 @@
       "sha256": "2874eafc3dd46f73e7aa908ea2de35f0e334538c88884f2b6c269652c5bf9a1f"
     },
     {
+      "path": "docs/evidence/设置界面入口窗口化-真机抽验.json",
+      "bytes": 5633,
+      "sha256": "2b77140e43e75096b1bb1deb4f557433920d693a2af64c3608537d5802b23fe6"
+    },
+    {
       "path": "docs/evidence/设置界面卡片网格-真机抽验.json",
       "bytes": 790,
       "sha256": "b7b9faeb5bdd22f518b23ad6a89624a9b950ab9fd20da7bd87f88aaf62516867"
@@ -111,18 +121,18 @@
     },
     {
       "path": "docs/hash_baseline.json",
-      "bytes": 15471,
-      "sha256": "c7544c698ff41fa0ecd58a40c48b01665c751f8b37bf1f378e7a6f7e3ada2e72"
+      "bytes": 16722,
+      "sha256": "31137b061d705185b44882324b615c1773e882981530f481e262ceca0f62f6d1"
     },
     {
       "path": "docs/manifest.json",
-      "bytes": 18862,
-      "sha256": "e1a60cb1e1fc5d935138ea8f98ed6515b8e3e9dad6fa80e8f04419c2194ee87c"
+      "bytes": 20321,
+      "sha256": "5f9069f45712cbc18c2af283506b6301ea9ae5225afff2bafdb8a4d532b1ddff"
     },
     {
       "path": "docs/test_domain_result.json",
       "bytes": 13623,
-      "sha256": "2e17f92078be411966ea0ba7555bbe606c3f6f13827ee32a8538caa1d86d2da5"
+      "sha256": "ca56b11d40ab6267f461dedf09291639306131ac8b7662aadd42061936575e16"
     },
     {
       "path": "docs/version_matrix.json",
@@ -131,13 +141,13 @@
     },
     {
       "path": "docs/对接方案-后端零改动.md",
-      "bytes": 32333,
-      "sha256": "905412a5e464abec46e1e13f771dbbb5554dbcaa752b52969c95eb04b7aec706"
+      "bytes": 35722,
+      "sha256": "b6a65e90b2b362d55d623030ad9f63506ccbbfadc0b9fd3deadfba1b4965acc2"
     },
     {
       "path": "docs/验收报告.md",
-      "bytes": 6553,
-      "sha256": "fadb809777a31ec445a5904630d9b4ea502835882a83304d8d1a53f54dd0f1d7"
+      "bytes": 7020,
+      "sha256": "fa82f334b9719e320eaf826d269e77a8507a8a49fb3bf4ee14128ccc5ea5bac4"
     },
     {
       "path": "src/tvsec/BackendIni.java",
@@ -191,8 +201,8 @@
     },
     {
       "path": "src/tvsec/SettingSections.java",
-      "bytes": 31332,
-      "sha256": "fd0b924e9d3887063b952af4fbef69eb6a9f133eb4d38c6256b2cf3bb343c806"
+      "bytes": 35759,
+      "sha256": "e5bed4f99898d0c82196ad3a1c7c3cca996e4e0ff821d795cb3909694bd8d543"
     },
     {
       "path": "src/tvsec/ShardLoader.java",
@@ -216,8 +226,8 @@
     },
     {
       "path": "tools/build_manifest.py",
-      "bytes": 7176,
-      "sha256": "300932f221dc4ddf909b2bfecfa7118246818d2d9f501e01ca26ffcaa86522e4"
+      "bytes": 7666,
+      "sha256": "7f8f1c18eb96001d55c045f03139478fb96b56a4a7272feb5a08389b2d5b5e66"
     },
     {
       "path": "tools/build_qqbox.py",
@@ -255,6 +265,11 @@
       "sha256": "26ebd6d89cd953a2d8b46c3d57ff99cdca012ef660537dfd7c83e2356a287a7a"
     },
     {
+      "path": "tools/entry_verify.py",
+      "bytes": 7404,
+      "sha256": "94f821e3ff2106eeec568d7b3ef272604b124b32480be081d903e785405c33f1"
+    },
+    {
       "path": "tools/expand_sections.py",
       "bytes": 2535,
       "sha256": "3207523621a109cb53f4ac1dbe657c3a23e42ea67bb29816b51ca75836808e6b"
@@ -276,13 +291,13 @@
     },
     {
       "path": "tools/gen_docs.py",
-      "bytes": 16298,
-      "sha256": "9ef00ad4d211e42098c8dd42c1541226d754fa69819913c378c449363e3de171"
+      "bytes": 17188,
+      "sha256": "a8a64adf1e6b315dcf8a2cd822c34bca528a516982d5b86259de64444be581e4"
     },
     {
       "path": "tools/gen_rules.py",
-      "bytes": 21469,
-      "sha256": "ddfc73cf3f0ea14edb3a47fff15a0139e8b5dcb53c9ca065f0207b90819f3203"
+      "bytes": 22681,
+      "sha256": "ea555197e55ba6e7640bda4fbeaf51e9ed1c32f68dfa13f44be5885be84f847a"
     },
     {
       "path": "tools/grid_verify.py",
@@ -311,8 +326,8 @@
     },
     {
       "path": "tools/pack_tv_source.py",
-      "bytes": 17516,
-      "sha256": "87179f022bf2b8fdd3ed13eff112112e561ed5d7b01f8e7efd25d3fbe2739cf2"
+      "bytes": 17793,
+      "sha256": "21b95446d8571f00fce6a06822d36fe71bb0bff293b607826e64fb100ec1eb73"
     },
     {
       "path": "tools/secv2_probe.py",

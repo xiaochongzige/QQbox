@@ -12,7 +12,7 @@ TV 端与手机版**二开源码汇总仓库**。后台 PHP 源码零改动，�
 | `tv/upstream-reference/` | TV 上游分支关键 Kotlin 参考 |
 | `mobile/AVBox/` | 手机版 `1.3.0-secv2` 完整源码（1007 个文本文件） |
 | `mobile/assets-binary/` | 29 个二进制资产分卷（18 卷 `.b64` + manifest），`python mobile/restore_assets.py` 还原 |
-| `rules/` | 上游基线、23 条差异/修改规则、前后端对接规则 |
+| `rules/` | 上游基线、24 条差异/修改规则、前后端对接规则 |
 | `tools/` | 上游更新移植、规则自检、GitHub 同步 |
 | `docs/` | 上游更新移植流程、交付说明、移植报告 |
 
@@ -44,9 +44,9 @@ python tools/sync_github.py --root . --repo QQbox
 | 项 | 值 |
 |---|---|
 | TV APK | `CatTV-TV-ARM32-v84-secv2.apk` |
-| bytes / entries | 36570285 / 1682 |
-| MD5 | `ee8ba0d99ebd1ede2aa6a72a62ad1661` |
-| SHA256 | `825a0f0f79c15bd62acd51a0a5b4c16f41557c7419bbe61a59a3e3f6e1187049` |
+| bytes / entries | 36574381 / 1682 |
+| MD5 | `4f5b9ce64a377f878bd7e2cd3881fe5c` |
+| SHA256 | `bbee2f5076b9e0d52e34c668713f1ca6d7395b93bbaa640e9bb132ffa0a2424e` |
 | 签名 DER SHA256 | `4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded` |
 | 固定源码包 | `交付/AVBox-CatTV对接梳理-v0.1/TV端APK-源码.zip` |
 

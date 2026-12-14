@@ -8,12 +8,12 @@
 ## 当前成品 APK 事实
 
     path     交付/AVBox-CatTV对接梳理-v0.1/CatTV-TV-ARM32-v84-secv2.apk
-    bytes          36570285
-    md5            57e09d6c5591e879c165d56acf0e03ee
-    sha256         faa0bbf83cded9d88d9fcda8a762000d91851c98d3f26bce03988ffe3d3fd7d0
+    bytes          36574381
+    md5            4f5b9ce64a377f878bd7e2cd3881fe5c
+    sha256         bbee2f5076b9e0d52e34c668713f1ca6d7395b93bbaa640e9bb132ffa0a2424e
     entries        1682
     signer_sha256  4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded
-    version        1.2 / 设置界面五板块改版 + 个人中心会员链路
+    version        1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核
 
 ## 目录树与文件职责
 
@@ -29,6 +29,7 @@
 | `tools/secv2_probe.py` | secv2 握手 / `ini` / `get_info` 探测 |
 | `tools/test_domain.py` | 域名对接一键自检（分片、握手、门禁、代理、ini 真实接口、后台会员链路） |
 | `tools/final_verify.py` / `login_verify.py` | 设置界面五板块与去输入框抽验、个人中心注册登录会员闭环抽验 |
+| `tools/entry_verify.py` | 四卡入口窗口化抽验：框内无参数条目、四窗口逐一开关、BACK 返回不泄露 |
 | `tools/build_manifest.py` | 交付清单与版本矩阵生成 |
 | `tools/pack_tv_source.py` | 本源码包生成器（幂等） |
 | `tools/*.py`（其余） | 反汇编取证、证书绑定校验、后台联调抽验等分析脚本 |
@@ -48,9 +49,13 @@
     docs/build_report.json
     docs/evidence/device_probe.json
     docs/evidence/logcat_backend_ini.txt
+    docs/evidence/logcat_entry_final.txt
+    docs/evidence/logcat_grid_final.txt
     docs/evidence/logcat_member_final.txt
     docs/evidence/logcat_sections_final.txt
     docs/evidence/个人中心会员链路-真机抽验.json
+    docs/evidence/设置界面入口窗口化-真机抽验.json
+    docs/evidence/设置界面卡片网格-真机抽验.json
     docs/evidence/设置界面改版-真机抽验.json
     docs/hash_baseline.json
     docs/manifest.json
@@ -74,16 +79,22 @@
     src/tvsec/TvAuthFilter.java
     tools/axml_app.py
     tools/build_manifest.py
+    tools/build_qqbox.py
     tools/build_tv.py
     tools/capture_sections.py
     tools/cert_bind_check.py
     tools/dex_app_methods.py
     tools/dex_dbname.py
     tools/dex_unfinal.py
+    tools/entry_verify.py
     tools/expand_sections.py
     tools/extract_src.py
     tools/final_probe.py
     tools/final_verify.py
+    tools/gen_docs.py
+    tools/gen_rules.py
+    tools/grid_verify.py
+    tools/grid_verify2.py
     tools/integration_probe.py
     tools/key_prep.py
     tools/login_verify.py

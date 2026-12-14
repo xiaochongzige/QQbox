@@ -90,6 +90,12 @@ items = [
          OUT / "evidence" / "个人中心会员链路-真机抽验.json", "data"),
     item("数据·logcat_sections_final.txt", OUT / "evidence" / "logcat_sections_final.txt", "data"),
     item("数据·logcat_member_final.txt", OUT / "evidence" / "logcat_member_final.txt", "data"),
+    item("数据·设置界面卡片网格-真机抽验.json",
+         OUT / "evidence" / "设置界面卡片网格-真机抽验.json", "data"),
+    item("数据·logcat_grid_final.txt", OUT / "evidence" / "logcat_grid_final.txt", "data"),
+    item("数据·设置界面入口窗口化-真机抽验.json",
+         OUT / "evidence" / "设置界面入口窗口化-真机抽验.json", "data"),
+    item("数据·logcat_entry_final.txt", OUT / "evidence" / "logcat_entry_final.txt", "data"),
 ] + [
     item("源码·tvsec/" + p.name, p, "executable")
     for p in sorted((OUT / "tvsec").glob("*.java"))

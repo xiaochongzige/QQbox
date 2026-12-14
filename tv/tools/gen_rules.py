@@ -137,10 +137,16 @@ def main():
          "PORT", "核对 Room 表名与偏好键后重编译",
          "真机设置页两处显示 demo.json，多仓面板显示番茄线路")
     rule("TV-009", "tv", "runtime-ui", ["tv/src/tvsec/SettingSections.java"],
-         "五板块（个人中心/订阅管理/播放设置/个性设置/关于软件）+ 左侧大卡右侧 2x2 卡片网格 + 去自定义输入框",
-         "只重组 View 树，不改 dex/AXML/PHP；名称与点击行为保持上游，标题不追加任何后缀",
-         "PORT", "改注入层后重编译，跑 grid_verify.py / grid_verify2.py",
-         "logcat layout=card-grid；UI 树无 EditText、无『后台下发』")
+         "五板块（个人中心/订阅管理/播放设置/个性设置/关于软件）+ 左侧 36% 个人中心大卡 + 右侧 64% 2×2 入口卡 + 去自定义输入框",
+         "只重组 View 树，不改 dex/AXML/PHP；名称与点击行为保持上游，标题不追加任何后缀；四个橙框内不显示参数条目",
+         "PORT", "改注入层后重编译，跑 entry_verify.py",
+         "logcat layout=card-entry, windows=4；UI 树无 EditText、无『后台下发』、CONTENT_LEAK_IN_CARDS 为空")
+    rule("TV-013", "tv", "settings-window",
+         ["tv/src/tvsec/SettingSections.java", "tv/src/tvsec/SecApplication.java"],
+         "四卡只做入口，点击后由 SectionWindow 全屏 Dialog attach 该板块原有条目行；关闭时 detach 回暂存",
+         "参数设定只在点开后的新窗口显示；复用原 View 对象保留监听/开关/焦点，Activity 销毁统一 dismiss",
+         "PORT", "改注入层后重编译，跑 entry_verify.py 四窗口逐一开关",
+         "logcat window opened/closed 四组、无 WindowLeaked；BACK 后设置页无条目泄露")
     rule("TV-010", "tv", "member", ["tv/src/tvsec/MemberCenter.java"],
          "个人中心走 user_logon / user_reg / get_vip / get_info，成功才同步 TvAuthFilter 权限态",
          "sl_out_v2 对非 200 只回 request rejected，按 lang_msg.php 的 code 表还原中文",
@@ -224,7 +230,7 @@ def main():
          "python tv/tools/cert_bind_check.py")
 
     with open(os.path.join(Q, "rules", "upstream_diff_rules.json"), "w", encoding="utf-8") as f:
-        json.dump({"version": "1.0", "generated": "2026-12-14",
+        json.dump({"version": "1.1", "generated": "2026-12-14",
                    "actions": {
                        "SAFE": "上游改动不触碰二开点，可直接吸收进本地源码",
                        "REVIEW": "上游改动落在二开源码区，需三方 diff 后人工移植",
@@ -283,12 +289,14 @@ def main():
     for j in tv_java:
         lines.append("- `tv/src/tvsec/%s`" % j)
     lines += [
-        "", "### 3.2 设置界面改版（TV-009）", "",
+        "", "### 3.2 设置界面改版（TV-009 / TV-013）", "",
         "- 五板块名称固定：个人中心 / 订阅管理 / 播放设置 / 个性设置 / 关于软件，名称不带序号。",
-        "- 参考图布局：左侧个人中心大卡（36%）+ 右侧 2×2 四卡（64%）+ 底部版本/关于软件栏。",
+        "- 参考图布局：左侧个人中心大卡（36%）完整不动；右侧 2×2 四卡（64%）依次放订阅管理 / 播放设置 / 个性设置 / 关于软件。",
+        "- 四个橙框内**只显示板块入口**（板块名 + 点击进入设置 + 标题条），不显示任何参数条目。",
+        "- 点入口或标题条 → `SectionWindow` 全屏窗口显示该板块原有条目行；关闭时 detach 回暂存，可反复进入。",
         "- 只重组 View 树，不改 dex/AXML/PHP；名称与点击行为保持上游，标题不追加任何后缀。",
         "- `vodUrl`/`liveUrl`/`wallUrl` 隐藏，点播/直播/壁纸整行去点击与焦点，右侧历史/主页/刷新图标保留。",
-        "- 真机日志：`rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-grid`。",
+        "- 真机日志：`rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-entry, windows=4, parked_rows=18`。",
         "", "## 4 规则表", "",
         "`rules/upstream_diff_rules.json` 共 %d 条规则，字段：`id / side / kind / paths / diff / docking_rule / on_upstream_change / replay / verify`。" % len(R),
         "", "| ID | 端 | 命中路径 | 上游更新处置 |", "|---|---|---|---|",
@@ -300,10 +308,11 @@ def main():
                      (r["id"], r["side"], p, extra, r["on_upstream_change"]))
     lines += [
         "", "## 5 上游更新时的执行顺序", "",
-        "1. `python tools/upstream_port.py --tv-upstream <TV 克隆> --mobile-upstream <mobile 克隆> --out docs/`",
-        "   拉上游更新事项（commit + 变更文件），逐项匹配规则，生成 `上游更新移植报告.md` 与 `upstream_port_result.json`。",
+        "1. `python tools/upstream_port.py --tv-upstream <TV 克隆> --mobile-upstream <mobile 克隆> --out docs/ --fetch --apply-safe`",
+        "   拉上游更新事项（commit + 变更文件），逐项匹配规则，生成 `上游更新移植报告.md` 与 `upstream_port_result.json`；",
+        "   `--fetch` 快进双端克隆，`--apply-safe` 把 SAFE 项合入手机版源码并跳过全部对接钩子。",
         "2. 对 `REVIEW` 项按三方 diff 合入上游改动，**保留二开钩子**；对 `PORT` 项重放 replay 命令。",
-        "3. TV 端：`python tv/tools/build_tv.py` → `test_domain.py` → 真机抽验。",
+        "3. TV 端：`python tv/tools/build_tv.py` → `test_domain.py` → `entry_verify.py` 真机抽验。",
         "4. 手机版：按 `MB-004/005/006` 重出母版，后台 apkgen 出包（后端 PHP 仍零改动）。",
         "5. `python tools/check_rules.py` 自检 → `python tools/sync_github.py` 同步到 QQbox。",
         "", "后端 PHP 源码始终零改动；所有适配在双端源码与 TV APK 注入层完成。", "",

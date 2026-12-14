@@ -87,15 +87,15 @@
   "gate": {
     "/api.php?act=test": {
       "status": 200,
-      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797231919\"}"
+      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797233537\"}"
     },
     "/api.php?v=1": {
       "status": 200,
-      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797231919\"}"
+      "body": "{\"code\":400,\"msg\":\"request rejected\",\"t\":\"1797233538\"}"
     },
     "/api.php?v=2": {
       "status": 200,
-      "body": "{\"code\":401,\"msg\":\"request rejected\",\"t\":\"1797231919\"}"
+      "body": "{\"code\":401,\"msg\":\"request rejected\",\"t\":\"1797233538\"}"
     }
   },
   "device_status": {

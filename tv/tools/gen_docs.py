@@ -37,7 +37,7 @@ TV 端与手机版**二开源码汇总仓库**。后台 PHP 源码零改动，�
 | `tv/upstream-reference/` | TV 上游分支关键 Kotlin 参考 |
 | `mobile/AVBox/` | 手机版 `1.3.0-secv2` 完整源码（1007 个文本文件） |
 | `mobile/assets-binary/` | 29 个二进制资产分卷（18 卷 `.b64` + manifest），`python mobile/restore_assets.py` 还原 |
-| `rules/` | 上游基线、23 条差异/修改规则、前后端对接规则 |
+| `rules/` | 上游基线、24 条差异/修改规则、前后端对接规则 |
 | `tools/` | 上游更新移植、规则自检、GitHub 同步 |
 | `docs/` | 上游更新移植流程、交付说明、移植报告 |
 
@@ -101,7 +101,7 @@ TV 端二开**不改上游源码**：在最终 APK 上重放注入规则，由 `
 | `SecConfigInject.java` | Room 库 `tv` 的 Config 表与 `config_0/1` 偏好注入，多仓展开历史线路 |
 | `SecProxy.java` / `TvAuthFilter.java` | 127.0.0.1:9979 本地代理与 tvAuth 三态 |
 | `MemberCenter.java` | 个人中心后台会员通道 |
-| `SettingSections.java` | 设置页五板块 + 卡片网格 + 去自定义输入 |
+| `SettingSections.java` | 设置页五板块 + 四卡入口网格 + 参数设定新窗口 + 去自定义输入 |
 | `SecLog.java` | 日志 |
 
 ## 编译
@@ -118,18 +118,19 @@ zipalign → key_prep（PEM→PKCS#8）→ apksigner 签 v1/v2/v3 → verify / v
 
 ## 设置界面（本次改版）
 
-- 布局参考图：左侧个人中心大卡（36%%）+ 右侧 2×2 四卡（64%%）+ 底部栏。
+- 布局参考图：左侧个人中心大卡（36%%）完整不动 + 右侧 2×2 四卡（64%%）。
+- 四卡依次放订阅管理 / 播放设置 / 个性设置 / 关于软件，**框内只有板块入口，不显示参数条目**。
+- 点入口或标题条 → `SectionWindow` 全屏窗口显示该板块原有条目行；关闭时 detach 回暂存，可反复进入。
 - 五板块名称固定：个人中心 / 订阅管理 / 播放设置 / 个性设置 / 关于软件，不带序号。
 - 只重组 View 树，不改 dex 字节码、AXML、PHP；名称与点击行为保持上游，标题不追加后缀。
 - `vodUrl`/`liveUrl`/`wallUrl` 隐藏，点播/直播/壁纸整行去点击与焦点，右侧图标保留。
-- 真机日志 `rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-grid`。
+- 真机日志 `rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-entry, windows=4, parked_rows=18`。
 
 ## 验证
 
 ```
 python tv/tools/test_domain.py --endpoint http://fixbox.tmde.top
-python tv/tools/grid_verify.py
-python tv/tools/grid_verify2.py
+python tv/tools/entry_verify.py
 ```
 """)
 
@@ -234,8 +235,17 @@ python tools/upstream_port.py ^
 工具做四件事：
 1. 用 `git log baseline..HEAD --name-status` 取上游更新事项（commit + 变更文件）；
 2. `git ls-remote` 比对远端 HEAD，判断本地克隆是否落后；
-3. 每个变更文件与 23 条规则的 `paths` 匹配（精确 / 后缀 / glob / 包含）；
+3. 每个变更文件与 %d 条规则的 `paths` 匹配（精确 / 后缀 / glob / 包含）；
 4. 输出 `docs/上游更新移植报告.md` 与 `docs/upstream_port_result.json`，含逐项处置与 replay 命令。
+
+有上游新提交时，用 `--fetch` 快进双端克隆，再用 `--apply-safe` 把判定为 SAFE 的
+手机版改动合入 `mobile/AVBox/`（四态对接钩子路径一律跳过并记入
+`docs/上游迭代执行结果.json`）：
+
+```
+python tools/upstream_port.py ... --fetch --apply-safe --out docs
+python ../_analysis/gen_rules.py   # 上游 HEAD 前进后重算基线与差异规则
+```
 
 ## 2 按处置口径处理
 
@@ -253,7 +263,7 @@ TV 端（不改上游源码，重放 APK 注入规则）：
 python tools/upstream_port.py ... --apply --build-tv tv/tools/build_tv.py
 python tv/tools/build_tv.py
 python tv/tools/test_domain.py --endpoint http://fixbox.tmde.top
-python tv/tools/grid_verify.py && python tv/tools/grid_verify2.py
+python tv/tools/entry_verify.py
 ```
 
 手机版（源码工程，按 MB-001~006 工单处理）：
@@ -271,7 +281,7 @@ python tools/check_rules.py
 python tools/sync_github.py --root . --repo QQbox
 ```
 
-`check_rules.py` 校验 23 条规则字段、上游地址、差异四态自洽、二开新增/修改文件的入仓覆盖率、
+`check_rules.py` 校验 %d 条规则字段、上游地址、差异四态自洽、二开新增/修改文件的入仓覆盖率、
 TV 注入层 14 个 Java 与证书绑定值。全部 PASS 才允许同步。
 
 ## 5 自动化
@@ -280,17 +290,17 @@ TV 注入层 14 个 Java 与证书绑定值。全部 PASS 才允许同步。
 `check_rules.py` + `upstream_port.py`，把移植报告作为 artifact 上传，提醒按工单处理，
 不自动 merge 上游。
 """ % (st["same"], st["modified"], st["added"], st["removed"],
-       st["added"], st["modified"], st["removed"]))
+       len(R["rules"]), st["added"], st["modified"], st["removed"], len(R["rules"])))
 
 put("docs/QQbox-交付说明.md", """# QQbox 仓库交付说明（2026-12-14）
 
 ## 本轮完成
 
-1. TV 设置界面按参考图改为左侧大卡 + 右侧 2×2 卡片网格，五板块名称与全部功能不变；
-   删除点播/直播/壁纸标题里的「后台下发」。
-2. 新建 GitHub 仓库 `xiaochongzige/QQbox`，汇总 TV 端与手机版二开源码。
-3. 按用户指定的两个上游（`XiaochangXu/AVBox`、`cx342662/CatTV`）统计真实差异，
-   产出 23 条修改规则、上游基线、移植工具与移植流程。
+1. TV 设置界面四卡入口窗口化：左侧个人中心大卡不动，右侧 2×2 四卡只放板块入口，
+   点击后在独立窗口显示该板块参数条目；四框内不显示任何条目内容。
+2. 手机版源码与本次改完的 TV 端源码全部同步到 `https://github.com/xiaochongzige/QQbox`。
+3. 按用户指定的两个上游（`XiaochangXu/AVBox`、`cx342662/CatTV`）再次校验差异规则，
+   新增 TV-013 设置窗口规则；`upstream_port.py --fetch --apply-safe` 支持上游更新时双端迭代。
 
 ## 真实差异
 
@@ -300,16 +310,16 @@ put("docs/QQbox-交付说明.md", """# QQbox 仓库交付说明（2026-12-14）
 | TV 版上游 | `cx342662/CatTV` tv-v66 `%s` / main `f856b763` |
 | 上游 / 本地文件 | %d / %d |
 | SAME / MODIFIED / ADDED / REMOVED | %d / %d / %d / %d |
-| 规则条数 | %d（TV 12 / Mobile 6 / Both 5） |
+| 规则条数 | %d（TV 13 / Mobile 6 / Both 5） |
 
 ## 真机抽验（emulator-5554）
 
-- 五板块全部命中；个性设置 11 项、播放设置 3 项、订阅管理 3 项、关于软件版本行。
-- 点播行点击后 UI 树 `EditText` 数 0；文本中无「后台下发」。
-- 卡片标题 bounds：个人中心 [108,826][687,918]、订阅管理 [751,359][1249,451]、
-  播放设置 [1313,365][1812,457]、关于软件 [1313,656][1812,748]，符合左大卡 + 右 2×2。
-- 「首页模式」紧凑化后单行 [775,542][927,583]，不再竖排。
-- 日志 `rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-grid`。
+- 设置页首页只有 5 个板块名 + 4 个「点击进入设置」+ 个人中心 4 行；`CONTENT_LEAK_IN_CARDS` 为空。
+- 四个入口窗口逐一打开：订阅管理 3 行、播放设置 3 行、个性设置 11 行、关于软件版本行，
+  无跨板块内容、无 `EditText`，BACK 返回后条目全部隐藏；无 FATAL / WindowLeaked。
+- 卡片标题 bounds：订阅管理 [751,276][1249,368]、播放设置 [1313,276][1812,368]、
+  个性设置 [751,600][1249,692]、关于软件 [1313,600][1812,692]，符合右侧 2×2。
+- 日志 `rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-entry, windows=4, parked_rows=18`。
 
 ## 产物
 
