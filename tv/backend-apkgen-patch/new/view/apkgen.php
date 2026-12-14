@@ -415,7 +415,7 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 		var tries=0;
 		var t=setInterval(function(){
 			tries++;
-			$.getJSON(API+'build_status&job='+encodeURIComponent(job),function(res){
+			$.getJSON(API+'status&job='+encodeURIComponent(job),function(res){
 				var s=(res.code===200&&res.msg)?res.msg:{state:'running'};
 				if(s.state==='running'){
 					stage(4,'后台出包中 · '+(tries*2)+'s');
@@ -445,7 +445,7 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 		btn.prop('disabled',true); startTimer(); stage(1,'校验参数与母包');
 		var seq=[[2,'生成构建密钥与 66 分片'],[3,'注入 6 个载体并补丁 dex']];
 		var i=0; var tick=setInterval(function(){ if(i<seq.length){ stage(seq[i][0],seq[i][1]); i++; } else clearInterval(tick); },450);
-		$.ajax({url:API+'build_async',type:'POST',data:data,dataType:'json',timeout:60000,
+		$.ajax({url:API+'async',type:'POST',data:data,dataType:'json',timeout:60000,
 			success:function(res){
 				clearInterval(tick);
 				if(res.code!==200){ btn.prop('disabled',false); buildFail(res.msg); return; }

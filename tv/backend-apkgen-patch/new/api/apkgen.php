@@ -143,7 +143,7 @@ if ($act == 'build') {
  * HTTP 直接 502。这里用 exec 拉起独立 CLI 进程跑 build_cli.php（与界面同一 ApkGen），
  * 请求立即返回 job，前端轮询 build_status；CLI 不受 FPM 请求超时约束。
  */
-if ($act == 'build_async') {
+if ($act == 'async') {
     try {
         $g = apkgen_obj();
         $p = $g->validate(array(
@@ -186,7 +186,7 @@ if ($act == 'build_async') {
 }
 
 /* ---------------------------------------------------------------- 异步状态 */
-if ($act == 'build_status') {
+if ($act == 'status') {
     $job = isset($_GET['job']) ? preg_replace('/[^A-Za-z0-9_-]/', '', $_GET['job']) : '';
     if ($job === '') json(201, '缺少 job');
     $log = apkgen_dir() . '/jobs/' . $job . '.log';
