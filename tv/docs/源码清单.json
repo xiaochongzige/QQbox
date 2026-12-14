@@ -1,0 +1,403 @@
+{
+  "generated": "2026-12-14 15:05:19",
+  "zip": "TV端APK-源码.zip",
+  "zip_bytes": 283460,
+  "zip_sha256": "792dde841225491caa1f46457ea5b467caccceb703174bcb9c356876e5c3cae8",
+  "apk": {
+    "bytes": 36570285,
+    "md5": "ee8ba0d99ebd1ede2aa6a72a62ad1661",
+    "sha256": "825a0f0f79c15bd62acd51a0a5b4c16f41557c7419bbe61a59a3e3f6e1187049",
+    "entries": 1682,
+    "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
+    "version": "1.3 / 参考图卡片网格布局 + 去后台下发后缀 + QQbox 双端源码与上游差异规则"
+  },
+  "build_report_sha256": "50ab151c3cac6a809031ef49b5418b11dfa29822ecce33914b3677ca8792207d",
+  "file_count": 77,
+  "files": [
+    {
+      "path": "README-源码说明与重建.md",
+      "bytes": 9609,
+      "sha256": "c86d4d594f0422c8bf384b400f90c5461eed7ee42e8b7bb71313f0c824ecc9f4"
+    },
+    {
+      "path": "build-inputs/BASELINE.md",
+      "bytes": 1766,
+      "sha256": "fb5ff86078f8345806e97c156f750fea79bd7abbee1ed582e698d26332a68ec2"
+    },
+    {
+      "path": "build-inputs/carriers/assets/cache/n4.dex",
+      "bytes": 317,
+      "sha256": "e20b6b06234b7c37b05231c66ae3675c982ca5c46d69e0ed0991ba3ac199fb8b"
+    },
+    {
+      "path": "build-inputs/carriers/assets/fonts/n1.dat",
+      "bytes": 305,
+      "sha256": "262288ec9296bb411e3e260c710fb0804c6775fba60811f59028d7a01a73371f"
+    },
+    {
+      "path": "build-inputs/carriers/assets/lib/arm64-v8a/libn3.so",
+      "bytes": 305,
+      "sha256": "5d9e4b0850a8355674624ada38188277a1f1dcf12835c44dd1d85a5104d98c27"
+    },
+    {
+      "path": "build-inputs/carriers/assets/sec/a/n0.dat",
+      "bytes": 305,
+      "sha256": "078e25a380c4317c4228d413e3139a708af9ca794ce234473d21f031fb7692dc"
+    },
+    {
+      "path": "build-inputs/carriers/classes10.dex",
+      "bytes": 2648,
+      "sha256": "0a90adc520fc4bc2608f400cb34896da70135f4d6ce06f94dd8a0808fbea4cd6"
+    },
+    {
+      "path": "build-inputs/carriers/res/IT.dat",
+      "bytes": 334,
+      "sha256": "2f3dcb8fc7c37a56ac31fd061c5005de48e4b801e4027a4bd198b8de82c80704"
+    },
+    {
+      "path": "build-inputs/keystore/release.cert.pem",
+      "bytes": 1200,
+      "sha256": "7f78e747edf2ed8a2d9c6a245bc58101146cb001cef96bc7f5d975430c4c00b0"
+    },
+    {
+      "path": "build-inputs/keystore/release.key.pem",
+      "bytes": 1704,
+      "sha256": "b09a6f65765d13200703ecd7897c8839badcf8bccc2a1705d25fec40899de6bb"
+    },
+    {
+      "path": "docs/build_report.json",
+      "bytes": 30179,
+      "sha256": "50ab151c3cac6a809031ef49b5418b11dfa29822ecce33914b3677ca8792207d"
+    },
+    {
+      "path": "docs/evidence/device_probe.json",
+      "bytes": 1910,
+      "sha256": "c361efb75f4d3f465b2b493927cd6e2b7c69166a6e28000922a64d089c760fa2"
+    },
+    {
+      "path": "docs/evidence/logcat_backend_ini.txt",
+      "bytes": 4242,
+      "sha256": "dfdb52741559c545ebb22e8acd3fd7f63e56bee0f921015f1972663ff484972c"
+    },
+    {
+      "path": "docs/evidence/logcat_grid_final.txt",
+      "bytes": 350483,
+      "sha256": "d667a3999a581dc5a920dd41ea1ed3fdf1a665f5bbfe8c8aadde801aea71cc07"
+    },
+    {
+      "path": "docs/evidence/logcat_member_final.txt",
+      "bytes": 100352,
+      "sha256": "aabbd3fc583a07c9db7efc327170ab73429143bc02808f965b251a2f973acca1"
+    },
+    {
+      "path": "docs/evidence/logcat_sections_final.txt",
+      "bytes": 317544,
+      "sha256": "d373e30274bc4116226f00863c7f251346acbfb1643f6c277586eda4fd9014da"
+    },
+    {
+      "path": "docs/evidence/个人中心会员链路-真机抽验.json",
+      "bytes": 1561,
+      "sha256": "2874eafc3dd46f73e7aa908ea2de35f0e334538c88884f2b6c269652c5bf9a1f"
+    },
+    {
+      "path": "docs/evidence/设置界面卡片网格-真机抽验.json",
+      "bytes": 790,
+      "sha256": "b7b9faeb5bdd22f518b23ad6a89624a9b950ab9fd20da7bd87f88aaf62516867"
+    },
+    {
+      "path": "docs/evidence/设置界面改版-真机抽验.json",
+      "bytes": 6861,
+      "sha256": "0a479124264c05d59f11ede0c394bcf4f4df58573423d33fda7b72adee27b672"
+    },
+    {
+      "path": "docs/hash_baseline.json",
+      "bytes": 15471,
+      "sha256": "c7544c698ff41fa0ecd58a40c48b01665c751f8b37bf1f378e7a6f7e3ada2e72"
+    },
+    {
+      "path": "docs/manifest.json",
+      "bytes": 18862,
+      "sha256": "e1a60cb1e1fc5d935138ea8f98ed6515b8e3e9dad6fa80e8f04419c2194ee87c"
+    },
+    {
+      "path": "docs/test_domain_result.json",
+      "bytes": 13623,
+      "sha256": "2e17f92078be411966ea0ba7555bbe606c3f6f13827ee32a8538caa1d86d2da5"
+    },
+    {
+      "path": "docs/version_matrix.json",
+      "bytes": 453,
+      "sha256": "1272528b4794d263e6a396a65e7f7ce00c58a58ba6c62f9a799314ddf241b302"
+    },
+    {
+      "path": "docs/对接方案-后端零改动.md",
+      "bytes": 32333,
+      "sha256": "905412a5e464abec46e1e13f771dbbb5554dbcaa752b52969c95eb04b7aec706"
+    },
+    {
+      "path": "docs/验收报告.md",
+      "bytes": 6553,
+      "sha256": "fadb809777a31ec445a5904630d9b4ea502835882a83304d8d1a53f54dd0f1d7"
+    },
+    {
+      "path": "src/tvsec/BackendIni.java",
+      "bytes": 1825,
+      "sha256": "d3b8846443f20a152d02817ecf404d7725c52ceb00a3263e818850e4ea8f3700"
+    },
+    {
+      "path": "src/tvsec/MemberCenter.java",
+      "bytes": 6933,
+      "sha256": "def41630c450447bfba25d2d820cbefae118b7dfc368dca23ccb4c4f7498edd4"
+    },
+    {
+      "path": "src/tvsec/SecApplication.java",
+      "bytes": 1981,
+      "sha256": "83d50d784164a564499da6101f841543e247fe7ed3e298610d6c7f43659d0a85"
+    },
+    {
+      "path": "src/tvsec/SecBootstrap.java",
+      "bytes": 7429,
+      "sha256": "58bdc41c4dea6b0cee171f270931f8972f8b780871ba99614a44f6edfd395044"
+    },
+    {
+      "path": "src/tvsec/SecConfigInject.java",
+      "bytes": 19230,
+      "sha256": "faecf1d003be79b2440d0f8e654429254949e18ec0e2108c7dd332658c83679f"
+    },
+    {
+      "path": "src/tvsec/SecCrypto.java",
+      "bytes": 8788,
+      "sha256": "3e8f4a5f08aa7ba44f63dcee0fd494ffe250235ff8812be2f364f9f0f1985089"
+    },
+    {
+      "path": "src/tvsec/SecLog.java",
+      "bytes": 817,
+      "sha256": "778298206959fdd853dfcc2b4c93c35fdefaaf42c2fe9cecae0500e4cd785a4b"
+    },
+    {
+      "path": "src/tvsec/SecProxy.java",
+      "bytes": 6178,
+      "sha256": "ac43586ea6d5776152af00fbf9f664a2b2b83865c00459ab477505fa1ab77557"
+    },
+    {
+      "path": "src/tvsec/SecureConfig.java",
+      "bytes": 9287,
+      "sha256": "430736cd3daba0dab06936e0368e4f80f6239f33a2267421b1dbeefd00772f51"
+    },
+    {
+      "path": "src/tvsec/SecureLinkV2.java",
+      "bytes": 8894,
+      "sha256": "8eda509ccab0cb6827471f9401d2b0bb986729e12ffc91845f6035e7a1f72876"
+    },
+    {
+      "path": "src/tvsec/SettingSections.java",
+      "bytes": 31332,
+      "sha256": "fd0b924e9d3887063b952af4fbef69eb6a9f133eb4d38c6256b2cf3bb343c806"
+    },
+    {
+      "path": "src/tvsec/ShardLoader.java",
+      "bytes": 4909,
+      "sha256": "86028049c08d2a6d08063871acf1771e02b6fec556df0f87f0b1331f42ba1c1c"
+    },
+    {
+      "path": "src/tvsec/ShardMeta.java",
+      "bytes": 2576,
+      "sha256": "375c43e6d48fa6199013f23bb391afab3a48f63f71ceaa36cfce4934c97c5d1e"
+    },
+    {
+      "path": "src/tvsec/TvAuthFilter.java",
+      "bytes": 6101,
+      "sha256": "9f7d30ab086106a42cd94c5e18738c053ff51ab3ee783df245e792f6cec5ef5f"
+    },
+    {
+      "path": "tools/axml_app.py",
+      "bytes": 8845,
+      "sha256": "c4e16e2ab5ad9a14ea5646008f37bdab831920a42a574a4f070fbf2eb3df25b9"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 7176,
+      "sha256": "300932f221dc4ddf909b2bfecfa7118246818d2d9f501e01ca26ffcaa86522e4"
+    },
+    {
+      "path": "tools/build_qqbox.py",
+      "bytes": 6382,
+      "sha256": "74b5943181022b766be5edcd650aabb1596368ffa0056784604d19c45018308d"
+    },
+    {
+      "path": "tools/build_tv.py",
+      "bytes": 10072,
+      "sha256": "8fad4d5831d7a1e6e7f7bb3a4fe8af2769213951b2132139f8b2d0ee3e92eda9"
+    },
+    {
+      "path": "tools/capture_sections.py",
+      "bytes": 2844,
+      "sha256": "c6d31e6f8bba2192cc76391b7ab6145037b5bfdb6a9a8427c84c546919e29eea"
+    },
+    {
+      "path": "tools/cert_bind_check.py",
+      "bytes": 4080,
+      "sha256": "5211654be5b93ca8d1482b71058e5d1175cc424f2051ff8d4b29cfa8fae873a4"
+    },
+    {
+      "path": "tools/dex_app_methods.py",
+      "bytes": 2620,
+      "sha256": "85a751b760b715a5b46321a25eda581a567a0e9dbf180d1f9e764d0cffd8d5a8"
+    },
+    {
+      "path": "tools/dex_dbname.py",
+      "bytes": 6427,
+      "sha256": "ac432a00e2e809f89c149aed2fc4368cb620a56a4a32f69b3140fff20a79737c"
+    },
+    {
+      "path": "tools/dex_unfinal.py",
+      "bytes": 5330,
+      "sha256": "26ebd6d89cd953a2d8b46c3d57ff99cdca012ef660537dfd7c83e2356a287a7a"
+    },
+    {
+      "path": "tools/expand_sections.py",
+      "bytes": 2535,
+      "sha256": "3207523621a109cb53f4ac1dbe657c3a23e42ea67bb29816b51ca75836808e6b"
+    },
+    {
+      "path": "tools/extract_src.py",
+      "bytes": 2131,
+      "sha256": "a3efc46239bb59761b74f3dbeabd22c087dcccfc2e714fe889772f38bcf64ce1"
+    },
+    {
+      "path": "tools/final_probe.py",
+      "bytes": 5141,
+      "sha256": "80bbee45e1a3db17198f5c04e60cc4db9e24bb4a01cd0e401e61e58a75503011"
+    },
+    {
+      "path": "tools/final_verify.py",
+      "bytes": 8584,
+      "sha256": "71fd2b06235f41e2fb53882fec37c5cb569f048bfc4e22e656465654c124a367"
+    },
+    {
+      "path": "tools/gen_docs.py",
+      "bytes": 16298,
+      "sha256": "9ef00ad4d211e42098c8dd42c1541226d754fa69819913c378c449363e3de171"
+    },
+    {
+      "path": "tools/gen_rules.py",
+      "bytes": 21469,
+      "sha256": "ddfc73cf3f0ea14edb3a47fff15a0139e8b5dcb53c9ca065f0207b90819f3203"
+    },
+    {
+      "path": "tools/grid_verify.py",
+      "bytes": 4638,
+      "sha256": "c36a7f4226ce7f7e90d007d98eec5ab4cfc82a9038a5a6ecd68ca1f19c3105c6"
+    },
+    {
+      "path": "tools/grid_verify2.py",
+      "bytes": 4021,
+      "sha256": "1274f852939340111659c901a659f952c1e3adf80082d60c84b7ea43504fa999"
+    },
+    {
+      "path": "tools/integration_probe.py",
+      "bytes": 6297,
+      "sha256": "e4793d377132fb2a1f634a1b9ce29de1248f43d67b78a16df1b31b3489d0f2cc"
+    },
+    {
+      "path": "tools/key_prep.py",
+      "bytes": 1203,
+      "sha256": "ccf771232db1c94b7b29a9e58455eb02a4998740a267617ccc3e5a6799178ad8"
+    },
+    {
+      "path": "tools/login_verify.py",
+      "bytes": 5356,
+      "sha256": "7c1867d21a8e9dbafdcff15d0755dd2f4aef4f068378297aa8b0c202470c0182"
+    },
+    {
+      "path": "tools/pack_tv_source.py",
+      "bytes": 17516,
+      "sha256": "87179f022bf2b8fdd3ed13eff112112e561ed5d7b01f8e7efd25d3fbe2739cf2"
+    },
+    {
+      "path": "tools/secv2_probe.py",
+      "bytes": 9853,
+      "sha256": "236791094dd52fa57b98539bafb5dc402354f223baf09c01089a3fd76b170279"
+    },
+    {
+      "path": "tools/test_domain.py",
+      "bytes": 13038,
+      "sha256": "2cfb8a147f8291218d7763cb6ed1007cc1f148a7c5ae0fd6d0e9395c97a85923"
+    },
+    {
+      "path": "tools/tv_patch.py",
+      "bytes": 8706,
+      "sha256": "0038ec097484eb87afa834989c01c5a8e3bbbc257884a1034b2a97c91face4c5"
+    },
+    {
+      "path": "tools/verify_sections.py",
+      "bytes": 2752,
+      "sha256": "c10b05acd9beaee0df5ac847abe5a20e40e8ecab25db3367403962fc1c077cc0"
+    },
+    {
+      "path": "tools/verify_shards.py",
+      "bytes": 9492,
+      "sha256": "39836cabb878f3ef18ff575264513fc821755de76f77c5d37b4fe9dccb516dd7"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/api/ConfigLoader.kt",
+      "bytes": 24903,
+      "sha256": "2081f609233c44fafe12773c2f5a4bad191005b810a4da43a7802c91515d8e6a"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/api/ConfigParser.kt",
+      "bytes": 11909,
+      "sha256": "1503da39bc5b71cf64f9d3743d8a6596146e99261bf05a05f389e0c719eaa7c9"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/bean/SourceDepot.kt",
+      "bytes": 2080,
+      "sha256": "68f01753185ce2fb96e3e47dc4bc85efba05ab7e7a21355b9e14583123d35bd4"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/player/thirdparty/RemoteTVBox.kt",
+      "bytes": 6361,
+      "sha256": "5705b1a4de86447b26e73f4338e57954fc813fcce31bfd9703a450251426d47f"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/server/RemoteServer.kt",
+      "bytes": 21443,
+      "sha256": "5b8998f7a64e4d0f9fbd7fe687e667adf9490a78dd38ae79311b540f21121c58"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/util/AES.kt",
+      "bytes": 2592,
+      "sha256": "16f4994b0841f4cb85ae84a9e6456db5b959323d3cd9ca12ad9c63c09e7f875b"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/util/KVKeys.kt",
+      "bytes": 6675,
+      "sha256": "752af30056be00f280c39deede8a5eb1d8aab0d5f71c67a80bc61bc9fa6a51ae"
+    },
+    {
+      "path": "upstream-reference/app/src/main/java/com/github/avbox/osc/util/kv/KVKeySpec.kt",
+      "bytes": 8061,
+      "sha256": "b11512f11838e0ee25589407f34ed948417d9ed202fe18181028e4dcac0c42b9"
+    },
+    {
+      "path": "upstream-reference/app/src/test/java/com/github/avbox/osc/api/ConfigParserTest.kt",
+      "bytes": 16184,
+      "sha256": "b89c5ca701e349c98e624ada8ea3a673059eb73d0b3109bc0d9ef59e78e88e58"
+    },
+    {
+      "path": "upstream-reference/app/src/test/java/com/github/avbox/osc/bean/SourceDepotTest.kt",
+      "bytes": 2507,
+      "sha256": "31f8c9daf71230eb691a76e5c3fc3d2a8b5846058f1cf69ed628df0286fb8170"
+    },
+    {
+      "path": "upstream-reference/app/src/test/java/com/github/avbox/osc/server/RemoteServerDnsTest.kt",
+      "bytes": 1715,
+      "sha256": "342b514e36056e5993260e41fea979fbaf2b128fe6e293e0da9c17722d0a1887"
+    },
+    {
+      "path": "upstream-reference/app/src/test/java/com/github/avbox/osc/util/kv/KVKeySpecTest.kt",
+      "bytes": 5719,
+      "sha256": "9d194fa1f30d8c41c7647b4a07ccf2c3fe9f959dd06986d5e763e1e4797682b4"
+    }
+  ]
+}
