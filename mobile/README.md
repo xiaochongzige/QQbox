@@ -32,6 +32,8 @@ python mobile/restore_assets.py
 所有手机端改动**先改本目录源码**，再从源码编译母包、注入分片、安装雷电模拟器测试。
 禁止直接改 APK、禁止从旧成品包做 dex 替换。
 
+**第 3 步起统一用 `mobile/release_mobile.py`，不要再写一次性出包脚本。**
+
 ```bash
 # 1) 还原 29 个二进制资产（首次或清理过工作区后）
 python mobile/restore_assets.py
@@ -39,28 +41,22 @@ python mobile/restore_assets.py
 # 2) 改源码后同步 SHA256 清单
 python tools/sync_mobile_manifest.py          # 期望 VERIFY 1037/1037
 
-# 3) 从源码编译 release 母包
-cd mobile/AVBox
-JAVA_HOME="C:/Program Files/Eclipse Adoptium/jdk-21.0.13.10002-hotspot" \
-  ./gradlew :app:assembleRelease -x :app:checkReleaseAarMetadata --no-daemon
-# 产物：app/build/outputs/apk/release/AVBox_release.apk
-# 说明：compileSdk/targetSdk=36 需 SDK platform-36 + build-tools 36.0.0；
-#       AGP 9.5.1 的 checkReleaseAarMetadata 会因部分依赖要求 compileSdk 37 而报错，
-#       该检查与实际运行无关，按上面 -x 跳过即可。
+# 3) 一条命令：编译 -> 骨架移植 -> 后台注入 -> 下载成品 -> 清理旧母版
+python mobile/release_mobile.py --build \
+  --master <已注入的 secv2 母版 APK> \
+  --name secv2_master_avbox_<版本>.apk \
+  --out  ../交付/双端APK-<日期>/AVBox_<版本>.apk \
+  --clean-old
 
-# 4) 移植 secv2 分片骨架（源码产物不含 ShardDex 占位 dex）
-python mobile/transplant_shard_skeleton.py \
-  --src   mobile/AVBox/app/build/outputs/apk/release/AVBox_release.apk \
-  --master <1.3.0-secv2 母版 APK> \
-  --out   mobile/AVBox/app/build/outputs/apk/release/AVBox_uimod_readybase.apk
-
-# 5) 上传母包到后台 apkgen 注入真实分片并下载成品
-#    用交付目录 _analysis/build_mobile_uimod.py（登录后台 -> upload -> async -> download）
-#    flavor=mobile，endpoint=http://fixbox.tmde.top
-
-# 6) 雷电模拟器测试
+# 4) 雷电模拟器验收
 adb -s emulator-5554 install -r <成品 APK>
 ```
+
+工具内部固定：`-x :app:checkReleaseAarMetadata`（依赖要求 compileSdk 37，与运行无关）、
+`res/IT.dat` + 连续编号 `classes4.dex` 移植、后台直连绕过 502、
+`flavor=mobile` + `endpoint=http://fixbox.tmde.top`。
+已有合格 readybase 时用 `--ready-base <apk>` 跳过前两步。
+完整参数、验收清单、回滚与坑见 `docs/变更说明与出包流程-2026-12-21.md`。
 
 ### 两个必须遵守的坑
 
@@ -107,5 +103,6 @@ fix12 的白圈屏蔽也继续生效。要排查 jar 自身初始化才把该常
 - 后台 `flavor=mobile` 第 14 号出包，雷电模拟器实测：门禁通过、三项布局正确、
   仓库页线路列表正常拉取（后台 `http://fixbox.tmde.top`）。
 
-配套工具：`mobile/build_mobile.sh`（一键编译入口）、`mobile/transplant_shard_skeleton.py`、
+配套工具：`mobile/release_mobile.py`（唯一出包入口）、`mobile/clean_bases.py`（母版清理）、
+`mobile/build_mobile.sh`（仅编译）、`mobile/transplant_shard_skeleton.py`（骨架移植）、
 `tools/sync_mobile_manifest.py`。后台默认对接地址 `http://fixbox.tmde.top`。
