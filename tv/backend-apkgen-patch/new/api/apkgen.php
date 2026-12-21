@@ -13,7 +13,7 @@
 *   app_apkgen_meta      从应用表取默认 appid/appkey/endpoint
 *   app_apkgen_download  下载成品（直接输出二进制）
 *   app_apkgen_delete    删除成品文件与记录
-*   app_apkgen_base_delete 删除母版 APK（清理老旧母包，保留最新版）
+*   app_apkgen_basedel   删除母版 APK（清理老旧母包，保留最新版）
 */
 if (!isset($islogin)) header("Location: /"); //非法访问
 
@@ -252,7 +252,7 @@ if ($act == 'delete') {
 }
 
 /* ---------------------------------------------------------------- 删除母版 */
-if ($act == 'base_delete') {
+if ($act == 'basedel') {
     $name = isset($_POST['name']) ? $_POST['name'] : '';
     $keep = isset($_POST['keep']) ? (array)$_POST['keep'] : array();
     // 双保险：调用方可传 keep 白名单，命中即拒绝删除（防止误删最新版）。

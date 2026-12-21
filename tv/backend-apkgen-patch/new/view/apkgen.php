@@ -391,7 +391,7 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 		var post={name:name};
 		// 只有删非最新版时才传 keep 保护最新；删最新版时上面已单独 confirm。
 		if(name!==latest && latest) post['keep[]']=latest;
-		$.ajax({url:API+'base_delete',type:'POST',dataType:'json',
+		$.ajax({url:API+'basedel',type:'POST',dataType:'json',
 			data:post,
 			success:function(res){
 				btn.prop('disabled',false).text('删除选中母版');
