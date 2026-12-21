@@ -82,7 +82,8 @@ object RtspTsProxy {
             val created = Session(rtspUrl)
             active = created
             created.start()
-            AppLog.i("$TAG start url=$rtspUrl -> ${created.httpUrl}")
+            // release 包 AppLog.i 被裁剪，关键节点用 e 才能在 logcat 里验收。
+            AppLog.e("$TAG start url=$rtspUrl -> ${created.httpUrl}")
             return created.httpUrl
         }
     }
@@ -113,6 +114,15 @@ object RtspTsProxy {
         private val ringLock = Any()
         private var ringSize = 0
         private var ringPos = 0
+
+        /**
+         * RTP payload 不一定落在 188 B 边界上（首包可能带几个前导字节、尾包可能截断）。
+         * 这里把不足一个 TS 包的残余攒起来，只把整包且以 0x47 开头的数据写进 ring / clients。
+         * 不这么做的话 ProgressiveMediaSource 的 TsExtractor.sniff() 会在首段就判失败，
+         * 播放器立刻断开并反复重建会话（表现为本地代理端口一直变、画面一直转圈）。
+         */
+        private val tsAlignLock = Any()
+        private var tsTail = ByteArray(0)
 
         @Volatile
         private var rtspSocket: Socket? = null
@@ -196,6 +206,7 @@ object RtspTsProxy {
                     }
                 }
                 clients.add(out)
+                AppLog.e("$TAG client connected pre=${pre.size} B clients=${clients.size}")
                 // 阻塞住保持连接；对端关闭或 close() 关闭 socket 时退出。
                 val input = socket.getInputStream()
                 while (!closed.get()) {
@@ -232,11 +243,39 @@ object RtspTsProxy {
             }
         }
 
+        /**
+         * 把上游字节流切成严格 188 B 对齐、每包首字节 0x47 的 TS 包序列再分发。
+         * 复杂度：每帧 O(len + 188*3) 找同步点，正常路径（已对齐）只做一次数组拷贝。
+         */
         private fun pushTs(data: ByteArray, off: Int, len: Int) {
             if (len <= 0) return
+            val aligned: ByteArray
+            synchronized(tsAlignLock) {
+                val merged = ByteArray(tsTail.size + len)
+                if (tsTail.isNotEmpty()) System.arraycopy(tsTail, 0, merged, 0, tsTail.size)
+                System.arraycopy(data, off, merged, tsTail.size, len)
+                if (merged.size < TS_PACKET_SIZE * 3) {
+                    tsTail = merged
+                    return
+                }
+                val sync = if (isSyncAt(merged, 0)) 0 else findSyncPoint(merged)
+                if (sync < 0) {
+                    // 攒够 3 个包还没找到同步点：只保留尾部，等下一帧继续拼。
+                    tsTail = merged.copyOfRange(merged.size - TS_PACKET_SIZE * 2, merged.size)
+                    AppLog.e("$TAG ts-align lost sync, drop ${merged.size - TS_PACKET_SIZE * 2} B")
+                    return
+                }
+                val usable = (merged.size - sync) / TS_PACKET_SIZE * TS_PACKET_SIZE
+                if (usable <= 0) {
+                    tsTail = merged.copyOfRange(sync, merged.size)
+                    return
+                }
+                aligned = merged.copyOfRange(sync, sync + usable)
+                tsTail = merged.copyOfRange(sync + usable, merged.size)
+            }
             synchronized(ringLock) {
-                for (i in 0 until len) {
-                    ring[ringPos] = data[off + i]
+                for (i in 0 until aligned.size) {
+                    ring[ringPos] = aligned[i]
                     ringPos = (ringPos + 1) % RING_CAPACITY
                     if (ringSize < RING_CAPACITY) ringSize++
                 }
@@ -244,7 +283,7 @@ object RtspTsProxy {
             for (c in clients) {
                 try {
                     synchronized(c) {
-                        c.write(data, off, len)
+                        c.write(aligned)
                         c.flush()
                     }
                 } catch (e: IOException) {
@@ -257,15 +296,37 @@ object RtspTsProxy {
             }
         }
 
+        /** 连续 3 个 188 B 间隔的 0x47 才认为是同步点，避免把载荷里的 0x47 当包头。 */
+        private fun isSyncAt(buf: ByteArray, at: Int): Boolean {
+            if (at + TS_PACKET_SIZE * 2 >= buf.size) return false
+            return (buf[at].toInt() and 0xFF) == TS_SYNC_BYTE &&
+                (buf[at + TS_PACKET_SIZE].toInt() and 0xFF) == TS_SYNC_BYTE &&
+                (buf[at + TS_PACKET_SIZE * 2].toInt() and 0xFF) == TS_SYNC_BYTE
+        }
+
+        /** 只在开头一小段扫描，最坏 O(188*8)。 */
+        private fun findSyncPoint(buf: ByteArray): Int {
+            val end = minOf(buf.size - TS_PACKET_SIZE * 2 - 1, TS_PACKET_SIZE * 8)
+            for (i in 0..end) {
+                if (isSyncAt(buf, i)) return i
+            }
+            return -1
+        }
+
+        /** 环形缓存的起点可能落在 TS 包中间，快照必须重切到同步点并截成整包。 */
         private fun snapshotRing(): ByteArray {
             synchronized(ringLock) {
-                if (ringSize == 0) return ByteArray(0)
+                if (ringSize < TS_PACKET_SIZE * 3) return ByteArray(0)
                 val out = ByteArray(ringSize)
                 val start = (ringPos - ringSize + RING_CAPACITY) % RING_CAPACITY
                 for (i in 0 until ringSize) {
                     out[i] = ring[(start + i) % RING_CAPACITY]
                 }
-                return out
+                val sync = if (isSyncAt(out, 0)) 0 else findSyncPoint(out)
+                if (sync < 0) return ByteArray(0)
+                val usable = (out.size - sync) / TS_PACKET_SIZE * TS_PACKET_SIZE
+                if (usable <= 0) return ByteArray(0)
+                return out.copyOfRange(sync, sync + usable)
             }
         }
 
@@ -360,7 +421,7 @@ object RtspTsProxy {
                     if (statusCode(play) != 200) {
                         throw IOException("PLAY failed: ${play.lineSequence().firstOrNull()}")
                     }
-                    AppLog.i("$TAG PLAY ok session=$session rtpChannel=$rtpChannel")
+                    AppLog.e("$TAG PLAY ok session=$session rtpChannel=$rtpChannel")
                     readInterleaved(input, rtpChannel)
                     return
                 }

@@ -68,7 +68,13 @@ def build_source():
     """源码编译 release 母包；checkReleaseAarMetadata 因依赖要求 compileSdk 37 与实际运行无关。"""
     envp = dict(os.environ)
     envp["JAVA_HOME"] = JDK21
-    cmd = ["./gradlew", ":app:assembleRelease", "-x", ":app:checkReleaseAarMetadata", "--no-daemon"]
+    # Windows 下 Python CreateProcess 找不到无扩展名的 ./gradlew（WinError 2），
+    # 走 cmd /c gradlew.bat；POSIX 下仍用 ./gradlew。
+    if os.name == "nt":
+        gradle = ["cmd", "/c", "gradlew.bat"]
+    else:
+        gradle = ["./gradlew"]
+    cmd = gradle + [":app:assembleRelease", "-x", ":app:checkReleaseAarMetadata", "--no-daemon"]
     print("[BUILD]", " ".join(cmd), "cwd=" + AVBOX)
     subprocess.run(cmd, cwd=AVBOX, env=envp, check=True)
     return os.path.join(AVBOX, "app/build/outputs/apk/release/AVBox_release.apk")
@@ -191,8 +197,11 @@ def main():
     download(op, a.admin_url, a.out, release_id)
 
     if a.clean_old:
+        # 后台母版实际名带 sha256 前缀（5911b84408a6_<name>.apk），
+        # clean_bases.py 的 --keep 是精确匹配，必须用 resolve_base_path 的 basename。
+        keep_name = os.path.basename(base_path)
         cmd = [sys.executable, os.path.join(HERE, "clean_bases.py"),
-               "--keep", name, "--admin-url", a.admin_url,
+               "--keep", keep_name, "--admin-url", a.admin_url,
                "--user", a.user, "--pwd", a.pwd]
         print("[CLEAN]", " ".join(cmd))
         subprocess.run(cmd, cwd=ROOT, check=True)

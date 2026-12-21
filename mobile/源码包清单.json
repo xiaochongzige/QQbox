@@ -832,8 +832,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/OkProxySelector.kt",
-      "size": 2094,
-      "sha256": "ceeb245be0872d5be855a221149ac0db2bde8798461a35e067436eff45c55874"
+      "size": 2419,
+      "sha256": "cd4812717b8db7e5189cd0447418b7be5a119d36769a2cb356ffa11cb35af591"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/Preconnect.kt",
@@ -1272,8 +1272,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/MediaSources.kt",
-      "size": 17046,
-      "sha256": "6270ad94d722f1565d2accdaf10201f9501de9780b0cfd80ff5cd39c0fa78b4b"
+      "size": 17787,
+      "sha256": "65ab72d29cdc1dc1c273ff857ee52a6f53b829ef6125e70f6e260631d6804fc3"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/NetworkSpeed.kt",
@@ -1292,8 +1292,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/RtspTsProxy.kt",
-      "size": 22300,
-      "sha256": "73dc9c1f66ce21bbba64654ef5bd06217cc4bb222d3b2819cac7c249ee043ba1"
+      "size": 25811,
+      "sha256": "c14f9a356e9a5f4ab8b51d026596d3c9dccf325a8b696976c7ebf2a73b8a404c"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/SourcePolicy.kt",

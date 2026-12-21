@@ -76,8 +76,16 @@ class MediaSources(
                 // 改走本地 RTSP->HTTP-TS 代理，由 ProgressiveMediaSource + TsExtractor 播放。
                 // 代理内部跟随 302、强制 TCP interleaved，切源时按 URL 复用/重建会话。
                 val local = RtspTsProxy.localUrl(uri)
-                val factory = createDataSourceFactory(toRequestHeaders(headers))
-                return ProgressiveMediaSource.Factory(factory)
+                // 本地 TS 流强制直连：系统 global http_proxy / 自定义 Dns 都会把
+                // 127.0.0.1 的请求导向外部代理，导致 ProgressiveMediaSource 连不上。
+                val direct = (client ?: HttpClients.itvClient() ?: FallbackClient.INSTANCE)
+                    .newBuilder()
+                    .proxy(java.net.Proxy.NO_PROXY)
+                    .dns(okhttp3.Dns.SYSTEM)
+                    .build()
+                val factory = createDataSourceFactory(toRequestHeaders(headers), direct)
+                AppLog.e("echo-rtsp-ts-proxy:$uri -> $local")
+                return ProgressiveMediaSource.Factory(factory, RtspTsExtractorsFactory())
                     .createMediaSource(buildMediaItem(local, headers))
             }
             // 常规 RTSP（H264/AAC 等）：Media3 RtspClient 自行跟随 302；
@@ -157,7 +165,13 @@ class MediaSources(
             .createMediaSource(buildMediaItem(uri, headers))
     }
 
-    fun createDataSourceFactory(headers: Map<String, String>?): DataSource.Factory {
+    fun createDataSourceFactory(headers: Map<String, String>?): DataSource.Factory =
+        createDataSourceFactory(headers, client ?: HttpClients.itvClient() ?: FallbackClient.INSTANCE)
+
+    private fun createDataSourceFactory(
+        headers: Map<String, String>?,
+        okClient: OkHttpClient,
+    ): DataSource.Factory {
         val normalized = toRequestHeaders(headers)
         var userAgent: String? = null
         val requestHeaders = HashMap<String, String>()
@@ -168,7 +182,7 @@ class MediaSources(
                 requestHeaders[entry.key] = entry.value
             }
         }
-        val httpFactory = OkHttpDataSource.Factory(client ?: HttpClients.itvClient() ?: FallbackClient.INSTANCE)
+        val httpFactory = OkHttpDataSource.Factory(okClient)
         httpFactory.setUserAgent(userAgent)
         httpFactory.setDefaultRequestProperties(requestHeaders)
         return DefaultDataSource.Factory(appContext, httpFactory)

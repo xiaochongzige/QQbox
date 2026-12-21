@@ -40,7 +40,12 @@ class OkProxySelector : ProxySelector() {
     override fun select(uri: URI?): List<java.net.Proxy> {
         if (proxy.isEmpty() || uri == null || uri.host == null) return fallback(uri)
         val host = uri.host
-        if ("127.0.0.1" == host || "localhost".equals(host, ignoreCase = true)) return fallback(uri)
+        // 本地回环必须直连：雷电/部分 ROM 设了 global http_proxy，
+        // fallback() 会把它交给系统 ProxySelector，导致 127.0.0.1 的本地
+        // RTSP->HTTP-TS 流、本地推送代理请求被发到外部代理而永远连不上。
+        if ("127.0.0.1" == host || "::1" == host ||
+            "localhost".equals(host, ignoreCase = true)
+        ) return listOf(java.net.Proxy.NO_PROXY)
         for (item in proxy) {
             for (rule in item.getHosts()) {
                 if (rule == null) continue
