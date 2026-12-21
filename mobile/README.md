@@ -72,6 +72,32 @@ adb -s emulator-5554 install -r <成品 APK>
    dex，跳号（如 `classes90.dex`）不会被加载，反射 `ShardDex.value()` 失败，
    同样卡在启动门禁。`transplant_shard_skeleton.py` 已自动取紧邻编号。
 
+### 直播闪退修复（2026-12-21）
+
+现象：加载完接口后点底部「直播」，`LivePlayActivity.onResume` 里 SIGABRT，进程被杀。
+tombstone（`_analysis/tombstone_09.txt`）关键栈：
+
+```
+Abort message: 'art_method.cc:116] Check failed: !ext.IsNull() '
+#04 libart.so  art::ArtMethod::GetObsoleteDexCache()+478
+#05 libart.so  art::interpreter::DoCall<false,false>+1497
+#06 libart.so  MterpInvokeVirtualQuick+618
+#08 /data/data/com.github.avbox.osc/files/csp/oat/x86_64/70f36d1f9a475c369817f6316e1bd7cd.vdex
+    (com.github.catvod.spider.Init$1.onActivityResumed+130)
+#57 base.vdex (com.github.avbox.osc.ui.LivePlayActivity.onResume)
+```
+
+链路：`SpiderLoader.loadJarAsync` -> `JarLoader.load` -> `invokeInit()` 反射调用动态 spider jar 的
+`com.github.catvod.spider.Init.init(Context)`；该 Init 注册 `Init$1`（ActivityLifecycleCallbacks），
+播放器页 `onResume` 时构造 `com.github.catvod.spider.DanmakuSearchButton` 注入弹幕白圈按钮。
+宿主用同名占位类把注入变空操作（fix12），但 jar 的 vdex 已把该调用 quicken 为
+`invoke-virtual-quick`，跨 dex 解析到宿主占位类的方法时 ART 走
+`ArtMethod::GetObsoleteDexCache()` 并在 `CHECK(!ext.IsNull())` 处 abort。
+
+修复：`JarLoader.kt` 增加 `JAR_LIFECYCLE_INIT_ENABLED=false`，出包路径不再触发 jar 的 Init，
+因此 `Init$1` 不会被注册；`invokeProxy` / `injectProxyPort` / `getSpider` 等其余加载链不变，
+fix12 的白圈屏蔽也继续生效。要排查 jar 自身初始化才把该常量置 true（不可用于出包）。
+
 ### 本次 UI 三项改动（2026-12-21）
 
 - `SettingsPage.kt`：去掉顶部 `AppInfoHeaderCard`（logo + 版本），移除「仓库」项与

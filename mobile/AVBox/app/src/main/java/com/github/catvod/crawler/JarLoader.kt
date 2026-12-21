@@ -101,7 +101,15 @@ class JarLoader {
             file.setReadOnly()
             val cachePath = jarDir().absolutePath
             val loader = DexClassLoader(file.absolutePath, cachePath, cachePath, requireNotNull(AppContextHolder.context()) { "app context not ready" }.classLoader)
-            invokeInit(loader)
+            // [直播闪退修复] 默认不触发 jar 的 Init.init(Context)：
+            // 该 Init 唯一作用是注册 Application.ActivityLifecycleCallbacks(Init$1)，
+            // 在播放器页 onResume 构造 com.github.catvod.spider.DanmakuSearchButton 注入弹幕白圈。
+            // 宿主已用同名占位类把注入变空操作（fix12），但 jar 的 vdex 会把该调用 quicken 成
+            // invoke-virtual-quick；跨 dex 解析到宿主占位类的方法时，ART 在
+            // ArtMethod::GetObsoleteDexCache() 的 CHECK(!ext.IsNull()) 处 SIGABRT，
+            // 表现为「加载完接口后点直播闪退」（LivePlayActivity.onResume）。
+            // 置 true 可恢复旧行为，仅用于排查 jar 自身初始化，不要用于出包。
+            if (JAR_LIFECYCLE_INIT_ENABLED) invokeInit(loader)
             invokeProxy(key, loader)
             // 弹幕搜索功能已移除：不再加载 jar 的 Danmaku 类 / 注册 onClick|onLongClick（fix9）
             injectProxyPort(loader)
@@ -116,6 +124,7 @@ class JarLoader {
         }
     }
 
+    /** 仅在 JAR_LIFECYCLE_INIT_ENABLED=true 时调用；出包路径恒不调用。 */
     private fun invokeInit(loader: DexClassLoader) {
         try {
             val clz = loader.loadClass("com.github.catvod.spider.Init")
@@ -484,5 +493,8 @@ class JarLoader {
 
         private const val TAG: String = "JarLoader"
         private const val MAIN_KEY: String = "main"
+
+        /** 关闭动态 jar 的 Init.init(Context) 生命周期注册，见 load() 内注释。 */
+        private const val JAR_LIFECYCLE_INIT_ENABLED: Boolean = false
     }
 }

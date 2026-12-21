@@ -2812,8 +2812,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/JarLoader.kt",
-      "size": 18221,
-      "sha256": "24557e9ed3a3bf148cdadc2742c3fa0ce0949062d5a597fa5dc4d3111f100b81"
+      "size": 19312,
+      "sha256": "ca836cb52aa2bd6856cea54bcbadf9b20f5c046c38c7ad155b238d6a5b326e45"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/JsLoader.kt",
