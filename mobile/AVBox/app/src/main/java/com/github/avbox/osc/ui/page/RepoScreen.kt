@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.github.avbox.osc.R
+import com.github.avbox.osc.api.AdminBootstrap
 import com.github.avbox.osc.api.RepoAccess
 import com.github.avbox.osc.api.RepoConfig
 import com.github.avbox.osc.api.UserSession
@@ -82,6 +83,9 @@ fun RepoScreen(onNavigateBack: () -> Unit) {
         loading = true
         error = ""
         val result = withContext(Dispatchers.IO) {
+            // 后台四字段随时可改（「多个用|分开」）；进页面 / 点刷新都先重拉 act=ini，
+            // 否则只有冷启动同步一次，改完后台不重启 App 就一直按旧白名单/线路名过滤。
+            AdminBootstrap.syncNow()
             try {
                 // 单次请求取原始清单，本地按四字段权限过滤，再把「默认接口」置顶
                 Pair(RepoConfig.fetchLines(), "")

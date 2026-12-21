@@ -337,8 +337,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/AdminBootstrap.kt",
-      "size": 5505,
-      "sha256": "5aab7a6d0186adfe11bd0e383f38e7e0c55861b6274ee4b46dc34e4ca33ed688"
+      "size": 6302,
+      "sha256": "8b7e925034c4f5758c8aa39b456f06c1c2665155637388fe25b1002b188148a9"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/AdminBootstrap.kt.r2bak",
@@ -437,8 +437,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/RepoAccess.kt",
-      "size": 7239,
-      "sha256": "5a310374afaed8970f850e5c4823349bd0fc3e3a25dbf2baf668ab2dc9d2d4cf"
+      "size": 8068,
+      "sha256": "feed1f932ccbc547c01740bdae8ac8d5630660a91d905705e857f7a2ff1795ac"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/RepoConfig.kt",
@@ -2327,8 +2327,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/RepoScreen.kt",
-      "size": 10435,
-      "sha256": "5ce7163489d625571b37e395a10140aa9767d484b8422426eb7e5ae86498e643"
+      "size": 10758,
+      "sha256": "ff9c62491e8629229c5fd65d150303fb83062ac6a84a3882a0a68fc113fc0d31"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/SettingsAppInfoCard.kt",
@@ -2352,8 +2352,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/UserCenterPage.kt",
-      "size": 28141,
-      "sha256": "6c0c83fef94c39f290d87920a71b47fe578969cb046e6aa8651133da56589e4d"
+      "size": 28893,
+      "sha256": "0823b5c3d9028aad7543b33982b17991c954d7ec6d728ca4d49c93c6cab9c213"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/VodCardAction.kt",

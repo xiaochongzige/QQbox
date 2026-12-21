@@ -52,11 +52,25 @@ object RepoAccess {
         AppLog.i("$TAG session changed")
     }
 
-    /** 用 | 或全角｜分隔，去空白与空项；名称大小写不敏感匹配。 */
+    /**
+     * 「多个用|分开」的归一：去首尾空白与成对引号、压掉内部空白、大小写不敏感。
+     * 线路名（sourceName/name）与账号名共用同一个归一函数，保证两边口径一致。
+     */
+    @JvmStatic
+    fun normalize(value: String): String = value.trim()
+        .trim('"', '\'', '“', '”', '‘', '’')
+        .replace(Regex("\\s+"), "")
+        .lowercase()
+
+    /**
+     * 「多个用|分开」：后台原生分隔符是 `|`，同时兼容全角｜、逗号、分号、
+     * 换行/制表与常见误输入；去空项并归一后去重。
+     * 复杂度 O(n)，n 为字段长度；四个字段都很短，无性能瓶颈。
+     */
     @JvmStatic
     fun splitNames(raw: String): Set<String> = raw
-        .split('|', '｜', ',', '，', '\n')
-        .map { it.trim().lowercase() }
+        .split('|', '｜', ',', '，', ';', '；', '\n', '\r', '\t')
+        .map { normalize(it) }
         .filter { it.isNotEmpty() }
         .toSet()
 
@@ -83,7 +97,7 @@ object RepoAccess {
 
     @JvmStatic
     fun classify(name: String): Kind {
-        val n = name.trim().lowercase()
+        val n = normalize(name)
         if (restrictedNames().contains(n)) return Kind.RESTRICTED
         if (vipNames().contains(n)) return Kind.VIP_ONLY
         return Kind.NORMAL
@@ -103,13 +117,16 @@ object RepoAccess {
         restrictedSet: Set<String>,
         accountSet: Set<String>,
     ): Boolean {
-        val n = name.trim().lowercase()
-        if (restrictedSet.contains(n)) {
-            // 指定账号线路：只看白名单账号，密码解锁不影响可见性
-            if (!loggedIn || accountSet.isEmpty()) return false
-            return accountSet.contains(account.trim().lowercase())
+        val n = normalize(name)
+        val restricted = restrictedSet.mapTo(HashSet()) { normalize(it) }
+        val vip = vipSet.mapTo(HashSet()) { normalize(it) }
+        val accounts = accountSet.mapTo(HashSet()) { normalize(it) }
+        if (restricted.contains(n)) {
+            // 指定账号线路：只看白名单账号（多个用|分开逐个命中），密码解锁不影响可见性
+            if (!loggedIn || accounts.isEmpty()) return false
+            return accounts.contains(normalize(account))
         }
-        if (vipSet.contains(n)) return isVip
+        if (vip.contains(n)) return isVip
         return true
     }
 

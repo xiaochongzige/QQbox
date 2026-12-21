@@ -43,9 +43,11 @@ object AdminBootstrap {
             AppLog.i("$TAG disabled, skip")
             return false
         }
-        var result = false
+        // 局部 var 被线程捕获后是普通 ObjectRef 字段，join 后主线程不一定看得到写入；
+        // 用 AtomicBoolean 保证跨线程可见，避免明明同步成功却返回 false。
+        val result = java.util.concurrent.atomic.AtomicBoolean(false)
         val worker = Thread({
-            result = try {
+            result.set(try {
                 val ok = AdminConfigClient.sync(applySubscription = true)
                 if (ok) {
                     BackConfig.invalidate()
@@ -57,7 +59,7 @@ object AdminBootstrap {
             } catch (t: Throwable) {
                 AppLog.e("$TAG sync failed ${t.message}")
                 false
-            }
+            })
         }, "admin-sync")
         worker.isDaemon = true
         worker.start()
@@ -70,7 +72,19 @@ object AdminBootstrap {
             AppLog.e("$TAG sync timeout ${timeoutMs}ms, continue with local config")
             worker.interrupt()
         }
-        return result
+        return result.get()
+    }
+
+    /**
+     * 后台「多个用|分开」等配置改动后即时生效入口：重新拉 act=ini 并刷新 BackConfig 缓存。
+     * 冷启动之外，「仓库」页 / 线路权限摘要进入时也调用，避免改完后台必须重启 App。
+     * 应在 IO 线程调用；内部有 timeoutMs 硬超时，失败时保留本地缓存不影响页面。
+     */
+    @JvmStatic
+    fun syncNow(timeoutMs: Long = 5000L): Boolean {
+        val ok = syncIfEnabled(timeoutMs)
+        BackConfig.invalidate()
+        return ok
     }
 
     /** 设置页启用/更换后台：写地址 -> 立即同步 -> 由调用方触发 AppBootstrap.onApiUrlChanged()。 */

@@ -32,6 +32,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,6 +52,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.github.avbox.osc.R
+import com.github.avbox.osc.api.AdminBootstrap
 import com.github.avbox.osc.api.BackConfig
 import com.github.avbox.osc.api.BackendUser
 import com.github.avbox.osc.api.RepoAccess
@@ -134,6 +137,17 @@ fun UserCenterPage(
     // 进入页面 / 登录后拉一次最新积分与会员状态
     LaunchedEffect(profile.token) {
         if (profile.loggedIn) withContext(Dispatchers.IO) { UserSession.refresh() }
+    }
+
+    // 后台四字段（「多个用|分开」）改动后不重启也要即时生效：
+    // 每次 ON_RESUME（进页面、切回 tab、从仓库页返回）都重拉 act=ini，
+    // 用 permEpoch 驱动权限入口与摘要重算；LaunchedEffect(Unit) 只在首次进入触发，不够。
+    var permEpoch by remember { mutableStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        scope.launch {
+            withContext(Dispatchers.IO) { AdminBootstrap.syncNow() }
+            permEpoch++
+        }
     }
 
     AppTopBarScaffold(
@@ -223,7 +237,7 @@ fun UserCenterPage(
             // 设置下移，与其余功能项合并为一个连续组：
             // 组内由 SettingsGroup 的 spacedBy(2.dp) 连成一片，不再有 28dp 分块间隔。
             // 圆角按 FIRST / MIDDLE / LAST 分配：上下端大圆角、中间小圆角。
-            val permissionEnabled = RepoAccess.isEnabled()
+            val permissionEnabled = remember(permEpoch) { RepoAccess.isEnabled() }
             SettingsGroup(title = null) {
                 // 设置（原独立顶部入口，下移为连续组第一行）
                 SettingsCard(SettingsCardPosition.FIRST) {
@@ -321,7 +335,7 @@ fun UserCenterPage(
                     SettingsCard(SettingsCardPosition.MIDDLE) {
                         SettingsRow(
                             title = "线路权限",
-                            subtitle = permissionSummary(),
+                            subtitle = remember(permEpoch, profile.token) { permissionSummary() },
                             iconRes = R.drawable.icon_lock,
                             onClick = { showPermission = true },
                         )
