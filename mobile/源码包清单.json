@@ -1,8 +1,8 @@
 {
   "source_zip": "AVBox_1.3.0-secv2_source.zip",
   "zip_sha256": "7903937d7c60a0bffde5dbe58e1e0054c345fd078171b73885b9caee9b3cc02b",
-  "entries": 1037,
-  "text": 1008,
+  "entries": 1038,
+  "text": 1009,
   "binary": 29,
   "files": [
     {
@@ -477,8 +477,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/SecureLinkV2.kt",
-      "size": 9897,
-      "sha256": "8a5b9db001648fce88dc902ca608e4af155a3bea30a1080efb569cf4545b095a"
+      "size": 10318,
+      "sha256": "4d133e5037c3015d076809ae4e7f1f25633cba349e173ece8134bb23e1594cd6"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/ShardMeta.kt",
@@ -517,8 +517,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/base/App.kt",
-      "size": 4643,
-      "sha256": "76b1a5d0f7995a404430c564f44690802986b1dea5075968498cf53156555af7"
+      "size": 4971,
+      "sha256": "5ecf08ea65a8f6d3863d4e034f2573a1bb64e3ad0d99288c815a8f282358daea"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/bean/AbsJson.kt",
@@ -2812,8 +2812,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/JarLoader.kt",
-      "size": 19312,
-      "sha256": "ca836cb52aa2bd6856cea54bcbadf9b20f5c046c38c7ad155b238d6a5b326e45"
+      "size": 21719,
+      "sha256": "983c77776875923075bccbd16a09fa5bf60eaf5f1d8965446f0e5b615af9ea67"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/JsLoader.kt",
@@ -5189,6 +5189,11 @@
       "path": "AVBox/app/src/main/res/raw/keep.xml",
       "size": 129,
       "sha256": "46fcd762da6e71a029a4e6e168b43eeb0c4a40d3013b12ae4077e4ae424e5820"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/LoopbackProxySelector.kt",
+      "size": 5400,
+      "sha256": "c022552049a908569064cc354124f1780d7d8e60b0d8a3df9b8c6affc86231f5"
     }
   ]
 }

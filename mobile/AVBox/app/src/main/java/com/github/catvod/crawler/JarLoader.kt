@@ -102,14 +102,22 @@ class JarLoader {
             val cachePath = jarDir().absolutePath
             val loader = DexClassLoader(file.absolutePath, cachePath, cachePath, requireNotNull(AppContextHolder.context()) { "app context not ready" }.classLoader)
             // [直播闪退修复] 默认不触发 jar 的 Init.init(Context)：
-            // 该 Init 唯一作用是注册 Application.ActivityLifecycleCallbacks(Init$1)，
+            // 旧版 csp jar 的 Init 会注册 Application.ActivityLifecycleCallbacks(Init$1)，
             // 在播放器页 onResume 构造 com.github.catvod.spider.DanmakuSearchButton 注入弹幕白圈。
             // 宿主已用同名占位类把注入变空操作（fix12），但 jar 的 vdex 会把该调用 quicken 成
             // invoke-virtual-quick；跨 dex 解析到宿主占位类的方法时，ART 在
-            // ArtMethod::GetObsoleteDexCache() 的 CHECK(!ext.IsNull()) 处 SIGABRT，
-            // 表现为「加载完接口后点直播闪退」（LivePlayActivity.onResume）。
-            // 置 true 可恢复旧行为，仅用于排查 jar 自身初始化，不要用于出包。
-            if (JAR_LIFECYCLE_INIT_ENABLED) invokeInit(loader)
+            // ArtMethod::GetObsoleteDexCache() 的 CHECK(!ext.IsNull()) 处 SIGABRT。
+            //
+            // [Zbox 首页加载修复] 但带 native guard 的 csp jar 必须调 Init.init(Context)：
+            // 这类 jar 的 Init.init 只做两件事（见 dex 反汇编）——把 Application 存进
+            // oOoOoOoOoOoOoO0o，再调 DexNative.getLoader() 存 DexClassLoader；不注册任何回调。
+            // DexNative.<clinit> 依赖 Init.context()/Init.classLoader() 从 jar 内
+            // assets/wexguard_v7|v8.so 释放并 System.load()，随后 getSpider/getLoader/proxyInvoke
+            // 三个 native 方法才可用。不调 init 时 Init.context() 为 null，<clinit> 抛
+            // ExceptionInInitializerError，ART 之后一律「Rejecting re-init」，所有 csp_*Guard
+            // 站点退化为 SpiderNull，表现为切到 Zbox 线路后首页「加载失败，请检查网络」。
+            // 用 jar 内是否存在 wexguard so 精确判定，避免把旧版会注册回调的 jar 放开。
+            if (JAR_LIFECYCLE_INIT_ENABLED || needsDexNativeInit(loader)) invokeInit(loader)
             invokeProxy(key, loader)
             // 弹幕搜索功能已移除：不再加载 jar 的 Danmaku 类 / 注册 onClick|onLongClick（fix9）
             injectProxyPort(loader)
@@ -124,12 +132,39 @@ class JarLoader {
         }
     }
 
-    /** 仅在 JAR_LIFECYCLE_INIT_ENABLED=true 时调用；出包路径恒不调用。 */
+    /**
+     * 判定是否属于「带 native guard 的 csp jar」：DexNative.<clinit> 会从 jar 的
+     * assets/wexguard_v7.so 或 assets/wexguard_v8.so 释放 so 再 System.load()。
+     * 用同一 ClassLoader 的 getResourceAsStream 探测，与实际加载路径完全一致；
+     * 只开一个流立刻关闭，不读内容。复杂度 O(1)（两次 zip 索引查询）。
+     */
+    private fun needsDexNativeInit(loader: DexClassLoader): Boolean {
+        if (!JAR_DEXNATIVE_INIT_ENABLED) return false
+        for (name in DEXNATIVE_GUARD_ASSETS) {
+            try {
+                val stream = loader.getResourceAsStream(name) ?: continue
+                stream.close()
+                return true
+            } catch (e: Throwable) {
+                AppLog.e("JarLoader", e)
+            }
+        }
+        return false
+    }
+
+    /** 仅在 JAR_LIFECYCLE_INIT_ENABLED 或 needsDexNativeInit() 命中时调用。 */
     private fun invokeInit(loader: DexClassLoader) {
         try {
+            val ctx = AppContextHolder.context()
+            // Init.init 内部对参数做 check-cast Landroid/app/Application;，先自行校验
+            if (ctx !is android.app.Application) {
+                AppLog.e("$TAG init skipped: context is not Application")
+                return
+            }
             val clz = loader.loadClass("com.github.catvod.spider.Init")
             val method = clz.getMethod("init", Context::class.java)
-            method.invoke(null, AppContextHolder.context())
+            method.invoke(null, ctx)
+            AppLog.i("echo--jar-init ok loader=$loader")
         } catch (e: Throwable) {
             AppLog.e("JarLoader", e)
         }
@@ -494,7 +529,16 @@ class JarLoader {
         private const val TAG: String = "JarLoader"
         private const val MAIN_KEY: String = "main"
 
-        /** 关闭动态 jar 的 Init.init(Context) 生命周期注册，见 load() 内注释。 */
+        /** 关闭旧版动态 jar 的 Init.init(Context) 生命周期注册，见 load() 内注释。 */
         private const val JAR_LIFECYCLE_INIT_ENABLED: Boolean = false
+
+        /** 带 native guard 的 csp jar 必须初始化 Init，否则 DexNative 永久初始化失败。 */
+        private const val JAR_DEXNATIVE_INIT_ENABLED: Boolean = true
+
+        /** 与 DexNative.<clinit> 里的 CPU_ABI 判定对应：v8(arm64) / v7(arm32)。 */
+        private val DEXNATIVE_GUARD_ASSETS = arrayOf(
+            "assets/wexguard_v8.so",
+            "assets/wexguard_v7.so",
+        )
     }
 }

@@ -2,6 +2,7 @@ package com.github.avbox.osc.api
 
 import android.content.Context
 import com.github.avbox.osc.net.HttpClients
+import com.github.avbox.osc.net.LoopbackProxySelector
 import com.github.avbox.osc.util.AppLog
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -78,6 +79,14 @@ object SecureLinkV2 {
             lastDetail = "no-endpoint"
             return Handshake(false, lastDetail)
         }
+        // 后台端点保留系统代理（ROM 代理常同时承担 DNS），其余动态 spider 链路直连
+        LoopbackProxySelector.preferSystemProxy(
+            eps.mapNotNull { ep ->
+                try {
+                    java.net.URI.create(ep).host?.takeIf { it.isNotEmpty() }
+                } catch (t: Throwable) { null }
+            }
+        )
         var last = "no-response"
         for (ep in eps) {
             val r = tryHandshake(ep)

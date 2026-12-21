@@ -13,6 +13,7 @@ import com.github.avbox.osc.boot.BootGuard
 import com.github.avbox.osc.data.AppDataManager
 import com.github.avbox.osc.io.FileUtils
 import com.github.avbox.osc.net.HttpClients
+import com.github.avbox.osc.net.LoopbackProxySelector
 import com.github.avbox.osc.server.ControlManager
 import com.github.avbox.osc.util.AppContextHolder
 import com.github.avbox.osc.util.ActivityStack
@@ -47,6 +48,10 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         bootLastMs = SystemClock.elapsedRealtime()
+        // 必须早于 HttpClients.init() 与任何动态 jar/js/py 的 client 构造：
+        // 进程级 ProxySelector 是唯一能覆盖第三方 ClassLoader 内默认 client 的入口
+        LoopbackProxySelector.install()
+        bootMark("loopbackProxySelector")
         installStrictMode()
         bootMark("installStrictMode")
         instance = this
