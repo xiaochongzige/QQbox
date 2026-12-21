@@ -10,6 +10,7 @@
   1) （可选 --build）Gradle assembleRelease
   2) （可选 --master）transplant_shard_skeleton.py 移植 res/IT.dat + 连续编号 ShardDex
   3) apkgen upload -> async -> status 轮询 -> download
+  3.5) apk_compat_fix.py 对齐 resources.arsc + 持久证书重签（小米15 -124 门禁）
   4) （可选 --clean-old）调用 clean_bases.py 删除旧母版
 
 所有参数可用命令行或环境变量覆盖；默认对接 http://fixbox.tmde.top。
@@ -160,6 +161,17 @@ def download(op, admin_url, out, release_id):
     print("[DL] %s %dB sha256=%s" % (out, os.path.getsize(out), sha256(out)))
 
 
+def compat_fix(raw, out):
+    """后台注入会平移 ZIP 条目、破坏 resources.arsc 4 字节对齐；出包末尾必须修。"""
+    cmd = [sys.executable, os.path.join(HERE, "apk_compat_fix.py"),
+           "--in", raw, "--out", out]
+    print("[COMPAT]", " ".join(cmd))
+    subprocess.run(cmd, cwd=ROOT, check=True)
+    os.remove(raw)
+    print("[COMPAT] 已清理中间包 %s" % raw)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="QQbox 手机端标准出包（源码 -> 母版 -> 后台注入 -> 成品）")
     ap.add_argument("--build", action="store_true", help="先跑 Gradle assembleRelease")
@@ -176,6 +188,8 @@ def main():
     ap.add_argument("--user", default=env("QQBOX_ADMIN_USER", "xiaochongge"))
     ap.add_argument("--pwd", default=env("QQBOX_ADMIN_PWD", "131521a"))
     ap.add_argument("--clean-old", action="store_true", help="出包后清理旧母版")
+    ap.add_argument("--no-compat-fix", action="store_true",
+                    help="跳过 resources.arsc 对齐 + 重签（仅排障用，产出的包在 Android 11+ 可能 -124）")
     a = ap.parse_args()
 
     if not a.ready_base and not (a.build or a.master):
@@ -194,7 +208,13 @@ def main():
     base_path = resolve_base_path(op, a.admin_url, name)
     release_id = inject(op, a.admin_url, base_path, a.endpoint, a.appid,
                         a.appkey, a.app_name, a.flavor)
-    download(op, a.admin_url, a.out, release_id)
+    if a.no_compat_fix:
+        download(op, a.admin_url, a.out, release_id)
+        print("[COMPAT] 已跳过（--no-compat-fix），成品在 Android 11+ 可能是 -124")
+    else:
+        raw = a.out + ".raw"
+        download(op, a.admin_url, raw, release_id)
+        compat_fix(raw, a.out)
 
     if a.clean_old:
         # 后台母版实际名带 sha256 前缀（5911b84408a6_<name>.apk），

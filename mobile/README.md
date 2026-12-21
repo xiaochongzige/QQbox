@@ -41,24 +41,29 @@ python mobile/restore_assets.py
 # 2) 改源码后同步 SHA256 清单
 python tools/sync_mobile_manifest.py          # 期望 VERIFY 1037/1037
 
-# 3) 一条命令：编译 -> 骨架移植 -> 后台注入 -> 下载成品 -> 清理旧母版
+# 3) 一条命令：编译 -> 骨架移植 -> 后台注入 -> 下载成品 -> 对齐重签 -> 清理旧母版
 python mobile/release_mobile.py --build \
   --master <已注入的 secv2 母版 APK> \
   --name secv2_master_avbox_<版本>.apk \
   --out  ../交付/双端APK-<日期>/AVBox_<版本>.apk \
   --clean-old
 
-# 4) 雷电模拟器验收
+# 4) 成品门禁复核（应 [VERIFY] PASS）
+python mobile/apk_compat_fix.py --check-only --in ../交付/双端APK-<日期>/AVBox_<版本>.apk
+
+# 5) 雷电模拟器验收
 adb -s emulator-5554 install -r <成品 APK>
 ```
 
 工具内部固定：`-x :app:checkReleaseAarMetadata`（依赖要求 compileSdk 37，与运行无关）、
 `res/IT.dat` + 连续编号 `classes4.dex` 移植、后台直连绕过 502、
-`flavor=mobile` + `endpoint=http://fixbox.tmde.top`。
-已有合格 readybase 时用 `--ready-base <apk>` 跳过前两步。
+`flavor=mobile` + `endpoint=http://fixbox.tmde.top`、
+末尾自动跑 `apk_compat_fix.py` 对齐 `resources.arsc` 并用后台持久证书重签。
+已有合格 readybase 时用 `--ready-base <apk>` 跳过前两步；
+`--no-compat-fix` 仅用于排障，产出的包在 Android 11+ 真机会报 `-124`。
 完整参数、验收清单、回滚与坑见 `docs/变更说明与出包流程-2026-12-21.md`。
 
-### 两个必须遵守的坑
+### 三个必须遵守的坑
 
 1. **`res/raw/keep.xml` 不能删**：`shrinkResources=true` 会把只用
    `getIdentifier("sec_n2","raw")` 动态读取的 `sec_n2.dat` 当未引用资源裁掉，
@@ -67,6 +72,11 @@ adb -s emulator-5554 install -r <成品 APK>
    `classes3.dex`，移植的 ShardDex 必须是 `classes4.dex`。ART 只加载连续编号的
    dex，跳号（如 `classes90.dex`）不会被加载，反射 `ShardDex.value()` 失败，
    同样卡在启动门禁。`transplant_shard_skeleton.py` 已自动取紧邻编号。
+3. **成品必须做 `resources.arsc` 4 字节对齐**：后台 `apkgen` 替换 6 个分片载体后
+   不重跑 zipalign，条目整体平移，`targetSdk=36` 的包在 Android 11+ 会报
+   `-124`（小米显示「该安装包与您的系统不兼容」）。雷电是 Android 9，验不出来。
+   `release_mobile.py` 已把对齐 + 重签接在下载之后，见
+   `docs/小米15安装兼容性修复-2026-12-21.md`。
 
 ### 直播闪退修复（2026-12-21）
 
@@ -103,6 +113,7 @@ fix12 的白圈屏蔽也继续生效。要排查 jar 自身初始化才把该常
 - 后台 `flavor=mobile` 第 14 号出包，雷电模拟器实测：门禁通过、三项布局正确、
   仓库页线路列表正常拉取（后台 `http://fixbox.tmde.top`）。
 
-配套工具：`mobile/release_mobile.py`（唯一出包入口）、`mobile/clean_bases.py`（母版清理）、
+配套工具：`mobile/release_mobile.py`（唯一出包入口）、`mobile/apk_compat_fix.py`（对齐重签 + 门禁）、
+`mobile/clean_bases.py`（母版清理）、
 `mobile/build_mobile.sh`（仅编译）、`mobile/transplant_shard_skeleton.py`（骨架移植）、
 `tools/sync_mobile_manifest.py`。后台默认对接地址 `http://fixbox.tmde.top`。
