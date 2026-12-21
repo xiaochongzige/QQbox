@@ -152,8 +152,6 @@ fun SettingsPage(
         vm.refreshCacheSizeIfStale()
     }
     val context = LocalContext.current
-    val versionName = remember { DefaultConfig.appVersionName(context) ?: "" }
-    var aboutSheet by remember { mutableStateOf(false) }
 
     val listState = rememberScrollState()
 
@@ -189,18 +187,10 @@ fun SettingsPage(
         ) {
             Spacer(Modifier.height(topPad - 20.dp))
 
-            AppInfoHeaderCard(versionName = versionName)
-
+            // 应用信息卡 / 仓库 / 关于 / 访问 GitHub 已按新版交互迁移到「我的」页：
+            // 仓库放到用户卡下方，关于与 GitHub 放到菜单最下方，设置页不再重复展示。
             SettingsGroup(title = null) {
                 SettingsCard(SettingsCardPosition.FIRST) {
-                    SettingsRow(
-                        title = stringResource(R.string.settings_repo),
-                        subtitle = stringResource(R.string.settings_repo_subtitle),
-                        iconRes = R.drawable.ic_config_vod,
-                        onClick = { RepoActivity.start(context) },
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
                     SettingsRow(
                         title = stringResource(R.string.settings_theme),
                         subtitle = stringResource(R.string.settings_theme_subtitle),
@@ -300,36 +290,14 @@ fun SettingsPage(
                 }
             }
 
-            SettingsGroup(title = null) {
-                SettingsCard(SettingsCardPosition.FIRST) {
-                    SettingsRow(
-                        title = stringResource(R.string.settings_about),
-                        subtitle = stringResource(R.string.settings_about_subtitle),
-                        iconRes = R.drawable.ic_settings_about,
-                        onClick = { aboutSheet = true },
-                    )
-                }
-
-                SettingsCard(SettingsCardPosition.LAST) {
-                    SettingsRow(
-                        title = stringResource(R.string.settings_github),
-                        subtitle = stringResource(R.string.settings_github_subtitle),
-                        iconRes = R.drawable.ic_settings_github,
-                        onClick = { openExternalUrl(context, GITHUB_REPO_URL) },
-                    )
-                }
-            }
         }
-    }
-
-    if (aboutSheet) {
-        AboutSheet(versionName = versionName, onDismiss = { aboutSheet = false })
     }
 
 }
 
+/** 关于弹层：由「我的」页调用（设置页已迁入「我的」）。 */
 @Composable
-private fun AboutSheet(versionName: String, onDismiss: () -> Unit) {
+internal fun AboutSheet(versionName: String, onDismiss: () -> Unit) {
     AVBoxBottomSheet(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.settings_about),
@@ -360,7 +328,7 @@ private fun AboutSheet(versionName: String, onDismiss: () -> Unit) {
 
 private const val AboutSheetHeightFraction = 0.6f
 
-private const val GITHUB_REPO_URL = "https://github.com/XiaochangXu/AVBox"
+internal const val GITHUB_REPO_URL = "https://github.com/XiaochangXu/AVBox"
 
 private fun openExternalUrl(context: Context, url: String) {
     try {

@@ -8,3 +8,36 @@ __pycache__/
 *.jks
 *.pk8
 local.properties
+
+# restore_assets.py 还原产物：由 mobile/assets-binary/*.b64 分卷提供，不重复入库
+/mobile/AVBox/app/libs/LibRtmp-Client-for-Android-v3.2.0.m2.aar
+/mobile/AVBox/app/libs/thunder.jar
+/mobile/AVBox/app/src/main/ic_launcher-playstore.png
+/mobile/AVBox/app/src/main/assets/ua.db
+/mobile/AVBox/app/src/main/assets/cache/n4.dex
+/mobile/AVBox/app/src/main/assets/fonts/n1.dat
+/mobile/AVBox/app/src/main/assets/lib/arm64-v8a/libn3.so
+/mobile/AVBox/app/src/main/assets/sec/a/n0.dat
+/mobile/AVBox/app/src/main/jniLibs/arm64-v8a/libxl_stat.so
+/mobile/AVBox/app/src/main/jniLibs/arm64-v8a/libxl_thunder_sdk.so
+/mobile/AVBox/app/src/main/res/mipmap-hdpi/ic_launcher.webp
+/mobile/AVBox/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp
+/mobile/AVBox/app/src/main/res/mipmap-mdpi/ic_launcher.webp
+/mobile/AVBox/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp
+/mobile/AVBox/app/src/main/res/mipmap-xhdpi/ic_launcher.webp
+/mobile/AVBox/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp
+/mobile/AVBox/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp
+/mobile/AVBox/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp
+/mobile/AVBox/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp
+/mobile/AVBox/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp
+/mobile/AVBox/app/src/main/res/raw/sec_n2.dat
+/mobile/AVBox/gradle/wrapper/gradle-wrapper.jar
+/mobile/AVBox/images/1.jpg
+/mobile/AVBox/images/2.jpg
+/mobile/AVBox/images/3.jpg
+/mobile/AVBox/images/4.jpg
+/mobile/AVBox/images/5.jpg
+/mobile/AVBox/images/6.jpg
+/mobile/AVBox/pyramid/wheels/jsonpath-0.54-py3-none-any.whl
+# 例外：资源保留规则是源码，必须入库
+!/mobile/AVBox/app/src/main/res/raw/keep.xml

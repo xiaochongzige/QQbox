@@ -55,6 +55,7 @@ import com.github.avbox.osc.api.BackendUser
 import com.github.avbox.osc.api.RepoAccess
 import com.github.avbox.osc.api.UserSession
 import com.github.avbox.osc.ui.LoginActivity
+import com.github.avbox.osc.ui.RepoActivity
 import com.github.avbox.osc.ui.ThemeSettingsActivity
 import com.github.avbox.osc.ui.components.AVBoxAlertDialog
 import com.github.avbox.osc.ui.components.AppTopBarScaffold
@@ -125,6 +126,9 @@ fun UserCenterPage(
     var noticeText by remember { mutableStateOf("") }
     var showDevice by remember { mutableStateOf(false) }
     var showUnlock by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
+    // 关于弹层用真实版本名；与设置页同源，去掉顶部信息卡后版本信息仍可在「关于」查看。
+    val versionName = remember { com.github.avbox.osc.util.DefaultConfig.appVersionName(context) ?: "" }
     val deviceCode = remember { UserSession.deviceCode(context) }
 
     // 进入页面 / 登录后拉一次最新积分与会员状态
@@ -203,6 +207,18 @@ fun UserCenterPage(
                     if (profile.loggedIn) showProfile = true else LoginActivity.start(context)
                 },
             )
+
+            // 仓库项从设置页迁入：用户卡下方独立卡片（对应迁移前设置页的入口）。
+            SettingsGroup(title = null) {
+                SettingsCard(SettingsCardPosition.SINGLE) {
+                    SettingsRow(
+                        title = stringResource(R.string.settings_repo),
+                        subtitle = stringResource(R.string.settings_repo_subtitle),
+                        iconRes = R.drawable.ic_config_vod,
+                        onClick = { RepoActivity.start(context) },
+                    )
+                }
+            }
 
             // 设置下移，与其余功能项合并为一个连续组：
             // 组内由 SettingsGroup 的 spacedBy(2.dp) 连成一片，不再有 28dp 分块间隔。
@@ -285,8 +301,8 @@ fun UserCenterPage(
                         onClick = { openUrl(context, BackConfig.groupMobile().ifEmpty { BackConfig.groupTv() }, "后台未配置官方群") },
                     )
                 }
-                // 官网：线路权限显示时为 MIDDLE，否则为整组最后一项
-                SettingsCard(if (permissionEnabled) SettingsCardPosition.MIDDLE else SettingsCardPosition.LAST) {
+                // 官网：下方还有「线路权限 / 关于 / GitHub」，固定为 MIDDLE。
+                SettingsCard(SettingsCardPosition.MIDDLE) {
                     SettingsRow(
                         title = "官网",
                         subtitle = "访问官方站点",
@@ -302,7 +318,7 @@ fun UserCenterPage(
                 }
                 // 线路权限：后台未配置 VIP / 指定账号线路名时整行不参与组合（前端完全不显示）
                 if (permissionEnabled) {
-                    SettingsCard(SettingsCardPosition.LAST) {
+                    SettingsCard(SettingsCardPosition.MIDDLE) {
                         SettingsRow(
                             title = "线路权限",
                             subtitle = permissionSummary(),
@@ -310,6 +326,23 @@ fun UserCenterPage(
                             onClick = { showUnlock = true },
                         )
                     }
+                }
+                // 关于 / 访问 GitHub：从设置页迁入，作为「我的」菜单最下方两项。
+                SettingsCard(SettingsCardPosition.MIDDLE) {
+                    SettingsRow(
+                        title = stringResource(R.string.settings_about),
+                        subtitle = stringResource(R.string.settings_about_subtitle),
+                        iconRes = R.drawable.ic_settings_about,
+                        onClick = { showAbout = true },
+                    )
+                }
+                SettingsCard(SettingsCardPosition.LAST) {
+                    SettingsRow(
+                        title = stringResource(R.string.settings_github),
+                        subtitle = stringResource(R.string.settings_github_subtitle),
+                        iconRes = R.drawable.ic_settings_github,
+                        onClick = { openUrl(context, GITHUB_REPO_URL, "后台未配置仓库地址") },
+                    )
                 }
             }
         }
@@ -361,6 +394,9 @@ fun UserCenterPage(
     // 后台未启用线路权限时，即使有残留状态也不弹框
     if (showUnlock && RepoAccess.isEnabled()) {
         UnlockDialog(onDismiss = { showUnlock = false })
+    }
+    if (showAbout) {
+        AboutSheet(versionName = versionName, onDismiss = { showAbout = false })
     }
 }
 

@@ -1,8 +1,8 @@
 {
   "source_zip": "AVBox_1.3.0-secv2_source.zip",
   "zip_sha256": "7903937d7c60a0bffde5dbe58e1e0054c345fd078171b73885b9caee9b3cc02b",
-  "entries": 1036,
-  "text": 1007,
+  "entries": 1037,
+  "text": 1008,
   "binary": 29,
   "files": [
     {
@@ -2347,8 +2347,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/SettingsPage.kt",
-      "size": 16474,
-      "sha256": "d05e2e5b24b90e51518e4977cc9896edb44e1f15ee99b7fa029e942ff2327761"
+      "size": 15164,
+      "sha256": "326b7d3e4f9ecd68613d2ce7424997dc7d8f585a13e0aca4935ef9b667e6e76b"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/SettingsPage.kt.r2bak",
@@ -2362,8 +2362,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/UserCenterPage.kt",
-      "size": 27355,
-      "sha256": "994535d0c40ee47f65f2d3550248434a58c8dce57fe7ebe6dbc837f2df1ba3d0"
+      "size": 29356,
+      "sha256": "5f60a76b29acd44640485acdb2f64937b68a64506a463c010bd2944fe89e9da6"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/VodCardAction.kt",
@@ -5184,6 +5184,11 @@
       "path": "AVBox/skill/review/refactor-plan-20261025.md",
       "size": 30027,
       "sha256": "6230b19fe32b94d029bd72a46844891704b78f8e13d44cc6fc747d792157252c"
+    },
+    {
+      "path": "AVBox/app/src/main/res/raw/keep.xml",
+      "size": 129,
+      "sha256": "46fcd762da6e71a029a4e6e168b43eeb0c4a40d3013b12ae4077e4ae424e5820"
     }
   ]
 }
