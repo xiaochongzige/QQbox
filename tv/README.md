@@ -22,15 +22,23 @@ TV 端二开**不改上游源码**：在最终 APK 上重放注入规则，由 `
 
 ## 编译
 
+`build_tv.py` 自动识别两种布局：交付目录（脚本旁 `tvsec/`）与本仓库（`tv/src/tvsec/`）；
+签名 PEM 优先取 `tv/build-inputs/keystore/`。所有工具路径可用 `QQBOX_*` 环境变量覆盖
+（`QQBOX_BIN` / `QQBOX_PY` / `QQBOX_PY_CRYPTO` / `QQBOX_KEYSTORE` / `QQBOX_TVSEC` /
+`QQBOX_UNSIGNED` / `QQBOX_OUT`），不依赖本机绝对路径。
+
+**外部前置输入**：`CatTV-TV-ARM32-v84-unsigned.apk`（二进制基线包，`.gitignore` 排除 `*.apk`），
+生成方式见 `build-inputs/BASELINE.md`，或直接复用交付目录中的同名文件。
+
 ```
-cd tv/tools
-python build_tv.py
+python tools/build_tv.py        # 在仓库根执行；QQBOX_UNSIGNED 指向 unsigned 基线包
 ```
 
 流水线：javac → d8 → dex_unfinal（清 ACC_FINAL）→ 注入 dex/6 分片/AXML →
 zipalign → key_prep（PEM→PKCS#8）→ apksigner 签 v1/v2/v3 → verify / verify_shards。
 
 重签证书必须是 `release.key.pem` / `release.cert.pem`，签名 DER SHA256 等于后台 `sig_digest`。
+2026-12-21 从纯仓库源码重建产出 MD5 `eb367c8b3ac599d3d3c927484a405cd7`，与交付成品一致。
 
 ## 设置界面（本次改版）
 

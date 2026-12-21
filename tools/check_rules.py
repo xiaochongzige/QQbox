@@ -49,6 +49,9 @@ def main():
 
     # 二进制资产以 assets-binary/*.b64 分卷入库，restore_assets.py 可还原，等同于已入仓
     mf = os.path.join(a.root, "mobile", "assets-binary", "manifest.json")
+    restore = os.path.join(a.root, "mobile", "restore_assets.py")
+    ck("二进制资产还原脚本已入仓", os.path.isfile(restore),
+       "manifest=%s restore=%s" % (os.path.isfile(mf), os.path.isfile(restore)))
     bpaths = set()
     if os.path.isfile(mf):
         bpaths = {r["path"][len("mobile/AVBox/"):]

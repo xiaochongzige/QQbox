@@ -29,6 +29,6 @@
 
 ## 产物
 
-- `交付/AVBox-CatTV对接梳理-v0.1/CatTV-TV-ARM32-v84-secv2.apk`（36574381 B, MD5 `4f5b9ce64a377f878bd7e2cd3881fe5c`）
+- `交付/AVBox-CatTV对接梳理-v0.1/CatTV-TV-ARM32-v84-secv2.apk`（36574381 B, MD5 `eb367c8b3ac599d3d3c927484a405cd7`）
 - `交付/AVBox-CatTV对接梳理-v0.1/TV端APK-源码.zip` + `源码清单.json`（覆盖式重打）
 - 本仓库：`https://github.com/xiaochongzige/QQbox`

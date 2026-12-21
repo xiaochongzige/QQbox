@@ -1,9 +1,9 @@
 {
-  "record_id": 7,
-  "download": "attachment; filename=\"CatTV_TV_avbox_7.apk\"",
-  "size": 36574272,
-  "md5": "57fdb62c8ca817a2bc153ce2d83a82fe",
-  "sha256": "0bef3ea835828733ec3250705ec733bde81d6749637437f44cebf696d67674f4",
+  "record_id": 11,
+  "download": "attachment; filename=\"CatTV_TV_avbox_11.apk\"",
+  "size": 36574271,
+  "md5": "40136261969fd13ebc2b77dd74dca440",
+  "sha256": "33dc262a09fdb51f9c6a45a6a07ff76a6cc7e7e15f4ef738960fe587215bb33e",
   "install": [
     "Performing Streamed Install",
     "Success"
@@ -20,34 +20,34 @@
     "url_leak": []
   },
   "timing_ms": {
-    "detected": 62587647,
-    "displayed": 62587682,
-    "rebuilt": 62587684,
-    "revealed": 62587684,
-    "detected_to_rebuilt": 37,
+    "detected": 32306592,
+    "displayed": 32306621,
+    "rebuilt": 32306623,
+    "revealed": 32306623,
+    "detected_to_rebuilt": 31,
     "displayed_minus_rebuilt": -2,
     "hidden_before_display": true
   },
   "pass": true,
   "timeline": [
     {
-      "t": "12-14 17:23:07.647",
+      "t": "12-21 08:58:26.592",
       "e": "SettingSections: setting panel detected (hidden), root=androidx.appcompat.widget.LinearLayoutCompat children=16"
     },
     {
-      "t": "12-14 17:23:07.682",
-      "e": "Displayed com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity: +5s208ms"
+      "t": "12-21 08:58:26.621",
+      "e": "Displayed com.cattv.tv/com.fongmi.android.tv.ui.activity.SettingActivity: +4s877ms"
     },
     {
-      "t": "12-14 17:23:07.684",
+      "t": "12-21 08:58:26.623",
       "e": "SettingSections: rebuilt 5 sections, rows=18, input_disabled=3, member_rows=4, layout=card-align, entry=name-only, windows=4, player_host=SettingPlayerActivity, parked_rows=18"
     },
     {
-      "t": "12-14 17:23:07.684",
+      "t": "12-21 08:58:26.623",
       "e": "SettingSections: panel revealed, wait_frames=2, rows_at_rebuild=16"
     },
     {
-      "t": "12-14 17:23:07.710",
+      "t": "12-21 08:58:26.638",
       "e": "SettingSections: right column aligned to member card, height=850"
     }
   ],

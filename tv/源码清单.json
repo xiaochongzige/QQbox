@@ -1,23 +1,23 @@
 {
-  "generated": "2026-12-14 17:24:20",
+  "generated": "2026-12-21 08:59:21",
   "zip": "TV端APK-源码.zip",
-  "zip_bytes": 469996,
-  "zip_sha256": "d3486a392c12f260c943f6742f82028e33a407a5ea07c8ed706a2a2478f84097",
+  "zip_bytes": 477452,
+  "zip_sha256": "5b41020f8bdcfc30daa30d784776ecbde7e94661af43f7c71e50afb645762241",
   "apk": {
     "bytes": 36574381,
     "md5": "eb367c8b3ac599d3d3c927484a405cd7",
     "sha256": "9f89af27c32626383939e90640ab093ee4408012ca2c43089d4320fa0fe12888",
     "entries": 1682,
     "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
-    "version": "1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核"
+    "version": "1.7 / 源码完整性复查 + 双端 APK 打包"
   },
-  "build_report_sha256": "3b44e0ea3eb51454fad489826d6b26e3754a3326c94bee51f53e170c2279a547",
-  "file_count": 110,
+  "build_report_sha256": "9e09de29c85d0e9816b90aeea4cee71ae5807ce68f203f5333efe0062be3f35c",
+  "file_count": 111,
   "files": [
     {
       "path": "README-源码说明与重建.md",
-      "bytes": 12001,
-      "sha256": "af21dd9ff04adc4ea8c281d1f8b437428f4403d9e242a91e514a0cba539d197a"
+      "bytes": 12000,
+      "sha256": "d37342da04e4071a4cf1f4600a01a66a815c95d7916cff77b51fe3bee6f45cf4"
     },
     {
       "path": "backend-apkgen-patch/new/api/apkgen.php",
@@ -91,8 +91,8 @@
     },
     {
       "path": "backend-apkgen-patch/tools/verify_async_build.py",
-      "bytes": 2557,
-      "sha256": "73bd6813fa4b42f7377742ed00143946d0d91692235267b4af10fe823c18f4ec"
+      "bytes": 2618,
+      "sha256": "3017002777656a427ef0420eeb30526d3a837fc6bd5501b01e0c96ac53a89bbc"
     },
     {
       "path": "backend-apkgen-patch/tools/verify_tv_build.py",
@@ -146,8 +146,8 @@
     },
     {
       "path": "docs/build_report.json",
-      "bytes": 31007,
-      "sha256": "3b44e0ea3eb51454fad489826d6b26e3754a3326c94bee51f53e170c2279a547"
+      "bytes": 31006,
+      "sha256": "9e09de29c85d0e9816b90aeea4cee71ae5807ce68f203f5333efe0062be3f35c"
     },
     {
       "path": "docs/evidence/device_probe.json",
@@ -196,8 +196,8 @@
     },
     {
       "path": "docs/evidence/后台生成TV端APK-首帧抽验.json",
-      "bytes": 1623,
-      "sha256": "29c1c921f43d3050a04ade85b82cfc4b744573094ee789afd1f03341d0247866"
+      "bytes": 1625,
+      "sha256": "81600c545c34a3501fe99783878de145f20f3e4eab6f52e7e73ca60d42c1d775"
     },
     {
       "path": "docs/evidence/播放参数平铺-真机抽验.json",
@@ -232,17 +232,17 @@
     {
       "path": "docs/hash_baseline.json",
       "bytes": 16722,
-      "sha256": "41abffe29007b8c230f5f832913ceaf9cf53fcd10913d378ad5d0d9e734c7956"
+      "sha256": "da414861cba6eb708a903776e2c6c0168a054aeada0ed2ee6705e8c3d092daf9"
     },
     {
       "path": "docs/manifest.json",
       "bytes": 20321,
-      "sha256": "c20afde6516daa8ce2578c0aa7dc24765eb49525db57e94429d397f972d1ed84"
+      "sha256": "ddc2dfc3c2b665164eccba59ff715f6844736860109eabf44ed5de63ac18ce64"
     },
     {
       "path": "docs/test_domain_result.json",
-      "bytes": 13623,
-      "sha256": "224e376dbdb531367cae687103a1681ba2e2b5b80c67c529f731318274b777ce"
+      "bytes": 13957,
+      "sha256": "e0b37fbf8cb15b6d449292aa00624a8655cb23ae6d3f26cd5e01f6853fc74ee7"
     },
     {
       "path": "docs/version_matrix.json",
@@ -260,6 +260,11 @@
       "sha256": "43d49b849a8ce831ff2c26d6eb67b00c36b09428080c97a8e8ad0b3eadc9d093"
     },
     {
+      "path": "docs/源码完整性复查-2026-12-21.md",
+      "bytes": 10690,
+      "sha256": "7ccd611d0d0c880b22d601bbafad7f297153a05d6b70de85622ff4dfb356d551"
+    },
+    {
       "path": "docs/源码快照-闪屏修复前/SettingSections.java",
       "bytes": 42805,
       "sha256": "d185991e85e339caf92291c5cb49fa8c38ed672e51e33cbdaae1a49ecf073554"
@@ -271,8 +276,8 @@
     },
     {
       "path": "docs/验收报告.md",
-      "bytes": 6989,
-      "sha256": "0e98dab52bc1370d6a4c7d1705aaf59890a5e0c8c9c51757becb5e62d910b560"
+      "bytes": 6988,
+      "sha256": "5f281c89e30c64bef61ec2dd312912311b97750209de100b453472528ab03498"
     },
     {
       "path": "src/tvsec/BackendIni.java",
@@ -361,8 +366,8 @@
     },
     {
       "path": "tools/build_tv.py",
-      "bytes": 10072,
-      "sha256": "8fad4d5831d7a1e6e7f7bb3a4fe8af2769213951b2132139f8b2d0ee3e92eda9"
+      "bytes": 11259,
+      "sha256": "72e9546294190a2e0c155852ee902b1b11bb68f45e43fdad0ac15c9d8af16282"
     },
     {
       "path": "tools/capture_sections.py",
@@ -416,8 +421,8 @@
     },
     {
       "path": "tools/gen_docs.py",
-      "bytes": 17188,
-      "sha256": "a8a64adf1e6b315dcf8a2cd822c34bca528a516982d5b86259de64444be581e4"
+      "bytes": 19056,
+      "sha256": "d1af92efe938cb52649c3fdfbf98325290b5e438eac9a3ef135bd4b92fb9956f"
     },
     {
       "path": "tools/gen_rules.py",
@@ -451,8 +456,8 @@
     },
     {
       "path": "tools/pack_tv_source.py",
-      "bytes": 19772,
-      "sha256": "b3e8d9dd1839de763e45a825e101702a53bba107175807c36a55af91742a6ee9"
+      "bytes": 21100,
+      "sha256": "ba71823c72b0e94aa06adb727823d0fbb8a0000c49df8bc15c91229b12fa350b"
     },
     {
       "path": "tools/secv2_probe.py",

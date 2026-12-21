@@ -41,6 +41,11 @@
       "detail": "https://github.com/XiaochangXu/AVBox.git / https://github.com/cx342662/CatTV.git"
     },
     {
+      "check": "二进制资产还原脚本已入仓",
+      "ok": true,
+      "detail": "manifest=True restore=True"
+    },
+    {
       "check": "二开新增文件已入仓",
       "ok": true,
       "detail": "903/903（分卷入库二进制 29）"
@@ -61,7 +66,7 @@
       "detail": ""
     }
   ],
-  "pass": 12,
+  "pass": 13,
   "fail": 0,
   "rules": 24,
   "diff_stats": {

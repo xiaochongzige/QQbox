@@ -20,18 +20,39 @@
 import os
 import sys
 import json
+import re
 import time
 import shutil
 import hashlib
 import zipfile
 
+
+def envpath(name, default):
+    return os.environ.get(name) or default
+
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(os.path.dirname(ROOT))
 ZIP_OUT = os.path.join(ROOT, "TV端APK-源码.zip")
 MANIFEST_OUT = os.path.join(ROOT, "源码清单.json")
-APK = os.path.join(ROOT, "CatTV-TV-ARM32-v84-secv2.apk")
-BASE_APK = r"E:\AVbox\前后端\CatTV-TV-ARM32-v84.apk"
-KEYSTORE = r"E:\AVbox\前后端\fixbox.tmde.top\extend\adm\app\apkgen\data\keystore"
+APK = envpath("QQBOX_FINAL_APK", os.path.join(ROOT, "CatTV-TV-ARM32-v84-secv2.apk"))
+BASE_APK = envpath("QQBOX_BASE_APK", r"E:\AVbox\前后端\CatTV-TV-ARM32-v84.apk")
+# 签名 PEM 优先取包内 build-inputs/keystore/，缺失再回退后台 keystore 原路径
+KEYSTORE = envpath("QQBOX_KEYSTORE", os.path.join(ROOT, "build-inputs", "keystore"))
+if not os.path.isfile(os.path.join(KEYSTORE, "release.key.pem")):
+    KEYSTORE = envpath("QQBOX_KEYSTORE_FALLBACK",
+                       r"E:\AVbox\前后端\fixbox.tmde.top\extend\adm\app\apkgen\data\keystore")
+
+
+def current_version():
+    """从验收报告标题提取当前版本，避免把旧版本串硬编码进源码包。"""
+    p = os.path.join(ROOT, "验收报告.md")
+    if os.path.isfile(p):
+        with open(p, encoding="utf-8") as f:
+            m = re.search(r"v(\d+\.\d+)(?:[（(](.*?)[）)])?", f.readline())
+        if m:
+            return m.group(1) + ((" / " + m.group(2).replace(" · ", " + ")) if m.group(2) else "")
+    return os.environ.get("QQBOX_VERSION", "unknown")
 UPSTREAM = os.path.join(WORKSPACE, "_tvsrc_tv-arm32-preview-1")
 ANALYSIS = os.path.join(WORKSPACE, "_analysis")
 
@@ -65,6 +86,7 @@ DOCS = [
     "version_matrix.json", "manifest.json", "hash_baseline.json",
     "test_domain_result.json", "后台生成TV端APK-交付说明.md",
     "设置页首帧闪屏-排查与修复.md",
+    "源码完整性复查-2026-12-21.md",
     os.path.join("源码快照-闪屏修复前", "SettingSections.java"),
     os.path.join("evidence", "后台双端生成-服务器验收.json"),
     os.path.join("evidence", "设置页首帧闪屏修复-真机抽验.json"),
@@ -330,7 +352,7 @@ def main():
         "sha256": hashlib.sha256(apk_bytes).hexdigest(),
         "entries": len(zipfile.ZipFile(APK).namelist()),
         "signer_sha256": "4cb422d7895600e4e05949825ae9759732d9dae35c0025f75a054d0c0c808ded",
-        "version": "1.4 / 设置界面四卡入口窗口化 + QQbox 双端源码同步与上游差异规则复核",
+        "version": current_version(),
     }
     files, missing = collect()
     blobs = carrier_blobs()

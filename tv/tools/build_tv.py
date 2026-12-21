@@ -13,9 +13,27 @@
 """
 import os, sys, json, time, shutil, zipfile, subprocess, argparse
 
+def envpath(name, default):
+    """一律优先环境变量，默认相对脚本/用户目录，不硬编码本机绝对路径。"""
+    return os.environ.get(name) or default
+
+
+def first_existing(cands):
+    for p in cands:
+        if p and os.path.isdir(p):
+            return p
+    return cands[0]
+
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
+TOOLS = ROOT                      # 配套 py 脚本与本脚本同目录
 WORK = os.path.join(ROOT, "build")
-BIN = r"C:\Users\Administrator\.workbuddy\binaries"
+# 注入层源码：兼容「交付目录/tvsec/」与「QQbox 仓库 tv/src/tvsec/」两种布局
+TVSEC = envpath("QQBOX_TVSEC", first_existing([
+    os.path.join(ROOT, "tvsec"),
+    os.path.join(os.path.dirname(ROOT), "src", "tvsec"),
+]))
+BIN = envpath("QQBOX_BIN", os.path.join(os.path.expanduser("~"), ".workbuddy", "binaries"))
 JDK = os.path.join(BIN, "jdk", "jdk-17")
 BT = os.path.join(BIN, "android-sdk", "build-tools", "35.0.0")
 ANDROID_JAR = os.path.join(BIN, "android-sdk", "platforms", "android-35", "android.jar")
@@ -24,15 +42,25 @@ JAVAC = os.path.join(JDK, "bin", "javac.exe")
 D8 = os.path.join(BT, "lib", "d8.jar")
 APKSIGNER = os.path.join(BT, "lib", "apksigner.jar")
 ZIPALIGN = os.path.join(BT, "zipalign.exe")
-KEYDIR = r"E:\AVbox\前后端\fixbox.tmde.top\extend\adm\app\apkgen\data\keystore"
+# 签名 PEM：环境变量 > 包内 build-inputs/keystore > 仓库 tv/build-inputs/keystore > 后台 keystore
+KEYDIR = envpath("QQBOX_KEYSTORE", "")
+if not KEYDIR:
+    KEYDIR = first_existing([
+        os.path.join(ROOT, "build-inputs", "keystore"),
+        os.path.join(os.path.dirname(ROOT), "build-inputs", "keystore"),
+        r"E:\AVbox\前后端\fixbox.tmde.top\extend\adm\app\apkgen\data\keystore",
+    ])
 KEY = os.path.join(KEYDIR, "release.key.pem")
 CERT = os.path.join(KEYDIR, "release.cert.pem")
 
-UNSIGNED = os.path.join(ROOT, "CatTV-TV-ARM32-v84-unsigned.apk")
+UNSIGNED = envpath("QQBOX_UNSIGNED", os.path.join(ROOT, "CatTV-TV-ARM32-v84-unsigned.apk"))
 DEX_NAME = "classes11.dex"
 APP_CLASS = "tvsec.SecApplication"
-FINAL = os.path.join(ROOT, "CatTV-TV-ARM32-v84-secv2.apk")
-PY = r"C:\Users\Administrator\.workbuddy\binaries\python\versions\3.13.12\python.exe"
+FINAL = envpath("QQBOX_OUT", os.path.join(ROOT, "CatTV-TV-ARM32-v84-secv2.apk"))
+PY = envpath("QQBOX_PY", sys.executable)
+# key_prep.py 需要 cryptography：优先隔离 venv 的 python，缺失时退回当前解释器
+_VENV_PY = os.path.join(BIN, "python", "envs", "default", "Scripts", "python.exe")
+PY_CRYPTO = envpath("QQBOX_PY_CRYPTO", _VENV_PY if os.path.isfile(_VENV_PY) else PY)
 
 report = {"steps": [], "started": time.strftime("%Y-%m-%d %H:%M:%S")}
 
@@ -76,7 +104,7 @@ def step1():
     with open(os.path.join(stub, "App.java"), "w", encoding="utf-8") as f:
         f.write("package com.fongmi.android.tv;\n"
                 "public class App extends android.app.Application {}\n")
-    srcs = [os.path.join(ROOT, "tvsec", x) for x in sorted(os.listdir(os.path.join(ROOT, "tvsec")))
+    srcs = [os.path.join(TVSEC, x) for x in sorted(os.listdir(TVSEC))
             if x.endswith(".java")]
     srcs.append(os.path.join(stub, "App.java"))
     run("1 javac", [JAVAC, "-source", "8", "-target", "8", "-encoding", "UTF-8",
@@ -116,6 +144,7 @@ def step2(stubjar):
 
 def step3(dex):
     """注入 classes11.dex，并把 <application android:name> 改成 tvsec.SecApplication。"""
+    sys.path.insert(0, TOOLS)
     sys.path.insert(0, os.path.dirname(ROOT))
     sys.path.insert(0, os.path.dirname(os.path.dirname(ROOT)))
     import axml_app
@@ -134,7 +163,7 @@ def step3(dex):
     orig = os.path.join(WORK, "classes_orig.dex")
     unf = os.path.join(WORK, "classes_unfinal.dex")
     open(orig, "wb").write(data["classes.dex"])
-    run("3a dex_unfinal", [PY, os.path.join(ROOT, "dex_unfinal.py"), orig, unf,
+    run("3a dex_unfinal", [PY, os.path.join(TOOLS, "dex_unfinal.py"), orig, unf,
                            "--report", os.path.join(WORK, "dex_unfinal_report.json")])
     data["classes.dex"] = open(unf, "rb").read()
     data[DEX_NAME] = open(dex, "rb").read()
@@ -167,8 +196,8 @@ def step4(patched):
 def step5(aligned):
     pk8 = os.path.join(WORK, "release.pk8")
     certder = os.path.join(WORK, "release.x509.der")
-    run("5a key prep", [r"C:\Users\Administrator\.workbuddy\binaries\python\envs\default\Scripts\python.exe",
-                        os.path.join(ROOT, "key_prep.py"), KEY, CERT, pk8, certder])
+    run("5a key prep", [PY_CRYPTO,
+                        os.path.join(TOOLS, "key_prep.py"), KEY, CERT, pk8, certder])
     if os.path.isfile(FINAL):
         os.remove(FINAL)
     run("5 apksigner sign", [JAVA, "-cp", APKSIGNER, "com.android.apksigner.ApkSignerTool",
@@ -187,7 +216,7 @@ def step6(final):
                                 "verify", "--verbose", "--print-certs", final])
     run("6b zipalign -c", [ZIPALIGN, "-c", "-v", "4", final])
     out = os.path.join(ROOT, "verify_final_shards.json")
-    run("6c verify_shards", [PY, os.path.join(ROOT, "verify_shards.py"),
+    run("6c verify_shards", [PY, os.path.join(TOOLS, "verify_shards.py"),
                              "--apk", final, "--cert", CERT, "--out", out])
     import hashlib
     h = hashlib.md5(open(final, "rb").read()).hexdigest()
