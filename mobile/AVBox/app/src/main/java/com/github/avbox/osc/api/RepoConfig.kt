@@ -25,6 +25,8 @@ object RepoConfig {
     private const val TAG = "RepoConfig"
     const val KEY_REPO_SELECTED = "repo.selected_url"
     const val KEY_REPO_URL_CACHE = "repo.config_url"
+    /** 聚合清单本地快照：网络抖动时不至于把后台其它规则下发的线路整批丢掉。 */
+    const val KEY_REPO_LINES_CACHE = "repo.lines_cache"
     /** 「默认接口」线路名：对应后台「应用管理-编辑 → 聚合接口(app_json)」。 */
     const val DEFAULT_LINE_NAME = "默认接口"
 
@@ -141,13 +143,118 @@ object RepoConfig {
     @JvmStatic
     fun fetchLines(): List<RepoLine> = prependDefault(RepoAccess.filter(fetchRawLines()))
 
-    /** 原始清单（未过滤、不含默认接口），供「仓库」页统计被隐藏的受限线路条数。 */
+    /**
+     * 原始清单（未过滤、不含默认接口），供「仓库」页统计被隐藏的受限线路条数。
+     *
+     * 两个来源合并，按 URL 去重：
+     *  1) 后台「添加多仓」表：act=ini 的 ini.msg.storeHouse[]（sourceName/sourceUrl）。
+     *     这四字段线路权限（ui_vipdc_zdmc 等）匹配的就是这里的 sourceName。
+     *  2) 「应用管理-编辑 → 多仓接口 app_jsonc」指向的聚合清单（duo.txt / duocang.json）。
+     *     即后台其它规则下发的线路，非指定账号时仍然可用。
+     *
+     * 严谨性：来源 2 走多候选 + 本地快照回落，单次网络失败不会让「后台其它规则
+     * 下发的线路」整批消失；只有两个来源都为空才判定配置不可用。
+     */
     @JvmStatic
     fun fetchRawLines(): List<RepoLine> {
-        val url = repoUrl()
-        if (url.isEmpty()) throw IllegalStateException("后台仓库配置为空")
-        val body = httpGet(url) ?: throw IllegalStateException("仓库配置拉取失败: $url")
-        return parse(body)
+        val out = mutableListOf<RepoLine>()
+        val seen = HashSet<String>()
+        for (line in storeHouseLines()) {
+            if (seen.add(line.url)) out.add(line)
+        }
+        for (line in aggregateLines()) {
+            if (seen.add(line.url)) out.add(line)
+        }
+        if (out.isEmpty()) throw IllegalStateException("后台仓库配置为空")
+        return out
+    }
+
+    /**
+     * 聚合清单：优先 ini.msg 里的 app_jsonc 绝对值，其次 repoUrl()（可能是
+     * /app/duocang.json 回落，线上返回 404）；都拿不到时读上次成功解析的快照。
+     */
+    private fun aggregateLines(): List<RepoLine> {
+        val candidates = LinkedHashSet<String>()
+        val fromIni = BackConfig.str("app_jsonc").trim()
+        if (isHttpUrl(fromIni)) candidates.add(fromIni)
+        val cur = repoUrl()
+        if (isHttpUrl(cur)) candidates.add(cur)
+        for (u in candidates) {
+            // 多仓加密开启时后台把 app_jsonc 改写成 api.php?act=dcjm，
+            // 该端点走 V2 门禁且直出 AES 密文，不能当普通 URL 拉。
+            val body = if (u.contains("act=dcjm")) fetchDcjmBody() else httpGet(u)
+            if (body == null) continue
+            val lines = parse(body)
+            if (lines.isEmpty()) continue
+            saveLinesCache(lines)
+            return lines
+        }
+        return readLinesCache()
+    }
+
+    private fun isHttpUrl(s: String): Boolean =
+        s.startsWith("http://") || s.startsWith("https://")
+
+    /**
+     * 后台「多仓加密」开启时的聚合清单：extend/api/dcjm.php 把 app_jsonc 指向的
+     * 清单用 livePass 的 key|iv 做 AES-128-CBC 后 base64 直出。
+     * 该 act 受 api.php 的 V2 门禁保护，必须走 callRawV2 而不是普通 httpGet。
+     */
+    private fun fetchDcjmBody(): String? =
+        // 与 ConfigLoader 的 jkjm 通道共用同一套 V2 签名 + AES 解密实现
+        BackendEncryptedConfig.fetchPlain("dcjm")
+
+    /** 快照只存名称与地址，不存接口地址以外的后台敏感字段。 */
+    private fun saveLinesCache(lines: List<RepoLine>) {
+        val arr = JsonArray()
+        for (l in lines) {
+            val o = JsonObject()
+            o.addProperty("name", l.name)
+            o.addProperty("url", l.url)
+            arr.add(o)
+        }
+        KV.put(KEY_REPO_LINES_CACHE, arr.toString())
+    }
+
+    private fun readLinesCache(): List<RepoLine> {
+        val raw = KV.get(KEY_REPO_LINES_CACHE, "")
+        if (raw.isEmpty()) return emptyList()
+        return try {
+            val root = JsonParser.parseString(raw)
+            if (!root.isJsonArray) return emptyList()
+            val out = mutableListOf<RepoLine>()
+            for (e in root.asJsonArray) {
+                if (!e.isJsonObject) continue
+                val o = e.asJsonObject
+                val u = firstString(o, "url")?.trim().orEmpty()
+                if (!isHttpUrl(u)) continue
+                val n = firstString(o, "name")?.trim().orEmpty().ifEmpty {
+                    u.substringAfter("://").substringBefore('/').ifEmpty { u }
+                }
+                out.add(RepoLine(n, u))
+            }
+            out
+        } catch (e: Throwable) {
+            AppLog.e("$TAG lines cache broken: ${e.message}")
+            emptyList()
+        }
+    }
+
+    /** ini.msg.storeHouse[] -> 线路；sourceUrl 非 http(s)（如历史脏值 "123456"）直接丢弃。 */
+    private fun storeHouseLines(): List<RepoLine> {
+        val arr = BackConfig.storeHouse()
+        val out = mutableListOf<RepoLine>()
+        for (e in arr) {
+            if (!e.isJsonObject) continue
+            val o = e.asJsonObject
+            val name = firstString(o, "sourceName", "name", "title", "label")
+            val url = firstString(o, "sourceUrl", "url", "api", "apiUrl", "link")?.trim()
+            if (url == null || !isHttpUrl(url)) continue
+            out.add(RepoLine((name ?: "").trim().ifEmpty {
+                url.substringAfter("://").substringBefore('/').ifEmpty { url }
+            }, url))
+        }
+        return out
     }
 
     /** 把「默认接口」置顶插到可见清单最前，并剔除与它同 URL 的重复项。 */

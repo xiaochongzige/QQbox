@@ -3,19 +3,15 @@
 package com.github.avbox.osc.ui.page
 
 import android.widget.Toast
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -27,17 +23,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.github.avbox.osc.R
 import com.github.avbox.osc.api.RepoAccess
 import com.github.avbox.osc.api.RepoConfig
 import com.github.avbox.osc.api.UserSession
-import com.github.avbox.osc.ui.LoginActivity
 import com.github.avbox.osc.ui.components.AppTopBarScaffold
 import com.github.avbox.osc.ui.components.SettingsCard
 import com.github.avbox.osc.ui.components.SettingsCardPosition
@@ -49,41 +42,55 @@ import kotlinx.coroutines.withContext
 
 /**
  * 「仓库」页（原版「点播」入口改名为仓库后保留）。
- * 线路名称来自后台仓库配置 URL，用户只能从中选择一条，不提供本地增删。
- * 列表只显示线路名称，不展示任何接口/配置地址。置顶「默认接口」为后台「聚合接口 app_json」，
- * 即软件启动默认载入的线路；未选择任何线路时它显示为选中。
+ * 线路名称来自后台两个来源：ini.msg.storeHouse[]（「添加多仓」表）与 app_jsonc 聚合清单；
+ * 用户只能从可见清单里选一条，不提供本地增删。
+ *
+ * 四字段权限（ui_vipdc / ui_vipdc_zdmc / ui_vipdc_zdzh / ui_vipdc_zdzhpass）：
+ *  - 指定账号线路只有白名单账号登录时才出现在列表里；
+ *  - 点击该线路时若后台配了 ui_vipdc_zdzhpass，先弹密码框，正确才应用；
+ *    密码为空则点击直接应用。
+ * 列表只显示线路名称，不展示任何接口/配置地址。置顶「默认接口」为后台「聚合接口 app_json」。
  */
 @Composable
 fun RepoScreen(onNavigateBack: () -> Unit) {
     val context = LocalContext.current
-    // 登录态 / 解锁态变化时重新过滤线路清单（VIP 线路、指定账号线路随之出现）
+    // 登录态变化时重新过滤线路清单（指定账号线路随之出现/消失）
     val session by UserSession.state.collectAsState()
     var lines by remember { mutableStateOf<List<RepoConfig.RepoLine>>(emptyList()) }
-    var hidden by remember { mutableStateOf(0) }
     var selected by remember { mutableStateOf(RepoConfig.selectedUrl()) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf("") }
     var reloadKey by remember { mutableStateOf(0) }
-    var showUnlock by remember { mutableStateOf(false) }
-    var unlockPwd by remember { mutableStateOf("") }
-    var unlockErr by remember { mutableStateOf("") }
+    // 点击受限线路时挂起，等密码校验通过再真正应用
+    var pendingLine by remember { mutableStateOf<RepoConfig.RepoLine?>(null) }
+    var linePwd by remember { mutableStateOf("") }
+    var linePwdErr by remember { mutableStateOf("") }
 
-    LaunchedEffect(reloadKey, session.token, RepoAccess.isUnlocked()) {
+    /** 应用一条线路：默认接口走专属回落，其余持久化选择并切换点播源。 */
+    fun applyLine(line: RepoConfig.RepoLine) {
+        if (RepoConfig.isDefaultUrl(line.url)) {
+            RepoConfig.selectDefault()
+            selected = ""
+        } else {
+            RepoConfig.select(line.url)
+            selected = line.url
+        }
+        Toast.makeText(context, "已切换到：${line.name}", Toast.LENGTH_SHORT).show()
+    }
+
+    LaunchedEffect(reloadKey, session.token) {
         loading = true
         error = ""
         val result = withContext(Dispatchers.IO) {
             try {
-                // 单次请求取原始清单，本地按四字段权限过滤并统计被隐藏条数；
-                // 再把「默认接口」置顶（不参与权限过滤，始终可见）。
-                val raw = RepoConfig.fetchRawLines()
-                val visible = RepoAccess.filter(raw)
-                Pair(RepoConfig.prependDefault(visible), raw.size - visible.size)
+                // 单次请求取原始清单，本地按四字段权限过滤，再把「默认接口」置顶
+                Pair(RepoConfig.fetchLines(), "")
             } catch (e: Throwable) {
-                Pair(emptyList<RepoConfig.RepoLine>(), 0)
+                Pair(emptyList<RepoConfig.RepoLine>(), "仓库配置读取失败：" + (e.message ?: "未知错误"))
             }
         }
         lines = result.first
-        hidden = result.second.coerceAtLeast(0)
+        error = result.second
         val sel = RepoConfig.selectedUrl()
         // 后台换了仓库清单时，旧选择不在新清单里则清除，回落到默认接口
         if (sel.isNotEmpty() && lines.none { it.url == sel }) {
@@ -122,39 +129,6 @@ fun RepoScreen(onNavigateBack: () -> Unit) {
                 .padding(top = topPad + 8.dp)
                 .verticalScroll(rememberScrollState()),
         ) {
-            // [四字段权限] 后台未配置线路名时不显示该入口；配置后且存在隐藏线路才出现
-            if (hidden > 0 && !loading && RepoAccess.isEnabled()) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 6.dp)
-                        .clickable {
-                            if (!UserSession.isLoggedIn()) {
-                                LoginActivity.start(context)
-                            } else {
-                                unlockErr = ""
-                                unlockPwd = ""
-                                showUnlock = true
-                            }
-                        }
-                        .padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        painterResource(R.drawable.icon_lock), null,
-                        modifier = Modifier.size(20.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                    Spacer(Modifier.size(8.dp))
-                    Text(
-                        text = if (!UserSession.isLoggedIn())
-                            "有 $hidden 条会员/指定账号线路，登录后查看"
-                        else "有 $hidden 条受限线路，点击输入解锁密码",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
             when {
                 loading -> {
                     Text(
@@ -187,7 +161,6 @@ fun RepoScreen(onNavigateBack: () -> Unit) {
                                 index == lines.size - 1 -> SettingsCardPosition.LAST
                                 else -> SettingsCardPosition.MIDDLE
                             }
-                            // 只显示线路名称：不再把接口/配置地址作为副标题暴露给前端
                             val isDefault = RepoConfig.isDefaultUrl(line.url)
                             SettingsCard(position) {
                                 SettingsSwitchRow(
@@ -199,20 +172,14 @@ fun RepoScreen(onNavigateBack: () -> Unit) {
                                         selected == line.url
                                     },
                                     onCheckedChange = { on ->
-                                        if (on) {
-                                            if (isDefault) {
-                                                // 切回后台主接口并清掉历史选择，冷启动始终从这里载入
-                                                RepoConfig.selectDefault()
-                                                selected = ""
-                                            } else {
-                                                RepoConfig.select(line.url)
-                                                selected = line.url
-                                            }
-                                            Toast.makeText(
-                                                context,
-                                                "已切换到：${line.name}",
-                                                Toast.LENGTH_SHORT,
-                                            ).show()
+                                        if (!on) return@SettingsSwitchRow
+                                        // 指定账号线路：后台配了密码才弹窗，空则直接应用
+                                        if (RepoAccess.requiresPassword(line.name)) {
+                                            pendingLine = line
+                                            linePwd = ""
+                                            linePwdErr = ""
+                                        } else {
+                                            applyLine(line)
                                         }
                                     },
                                 )
@@ -225,45 +192,48 @@ fun RepoScreen(onNavigateBack: () -> Unit) {
         }
     }
 
-    // [四字段权限] 输入后台 ui_vipdc_zdzhpass 解锁指定账号线路；未启用时不弹框
-    if (showUnlock && RepoAccess.isEnabled()) {
+    // ui_vipdc_zdzhpass 非空时，点击指定账号线路先校验密码
+    val target = pendingLine
+    if (target != null) {
         AlertDialog(
-            onDismissRequest = { showUnlock = false },
-            title = { Text("解锁受限线路") },
+            onDismissRequest = { pendingLine = null },
+            title = { Text("请输入线路密码") },
             text = {
                 Column {
                     Text(
-                        "后台「应用管理」配置了 VIP 线路 / 指定账号线路。输入后台设置的解锁密码可查看指定账号线路。",
+                        "线路「${target.name}」需要密码才能使用。",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(
-                        value = unlockPwd,
-                        onValueChange = { unlockPwd = it; unlockErr = "" },
-                        placeholder = { Text("输入线路解锁密码") },
+                        value = linePwd,
+                        onValueChange = { linePwd = it; linePwdErr = "" },
+                        placeholder = { Text("输入线路密码") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    if (unlockErr.isNotEmpty()) {
-                        Text(unlockErr, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    if (linePwdErr.isNotEmpty()) {
+                        Text(
+                            linePwdErr,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                     }
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
-                    if (!RepoAccess.passwordConfigured()) {
-                        // 密码字段未填 → 该通路未启用，不能自动放行
-                        unlockErr = "后台未配置解锁密码，仅指定账号可见"
-                    } else if (RepoAccess.unlock(unlockPwd)) {
-                        showUnlock = false
-                        reloadKey = reloadKey + 1
-                        Toast.makeText(context, "解锁成功", Toast.LENGTH_SHORT).show()
+                    if (RepoAccess.verifyPassword(linePwd)) {
+                        pendingLine = null
+                        applyLine(target)
                     } else {
-                        unlockErr = "密码不正确"
+                        linePwdErr = "密码不正确"
                     }
-                }) { Text("解锁") }
+                }) { Text("确定") }
             },
-            dismissButton = { TextButton(onClick = { showUnlock = false }) { Text("取消") } },
+            dismissButton = {
+                TextButton(onClick = { pendingLine = null }) { Text("取消") }
+            },
         )
     }
 }

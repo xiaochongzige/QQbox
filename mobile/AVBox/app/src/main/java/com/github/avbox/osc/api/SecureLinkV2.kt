@@ -178,6 +178,49 @@ object SecureLinkV2 {
 
     // ------------------------------------------------------------ 业务请求
     /**
+     * 与 callV2 同一套 V2 门禁/签名，但返回业务 act 的原始响应体。
+     * 用于 `api.php?act=dcjm` 这类 `die($jmdata)` 直出密文、不走 {code,msg,t}
+     * 响应信封的接口；调用方自行解密并校验内容格式。
+     */
+    @JvmStatic
+    fun callRawV2(act: String, params: Map<String, String> = emptyMap()): String? {
+        if (!sessionValid()) return null
+        val cli = client() ?: return null
+        val key = SecureConfig.masterEff()
+        val n = nonceHex()
+        val ts = (System.currentTimeMillis() / 1000L).toString()
+        val bid = SecureConfig.buildId()
+
+        val payload = JsonObject()
+        payload.addProperty("act", act)
+        payload.addProperty("sid", sid)
+        payload.addProperty("ts", ts)
+        payload.addProperty("nonce", n)
+        for ((k, v) in params) payload.addProperty(k, v)
+
+        val p = SecureConfig.encryptEnvelope("req", payload.toString().toByteArray(Charsets.UTF_8))
+        val sig = SecureConfig.hmacHex(key, ("REQ" + p + n + ts + bid).toByteArray(Charsets.UTF_8))
+        val url = activeEndpoint.trimEnd('/') + SecureConfig.apiPath() +
+                  "?act=" + act + "&app=" + SecureConfig.appid() + "&v=2"
+        val body = FormBody.Builder()
+            .add("p", p).add("sig", sig).add("n", n)
+            .add("ts", ts).add("bid", bid).add("sid", sid).build()
+        val req = Request.Builder().url(url).post(body)
+            .header("User-Agent", "AVBox/SecureV2")
+            .header("X-AVBox-V2", "1").build()
+
+        return try {
+            cli.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return null
+                resp.body?.string().orEmpty().takeIf { it.isNotEmpty() }
+            }
+        } catch (t: Throwable) {
+            AppLog.e("$TAG callRawV2($act) failed ${t.javaClass.simpleName}")
+            null
+        }
+    }
+
+    /**
      * 所有 act 统一走这里。返回的是后端原始 {code,msg,time}（解密后），
      * 业务层解析逻辑完全不用改。会话无效时直接返回 null，绝不发明文请求。
      */

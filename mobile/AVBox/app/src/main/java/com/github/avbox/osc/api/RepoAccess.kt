@@ -14,10 +14,10 @@ import com.github.avbox.osc.util.AppLog
  * 判定模型（按线路名称匹配，名称取自仓库配置 sourceName/name）：
  *   - NORMAL     普通线路：始终可见、可直接选择。
  *   - VIP_ONLY   名称命中 ui_vipdc：仅 UserSession.isVip() 为真时可见。
- *   - RESTRICTED 名称命中 ui_vipdc_zdmc：仅当
- *       (a) 当前登录账号命中 ui_vipdc_zdzh 白名单，或
- *       (b) 用户已输入 ui_vipdc_zdzhpass 正确密码解锁
- *     时可见；否则隐藏。未登录一律隐藏。
+ *   - RESTRICTED 名称命中 ui_vipdc_zdmc：仅当前登录账号命中 ui_vipdc_zdzh
+ *     白名单时可见；否则隐藏（此时按后台其它规则下发的线路使用）。未登录一律隐藏。
+ *     密码不参与「是否显示」：ui_vipdc_zdzhpass 只在该线路被点击时弹出输入框校验，
+ *     为空则点击直接应用。
  *   - 四个字段为空时不做任何限制（后台当前实况），保持既有行为不破坏。
  *
  * 【配置门控】功能整体是否启用，只看后台是否填入了线路名称：
@@ -28,10 +28,10 @@ import com.github.avbox.osc.util.AppLog
  *   ui_vipdc          → VIP 线路隐藏判定
  *   ui_vipdc_zdmc     → 指定账号线路隐藏判定
  *   ui_vipdc_zdzh     → 白名单账号直接放行
- *   ui_vipdc_zdzhpass → 输密码解锁；未配置时该通路不生效，且不自动放行
+ *   ui_vipdc_zdzhpass → 点击指定账号线路时弹窗校验；未配置则点击直接应用
  *
- * 密码解锁状态为进程内会话态：logout / 后台配置变更后失效。
- * 纯判定函数（classify/isVisible/unlock）不依赖 Android，便于离线复刻验证。
+ * 密码为点击时一次性校验，无会话级解锁态；logout 不改变后台四字段。
+ * 纯判定函数（classify/isVisible/verifyPassword）不依赖 Android，便于离线复刻验证。
  * =============================================================================
  */
 object RepoAccess {
@@ -40,20 +40,16 @@ object RepoAccess {
 
     enum class Kind { NORMAL, VIP_ONLY, RESTRICTED }
 
-    /** 会话级解锁标记：输入过正确密码后，本次会话内可见指定账号线路。 */
-    @Volatile
-    private var unlocked = false
-
     /** 后台字段名，供校验/报告引用。 */
     const val F_VIP = "ui_vipdc"
     const val F_ZDMC = "ui_vipdc_zdmc"
     const val F_ZDZH = "ui_vipdc_zdzh"
     const val F_PASS = "ui_vipdc_zdzhpass"
 
+    /** 登录态变化时调用；密码为点击时一次性校验，不再有会话级解锁态。 */
     @JvmStatic
     fun onSessionChanged() {
-        unlocked = false
-        AppLog.i("$TAG unlock reset")
+        AppLog.i("$TAG session changed")
     }
 
     /** 用 | 或全角｜分隔，去空白与空项；名称大小写不敏感匹配。 */
@@ -106,14 +102,12 @@ object RepoAccess {
         vipSet: Set<String>,
         restrictedSet: Set<String>,
         accountSet: Set<String>,
-        isUnlocked: Boolean,
     ): Boolean {
         val n = name.trim().lowercase()
         if (restrictedSet.contains(n)) {
-            if (!loggedIn) return false
-            val acc = account.trim().lowercase()
-            if (accountSet.isNotEmpty() && accountSet.contains(acc)) return true
-            return isUnlocked
+            // 指定账号线路：只看白名单账号，密码解锁不影响可见性
+            if (!loggedIn || accountSet.isEmpty()) return false
+            return accountSet.contains(account.trim().lowercase())
         }
         if (vipSet.contains(n)) return isVip
         return true
@@ -132,8 +126,6 @@ object RepoAccess {
             vipSet = vipNames(),
             restrictedSet = restrictedNames(),
             accountSet = allowedAccounts(),
-            // 密码字段未配置时，密码解锁通路不生效，不自动放行
-            isUnlocked = unlocked && passwordConfigured(),
         )
     }
 
@@ -150,24 +142,21 @@ object RepoAccess {
         return lines.count { !visibleNow(it.name) }
     }
 
-    /** 是否存在需要密码/账号才能看到的线路（决定是否展示解锁入口）。 */
+    /** 清单里是否存在「指定账号线路」（供只读状态摘要使用，不控制任何交互入口）。 */
     @JvmStatic
     fun hasRestricted(lines: List<RepoConfig.RepoLine>): Boolean =
         lines.any { classify(it.name) == Kind.RESTRICTED }
 
+    /** 后台是否给「指定账号线路」配了点击密码；与线路是否显示无关。 */
     @JvmStatic
-    fun isUnlocked(): Boolean = unlocked
+    fun requiresPassword(name: String): Boolean =
+        isEnabled() && classify(name) == Kind.RESTRICTED && passwordConfigured()
 
-    /** 校验密码；只有后台配置了 ui_vipdc_zdzhpass 时该通路才生效。 */
+    /** 点击时校验密码；只有后台配置了 ui_vipdc_zdzhpass 才可能通过。 */
     @JvmStatic
-    fun unlock(input: String): Boolean {
+    fun verifyPassword(input: String): Boolean {
         val p = password()
-        // 密码未配置 → 密码解锁通路未启用，不置位、不自动放行
         if (p.isEmpty()) return false
-        return if (input.trim() == p) {
-            unlocked = true
-            AppLog.i("$TAG unlock ok")
-            true
-        } else false
+        return input.trim() == p
     }
 }

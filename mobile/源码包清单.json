@@ -1,55 +1,10 @@
 {
   "source_zip": "AVBox_1.3.0-secv2_source.zip",
   "zip_sha256": "7903937d7c60a0bffde5dbe58e1e0054c345fd078171b73885b9caee9b3cc02b",
-  "entries": 1038,
-  "text": 1009,
+  "entries": 1040,
+  "text": 1011,
   "binary": 29,
   "files": [
-    {
-      "path": "AVBox/.gitignore",
-      "size": 2020,
-      "sha256": "d297f249cc0461e7ae2232d33ee3a93a2043d0ca6cd5740c684df7aaeb4fa2a1"
-    },
-    {
-      "path": "AVBox/AGENTS.md",
-      "size": 4436,
-      "sha256": "5f899af6f0f304e71f13a0c97a741c863dfd9d98276e904a51af95c01c9f0be4"
-    },
-    {
-      "path": "AVBox/build.gradle.kts",
-      "size": 307,
-      "sha256": "699f8f2dfa49c221c92441c32a731494f41eaaf4ea8ca2f6fb66a1a79b977e73"
-    },
-    {
-      "path": "AVBox/gradle.properties",
-      "size": 374,
-      "sha256": "ad27614ffeab74597f3b3ab131def697d75324791de11a3a5776e295b1007325"
-    },
-    {
-      "path": "AVBox/gradlew",
-      "size": 8656,
-      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59"
-    },
-    {
-      "path": "AVBox/gradlew.bat",
-      "size": 4888,
-      "sha256": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16"
-    },
-    {
-      "path": "AVBox/LICENSE",
-      "size": 34523,
-      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
-    },
-    {
-      "path": "AVBox/README.md",
-      "size": 5243,
-      "sha256": "0a37df23dd5c90134d0414d2dca074b1fb842582e1a6d636130042d45aa6d941"
-    },
-    {
-      "path": "AVBox/settings.gradle.kts",
-      "size": 1070,
-      "sha256": "618f144b1db425393612d28581b32e81f3ac93386b4091053963ecc475519575"
-    },
     {
       "path": "AVBox/.github/dependabot.yml",
       "size": 5785,
@@ -76,19 +31,29 @@
       "sha256": "e2b9f0bd3155a5601d71fb36fa08929074d780f7b013373d7bd83ba0c3201508"
     },
     {
+      "path": "AVBox/.gitignore",
+      "size": 2020,
+      "sha256": "d297f249cc0461e7ae2232d33ee3a93a2043d0ca6cd5740c684df7aaeb4fa2a1"
+    },
+    {
+      "path": "AVBox/AGENTS.md",
+      "size": 4436,
+      "sha256": "5f899af6f0f304e71f13a0c97a741c863dfd9d98276e904a51af95c01c9f0be4"
+    },
+    {
+      "path": "AVBox/LICENSE",
+      "size": 34523,
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "path": "AVBox/README.md",
+      "size": 5243,
+      "sha256": "0a37df23dd5c90134d0414d2dca074b1fb842582e1a6d636130042d45aa6d941"
+    },
+    {
       "path": "AVBox/app/build.gradle.kts",
       "size": 6145,
       "sha256": "76506ff8a541256bf1b149f490affcd0cc371b6bd5ab8b284d7877c275585174"
-    },
-    {
-      "path": "AVBox/app/proguard-python.pro",
-      "size": 178,
-      "sha256": "1b81f5fcf81930371defed962a83a16caff8319c51628152ea862825df5b1361"
-    },
-    {
-      "path": "AVBox/app/proguard-rules.pro",
-      "size": 10635,
-      "sha256": "31a11f0aaf291330cd4acdb83e774f3666f4ed7831b13f9e6f191182bb4d8326"
     },
     {
       "path": "AVBox/app/libs/LibRtmp-Client-for-Android-v3.2.0.m2.aar",
@@ -99,6 +64,16 @@
       "path": "AVBox/app/libs/thunder.jar",
       "size": 79211,
       "sha256": "bb15de396d120075ade896d36cd3274547dd75b35bb43f22358bec3ac1d50387"
+    },
+    {
+      "path": "AVBox/app/proguard-python.pro",
+      "size": 178,
+      "sha256": "1b81f5fcf81930371defed962a83a16caff8319c51628152ea862825df5b1361"
+    },
+    {
+      "path": "AVBox/app/proguard-rules.pro",
+      "size": 10635,
+      "sha256": "31a11f0aaf291330cd4acdb83e774f3666f4ed7831b13f9e6f191182bb4d8326"
     },
     {
       "path": "AVBox/app/schemas/com.github.avbox.osc.data.AppDataBase/1.json",
@@ -119,31 +94,6 @@
       "path": "AVBox/app/src/main/AndroidManifest.xml",
       "size": 6599,
       "sha256": "c0542da8a4404fb5dad86883222108da851e2d763e4412e444c4a8db544103b7"
-    },
-    {
-      "path": "AVBox/app/src/main/ic_launcher-playstore.png",
-      "size": 15998,
-      "sha256": "9cb4f5e051b9d73a9855a48f1e53d7d88b2d465ee863fdfbde2f7ed0aff25e23"
-    },
-    {
-      "path": "AVBox/app/src/main/assets/admin_defaults.json",
-      "size": 124,
-      "sha256": "a37bef237372b6712ad4a3c44703d378d0df5e8ca4bcbd905e8a003c7ea9a247"
-    },
-    {
-      "path": "AVBox/app/src/main/assets/default_config.json",
-      "size": 1291,
-      "sha256": "04359b6485dfcc2448dc357df98665cc65391e0c88362afd63cf4be16463392e"
-    },
-    {
-      "path": "AVBox/app/src/main/assets/epg_data.json",
-      "size": 104743,
-      "sha256": "a6642e85f779d6d4b72e4a5333aa8e7e9224beb442e406b846fa1a7b04da5720"
-    },
-    {
-      "path": "AVBox/app/src/main/assets/ua.db",
-      "size": 8981,
-      "sha256": "d3ff70b45e0b7f922971b17f5a024e3d886248e37b9739fab543384372e36c39"
     },
     {
       "path": "AVBox/app/src/main/assets/Anime4K/Anime4K_AutoDownscalePre_x2.glsl",
@@ -261,6 +211,11 @@
       "sha256": "4c53ec2e287908f7ee7bcb266b0170421626d663576468b7d7dafc62962649a4"
     },
     {
+      "path": "AVBox/app/src/main/assets/Anime4K/Anime4K_Upscale_DTD_x2.glsl",
+      "size": 15450,
+      "sha256": "b6597cace43fc9a6be57a8eebc540fe20caa8389fae0aad1157a9c15fc410ef3"
+    },
+    {
       "path": "AVBox/app/src/main/assets/Anime4K/Anime4K_Upscale_Deblur_DoG_x2.glsl",
       "size": 4830,
       "sha256": "2408b7d334803bae2e463f75d4e293146715609ed576dddfd22e2a76189eb161"
@@ -291,19 +246,29 @@
       "sha256": "33dbf76d855575b7a99885885c2c7c692444cf776f22048b4a611dab178e66e3"
     },
     {
-      "path": "AVBox/app/src/main/assets/Anime4K/Anime4K_Upscale_DTD_x2.glsl",
-      "size": 15450,
-      "sha256": "b6597cace43fc9a6be57a8eebc540fe20caa8389fae0aad1157a9c15fc410ef3"
-    },
-    {
       "path": "AVBox/app/src/main/assets/Anime4K/Anime4K_Upscale_Original_x2.glsl",
       "size": 6271,
       "sha256": "ffb1a4a28c5ce80a3e932e9454917ea48a4ba31dadcf274714048693ce387919"
     },
     {
+      "path": "AVBox/app/src/main/assets/admin_defaults.json",
+      "size": 124,
+      "sha256": "a37bef237372b6712ad4a3c44703d378d0df5e8ca4bcbd905e8a003c7ea9a247"
+    },
+    {
       "path": "AVBox/app/src/main/assets/cache/n4.dex",
       "size": 317,
       "sha256": "71a35852ca6ce19ee39ace30696027b3a6b0e4d4316a2c3663ca653bd8509512"
+    },
+    {
+      "path": "AVBox/app/src/main/assets/default_config.json",
+      "size": 1291,
+      "sha256": "04359b6485dfcc2448dc357df98665cc65391e0c88362afd63cf4be16463392e"
+    },
+    {
+      "path": "AVBox/app/src/main/assets/epg_data.json",
+      "size": 104743,
+      "sha256": "a6642e85f779d6d4b72e4a5333aa8e7e9224beb442e406b846fa1a7b04da5720"
     },
     {
       "path": "AVBox/app/src/main/assets/fonts/n1.dat",
@@ -361,6 +326,16 @@
       "sha256": "48b6836485f6839a355731e9fe0563b93e96bda1819d171e0382d8f93308553f"
     },
     {
+      "path": "AVBox/app/src/main/assets/ua.db",
+      "size": 8981,
+      "sha256": "d3ff70b45e0b7f922971b17f5a024e3d886248e37b9739fab543384372e36c39"
+    },
+    {
+      "path": "AVBox/app/src/main/ic_launcher-playstore.png",
+      "size": 15998,
+      "sha256": "9cb4f5e051b9d73a9855a48f1e53d7d88b2d465ee863fdfbde2f7ed0aff25e23"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/AdminBootstrap.kt",
       "size": 5505,
       "sha256": "5aab7a6d0186adfe11bd0e383f38e7e0c55861b6274ee4b46dc34e4ca33ed688"
@@ -401,6 +376,11 @@
       "sha256": "f0807d4ba2208ab57d4b3c615cdd29235f8d0a38ef3ffccf0d133daffc16cb33"
     },
     {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/BackendEncryptedConfig.kt",
+      "size": 4147,
+      "sha256": "04d9cb89addc25e25cf7f640658c451e972c995229142c8c30c14cdce7c733e5"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/BackendLiveSource.kt",
       "size": 7117,
       "sha256": "49e6f5c3d9ee2191cdba2f2f53d96b43764960cc9953eb9dd1ecd2a452a238c3"
@@ -427,8 +407,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/ConfigLoader.kt",
-      "size": 24329,
-      "sha256": "e0c32168b80266084150cbb3ccff87558e06d00b8436d4321cd2f7372712ae1b"
+      "size": 28037,
+      "sha256": "09b9b639c6d3c981a5eddb9c5c786ce709ea1939e387749864cd6d7b172d1f8a"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/ConfigParser.kt",
@@ -457,13 +437,13 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/RepoAccess.kt",
-      "size": 7302,
-      "sha256": "0d322d98da5a6b587d4eb7c854ec171c9e7b7cda050e2be77948001931cd8df0"
+      "size": 7239,
+      "sha256": "5a310374afaed8970f850e5c4823349bd0fc3e3a25dbf2baf668ab2dc9d2d4cf"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/RepoConfig.kt",
-      "size": 11525,
-      "sha256": "683ac42df89d4a485ca678e7a4cbf0f62bff4a6929e3a3f8c092476df7c8c38f"
+      "size": 16347,
+      "sha256": "2fed5d39c0bab3b0fce96e119dc7a258965e2ad81cb0aa4f4f8635621dcbc263"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/SearchSourcesState.kt",
@@ -477,8 +457,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/SecureLinkV2.kt",
-      "size": 10318,
-      "sha256": "4d133e5037c3015d076809ae4e7f1f25633cba349e173ece8134bb23e1594cd6"
+      "size": 12219,
+      "sha256": "9e542225cab60919f8398e6500b23ecd224485b283a3c622919f96288321296c"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/ShardMeta.kt",
@@ -831,6 +811,11 @@
       "sha256": "3fd4406f90c5015ae7e65ff87b4894012a14ea221b3cffe22466786cc506bc3a"
     },
     {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/LoopbackProxySelector.kt",
+      "size": 5400,
+      "sha256": "c022552049a908569064cc354124f1780d7d8e60b0d8a3df9b8c6affc86231f5"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/OkProxySelector.kt",
       "size": 2419,
       "sha256": "cd4812717b8db7e5189cd0447418b7be5a119d36769a2cb356ffa11cb35af591"
@@ -914,6 +899,11 @@
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PageHost.kt",
       "size": 373,
       "sha256": "3dcbbf43496d250d8e26710d2c77889deed3618611bf8385d7f9b39eb2afdc74"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PlayUrlResolver.kt",
+      "size": 28974,
+      "sha256": "cf743e63d334dded13d3210b8982652f51b739e0d44c61039dca1a3483abde57"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PlaybackAttemptState.kt",
@@ -1004,11 +994,6 @@
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PlayerKernelView.kt",
       "size": 18907,
       "sha256": "ff3bc5fcadeaa35089f7ccaca43487fd52dbf5f1e68d81828a0db5b4b564a1b5"
-    },
-    {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PlayUrlResolver.kt",
-      "size": 28974,
-      "sha256": "cf743e63d334dded13d3210b8982652f51b739e0d44c61039dca1a3483abde57"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/PreloadCachePolicy.kt",
@@ -1136,14 +1121,14 @@
       "sha256": "fdd122ab9165671300ca8590f80559ab547c800c1834fe4e0ac3c3b40e62b543"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/core/PlayerDecodeKind.kt",
-      "size": 115,
-      "sha256": "cfef1588c96d0e23929657f3eabd1dfa9b57709c1278fed1b2da49dc4ac045ec"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/core/PlayState.kt",
       "size": 3235,
       "sha256": "0e6e0a5bf3d19606f9d458df34a151179bd4530cede1509168074a7aebc4c506"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/core/PlayerDecodeKind.kt",
+      "size": 115,
+      "sha256": "cfef1588c96d0e23929657f3eabd1dfa9b57709c1278fed1b2da49dc4ac045ec"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/core/RedrawPolicy.kt",
@@ -1291,6 +1276,11 @@
       "sha256": "3a855114ab5b6b2e8e81b072d8e2eb1736ca99f4dcb984abab32eb9fe6cbfca0"
     },
     {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/RtspTsExtractorsFactory.kt",
+      "size": 1491,
+      "sha256": "d9a789e06fc5afff1734ed99f6854343a97c6beb372647842652c5fc0f688a1c"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/RtspTsProxy.kt",
       "size": 25811,
       "sha256": "c14f9a356e9a5f4ab8b51d026596d3c9dccf325a8b696976c7ebf2a73b8a404c"
@@ -1311,14 +1301,14 @@
       "sha256": "d66108d315b8009b5600cbd43e29fd0629ff1fa3772e71d57a9a0ef2d24ea119"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/iso/BdavDataSource.kt",
-      "size": 7309,
-      "sha256": "aec1c5e54686ad415c27e8e5cd819f7cef1eb79f3754e51e9d3b67c429d052d1"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/iso/BdTsPayloadReaderFactory.kt",
       "size": 5883,
       "sha256": "1d603901293aa1e4fdf83a7f27561084750c8a83275dfdc7925b62c42010e831"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/iso/BdavDataSource.kt",
+      "size": 7309,
+      "sha256": "aec1c5e54686ad415c27e8e5cd819f7cef1eb79f3754e51e9d3b67c429d052d1"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/player/engine/iso/ClpiIndex.kt",
@@ -1681,14 +1671,14 @@
       "sha256": "8dd85c51dc8129a2b43829c41a22dde3b0d6d4305cdad184bbb75809951f2b13"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/subtitle/SubtitleLoader.kt",
-      "size": 11492,
-      "sha256": "6fa7b190c51adc8b09e4f2a235324edc72d02c25756bc956a8609ad548b3ad39"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/subtitle/SubtitleLoadSuccessResult.kt",
       "size": 345,
       "sha256": "4cba57990975016f2991ff4c349bf6b5613a43adaec70e82eff705559e741f33"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/subtitle/SubtitleLoader.kt",
+      "size": 11492,
+      "sha256": "6fa7b190c51adc8b09e4f2a235324edc72d02c25756bc956a8609ad548b3ad39"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/subtitle/UIRenderTask.kt",
@@ -2106,14 +2096,14 @@
       "sha256": "e604a9d74f4ccfbb41b9883c0268f24aacd8584f2347d779d112ecf807e01675"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/components/PressableCard.kt",
-      "size": 2051,
-      "sha256": "653d4a590efe08b44b449e2a1a3bad40efd906437149a078dd723ecc5afb440a"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/components/PressEffect.kt",
       "size": 1540,
       "sha256": "8df3251f69644a63ca18cfe2c9702c74804d26bd427e2a2b677b2ea8ca7da7e4"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/components/PressableCard.kt",
+      "size": 2051,
+      "sha256": "653d4a590efe08b44b449e2a1a3bad40efd906437149a078dd723ecc5afb440a"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/components/ScallopShape.kt",
@@ -2246,16 +2236,6 @@
       "sha256": "297c9302de7f6039103e19c079f831b4f199db0679adb7d76795f67430e34fb5"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowingPage.kt",
-      "size": 14865,
-      "sha256": "eb6a40ce3a2e1ff0471654c072def39afe106345ae1e99c82a689b2b37dedad3"
-    },
-    {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowingViewModel.kt",
-      "size": 6375,
-      "sha256": "74f682110eb8fac3ec36df529575d6b61a346522793fd90bafceb8f2e7716cd1"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowListRules.kt",
       "size": 944,
       "sha256": "55c57d02f48bb8c5d8f0dc3951670221ac773b0fb30de06a5d77566cabe53e15"
@@ -2264,6 +2244,16 @@
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowRow.kt",
       "size": 11742,
       "sha256": "87940792881c53ee37214361b263e2cba7ad25c0a54195e5fee04204e04779d0"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowingPage.kt",
+      "size": 14865,
+      "sha256": "eb6a40ce3a2e1ff0471654c072def39afe106345ae1e99c82a689b2b37dedad3"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/FollowingViewModel.kt",
+      "size": 6375,
+      "sha256": "74f682110eb8fac3ec36df529575d6b61a346522793fd90bafceb8f2e7716cd1"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/HistoryPage.kt",
@@ -2337,8 +2327,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/RepoScreen.kt",
-      "size": 12570,
-      "sha256": "c029c3be24ce7d0c7a10573e0d1fd3e0bbeef9539d2f2217f9a1d724e727a2ce"
+      "size": 10435,
+      "sha256": "5ce7163489d625571b37e395a10140aa9767d484b8422426eb7e5ae86498e643"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/SettingsAppInfoCard.kt",
@@ -2362,8 +2352,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/UserCenterPage.kt",
-      "size": 29356,
-      "sha256": "5f60a76b29acd44640485acdb2f64937b68a64506a463c010bd2944fe89e9da6"
+      "size": 28141,
+      "sha256": "6c0c83fef94c39f290d87920a71b47fe578969cb046e6aa8651133da56589e4d"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/page/VodCardAction.kt",
@@ -2531,6 +2521,11 @@
       "sha256": "99db30ad72de43323848e7107120e39fe571f9b54f0523db9e7302f35b443719"
     },
     {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/AES.kt",
+      "size": 2511,
+      "sha256": "783cfe2aa1e23a7229ab0fe22e74310499e37771cd9fed388a3319aa2bc11bf3"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/ActivityStack.kt",
       "size": 2676,
       "sha256": "07b9d2306264d880e5c897cd83ef38f48604a7c56f89afe272697b9b5da16d8e"
@@ -2539,11 +2534,6 @@
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/AdBlocker.kt",
       "size": 993,
       "sha256": "6141e76b80c4bdd11472e2c55f968bf110a342aad178a5e4138559d0ac59af25"
-    },
-    {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/AES.kt",
-      "size": 2511,
-      "sha256": "783cfe2aa1e23a7229ab0fe22e74310499e37771cd9fed388a3319aa2bc11bf3"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/ApiLineSignal.kt",
@@ -2686,6 +2676,11 @@
       "sha256": "292b571f270391f4aad69d6b81cbb0378be57faa31b8cd9145e002b454856577"
     },
     {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/SSL/SSLSocketFactoryCompat.kt",
+      "size": 5274,
+      "sha256": "acfc36437ff0fd0bee14a02ec1f247288175dd024124026fd703c8e457473a94"
+    },
+    {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/ScreenUtils.kt",
       "size": 957,
       "sha256": "fa49136afeb31e82225d85d92a01058646a929c6ab3ef441bce7bd847c73b424"
@@ -2801,11 +2796,6 @@
       "sha256": "f9e507a2f1ba6664dfdd0cf98339a9a4797f5d08e2c1092c509ea2715a69ffdf"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/util/SSL/SSLSocketFactoryCompat.kt",
-      "size": 5274,
-      "sha256": "acfc36437ff0fd0bee14a02ec1f247288175dd024124026fd703c8e457473a94"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/catvod/Proxy.kt",
       "size": 853,
       "sha256": "c8d2baef8ce0e92318ccb0f9b05a47aafd969cae0daeed59055460770d039f1a"
@@ -2886,11 +2876,6 @@
       "sha256": "25e492991f42f9d598f31027af98d0bde96645fe0f9558360a80a0d8f126b4f5"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/Json.kt",
-      "size": 2263,
-      "sha256": "337b477b417a0778f7a9f0f008751e6aabb4ca51d104fcc4fd26a9c7a0863d48"
-    },
-    {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/JsSession.kt",
       "size": 4184,
       "sha256": "7cf00f94a102498555ae137f8cadf826263e6d977e2a46c12014f9b1fb863fea"
@@ -2901,9 +2886,9 @@
       "sha256": "a62e042a5e9d3a1ae62307787508eb66758c3b238f8c897753954d9c0e51077e"
     },
     {
-      "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/local.kt",
-      "size": 937,
-      "sha256": "5984250336f208ed0f904d0b4daceb66f3deada3399256009e9072da0329cb40"
+      "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/Json.kt",
+      "size": 2263,
+      "sha256": "337b477b417a0778f7a9f0f008751e6aabb4ca51d104fcc4fd26a9c7a0863d48"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/OpenStream.kt",
@@ -2934,6 +2919,11 @@
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/WebViewCookies.kt",
       "size": 2624,
       "sha256": "47b80b23845d9d80d9ea157214d7d132c0567600dc70b31d448e15cc1fe8644e"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/local.kt",
+      "size": 937,
+      "sha256": "5984250336f208ed0f904d0b4daceb66f3deada3399256009e9072da0329cb40"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/catvod/crawler/js/rsa/DataUtils.kt",
@@ -2979,16 +2969,6 @@
       "path": "AVBox/app/src/main/jniLibs/arm64-v8a/libxl_thunder_sdk.so",
       "size": 5607344,
       "sha256": "52232f48e6511c1a3bc1c23929f87401553419ad5a7864d2d47db04d26834b55"
-    },
-    {
-      "path": "AVBox/app/src/main/res/drawable/icon_lock.xml",
-      "size": 708,
-      "sha256": "e7e4a4b9538325b837a10e00e740b533786d39886759dc67f26166cb1b562db1"
-    },
-    {
-      "path": "AVBox/app/src/main/res/drawable/icon_unlock.xml",
-      "size": 736,
-      "sha256": "03763acf387ffa4d067f5abc3067aef30d1b42e58e661eb4fb6adb5dad11030d"
     },
     {
       "path": "AVBox/app/src/main/res/drawable/ic_apps.xml",
@@ -3241,11 +3221,6 @@
       "sha256": "21096d1f5bdab9e55dde941e7338fa283e0f4c3a9699f3a6da17a8c2bf02b660"
     },
     {
-      "path": "AVBox/app/src/main/res/drawable/ic_player_rotate.xml",
-      "size": 831,
-      "sha256": "071bef2ed93321dcb55ea9c82a591a5537cb75d6a7ba9fa5b95d214309dedadc"
-    },
-    {
       "path": "AVBox/app/src/main/res/drawable/ic_play_aac.xml",
       "size": 932,
       "sha256": "e78c570f835af1f3dcbf8be684f9cbfbb2055fc1fdad26b7ae701c54e04358ae"
@@ -3289,6 +3264,11 @@
       "path": "AVBox/app/src/main/res/drawable/ic_play_tunnel.xml",
       "size": 1006,
       "sha256": "25a21e8dbcbbdeadf03e3955356aed0f9b79540c8474e3fc072239d1d471b115"
+    },
+    {
+      "path": "AVBox/app/src/main/res/drawable/ic_player_rotate.xml",
+      "size": 831,
+      "sha256": "071bef2ed93321dcb55ea9c82a591a5537cb75d6a7ba9fa5b95d214309dedadc"
     },
     {
       "path": "AVBox/app/src/main/res/drawable/ic_pref_auto_switch_line.xml",
@@ -3499,6 +3479,16 @@
       "path": "AVBox/app/src/main/res/drawable/ic_warning.xml",
       "size": 798,
       "sha256": "a418c08c76aadd8f4f35607455d2b9f5cf0d2d7e0aaaf0e1b255168022f370b1"
+    },
+    {
+      "path": "AVBox/app/src/main/res/drawable/icon_lock.xml",
+      "size": 708,
+      "sha256": "e7e4a4b9538325b837a10e00e740b533786d39886759dc67f26166cb1b562db1"
+    },
+    {
+      "path": "AVBox/app/src/main/res/drawable/icon_unlock.xml",
+      "size": 736,
+      "sha256": "03763acf387ffa4d067f5abc3067aef30d1b42e58e661eb4fb6adb5dad11030d"
     },
     {
       "path": "AVBox/app/src/main/res/drawable/media_action_placeholder.xml",
@@ -3716,9 +3706,39 @@
       "sha256": "ebed94de622f4e7d46afacb0491966278c83bde809913bc60ebc4579f503130a"
     },
     {
+      "path": "AVBox/app/src/main/res/raw/keep.xml",
+      "size": 129,
+      "sha256": "46fcd762da6e71a029a4e6e168b43eeb0c4a40d3013b12ae4077e4ae424e5820"
+    },
+    {
       "path": "AVBox/app/src/main/res/raw/sec_n2.dat",
       "size": 332,
       "sha256": "b40b6ca29490c91b79d900f7aa4fb12b32517eb2110af9a5ea66f3c450974d01"
+    },
+    {
+      "path": "AVBox/app/src/main/res/values-b+zh+Hant/strings.xml",
+      "size": 40588,
+      "sha256": "6521a738ee840055b76b559b7f1606305cc1b634a45dbab08b5669baa5c01ef1"
+    },
+    {
+      "path": "AVBox/app/src/main/res/values-en/strings.xml",
+      "size": 41321,
+      "sha256": "14afc170e79e30dcacd307429ad7be5fd86ff673adf55358cbfa9e0dc3525181"
+    },
+    {
+      "path": "AVBox/app/src/main/res/values-night/colors.xml",
+      "size": 174,
+      "sha256": "6ca6a8aab1b08e8ca6173fc0c95bc56de9d06f34ee81e8e8c496491a0e61934c"
+    },
+    {
+      "path": "AVBox/app/src/main/res/values-v31/styles.xml",
+      "size": 326,
+      "sha256": "c33cdc4bc835d337aeb2e8b138fed0ca94bfe66a45e8a9ee63453f91596a51a2"
+    },
+    {
+      "path": "AVBox/app/src/main/res/values-zh-rHK/strings.xml",
+      "size": 7969,
+      "sha256": "63027befdbbb03c033d4e5fb16cda95b66d1c5bc92252eb95b332748cb2afa6a"
     },
     {
       "path": "AVBox/app/src/main/res/values/colors.xml",
@@ -3751,31 +3771,6 @@
       "sha256": "fd5dcb8214ca1aab04806136a025884a215a1e3c56294a4e50b4fe09ae92945e"
     },
     {
-      "path": "AVBox/app/src/main/res/values-b+zh+Hant/strings.xml",
-      "size": 40588,
-      "sha256": "6521a738ee840055b76b559b7f1606305cc1b634a45dbab08b5669baa5c01ef1"
-    },
-    {
-      "path": "AVBox/app/src/main/res/values-en/strings.xml",
-      "size": 41321,
-      "sha256": "14afc170e79e30dcacd307429ad7be5fd86ff673adf55358cbfa9e0dc3525181"
-    },
-    {
-      "path": "AVBox/app/src/main/res/values-night/colors.xml",
-      "size": 174,
-      "sha256": "6ca6a8aab1b08e8ca6173fc0c95bc56de9d06f34ee81e8e8c496491a0e61934c"
-    },
-    {
-      "path": "AVBox/app/src/main/res/values-v31/styles.xml",
-      "size": 326,
-      "sha256": "c33cdc4bc835d337aeb2e8b138fed0ca94bfe66a45e8a9ee63453f91596a51a2"
-    },
-    {
-      "path": "AVBox/app/src/main/res/values-zh-rHK/strings.xml",
-      "size": 7969,
-      "sha256": "63027befdbbb03c033d4e5fb16cda95b66d1c5bc92252eb95b332748cb2afa6a"
-    },
-    {
       "path": "AVBox/app/src/main/res/xml/file_paths.xml",
       "size": 450,
       "sha256": "a63e5b8f623afb6a2f9f0110bc202d16249a8a30779d949198c390db66a885f3"
@@ -3796,6 +3791,11 @@
       "sha256": "d65a511162ed7395e98d76d72e208e091a082e679824d1cdbbfc7a088255fa37"
     },
     {
+      "path": "AVBox/app/src/python/java/com/undcover/freedom/pyramid/PyToast.kt",
+      "size": 1253,
+      "sha256": "5da92c895a5b77e536970063f60d6fec61e3edc92c9ac5309b30133b1af36aa8"
+    },
+    {
       "path": "AVBox/app/src/python/java/com/undcover/freedom/pyramid/PythonLoader.kt",
       "size": 10021,
       "sha256": "af8e92204902a3c27e584b94c985c607fb0143c51ee699a915ed3166c18b6571"
@@ -3804,11 +3804,6 @@
       "path": "AVBox/app/src/python/java/com/undcover/freedom/pyramid/PythonSpider.kt",
       "size": 10168,
       "sha256": "a69f7440661a0560f44c3d92cd64d72d5bd2d2aef6cd90dc97bce033a06bdd20"
-    },
-    {
-      "path": "AVBox/app/src/python/java/com/undcover/freedom/pyramid/PyToast.kt",
-      "size": 1253,
-      "sha256": "5da92c895a5b77e536970063f60d6fec61e3edc92c9ac5309b30133b1af36aa8"
     },
     {
       "path": "AVBox/app/src/test/AndroidManifest.xml",
@@ -4076,6 +4071,11 @@
       "sha256": "a99096df54b7e1dd54b2915387eede5a2410adf91e8682a0ed5210e3eaecb16b"
     },
     {
+      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/effect/PictureEffectUnavailableReasonTest.kt",
+      "size": 1984,
+      "sha256": "3f532c92cf5ea434f542c7c5b5c7896ea7984f61159b33a29f601877be9fc7ac"
+    },
+    {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/effect/PictureEffectsEffectListTest.kt",
       "size": 995,
       "sha256": "3a35fe431928415b7597b2ea614a779e6a175b2ce1fa5e0b79722ccc34e6b796"
@@ -4084,11 +4084,6 @@
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/effect/PictureEffectsRestartPolicyTest.kt",
       "size": 1152,
       "sha256": "72f88ea0be37debcf21949955c78186830521800fa96ad070277bec7936f4a51"
-    },
-    {
-      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/effect/PictureEffectUnavailableReasonTest.kt",
-      "size": 1984,
-      "sha256": "3f532c92cf5ea434f542c7c5b5c7896ea7984f61159b33a29f601877be9fc7ac"
     },
     {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/effect/PictureProfileTest.kt",
@@ -4141,14 +4136,14 @@
       "sha256": "b92e585e66d46d486d9a43435e12fcc3086f8bd5fa60502942c1d58b668e9236"
     },
     {
-      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/engine/iso/BdavDataSourceTest.kt",
-      "size": 11188,
-      "sha256": "5827fd6aa09736bb5f4e4649344f0e3a95426201652a12ed107a08d167ac3dce"
-    },
-    {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/engine/iso/BdTsPayloadReaderFactoryTest.kt",
       "size": 8569,
       "sha256": "60764b5a2e71c72ad2e7c4ae6244f285e83168a094d763072e692bbd77fa2c24"
+    },
+    {
+      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/engine/iso/BdavDataSourceTest.kt",
+      "size": 11188,
+      "sha256": "5827fd6aa09736bb5f4e4649344f0e3a95426201652a12ed107a08d167ac3dce"
     },
     {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/engine/iso/ClpiIndexTest.kt",
@@ -4336,6 +4331,11 @@
       "sha256": "fd2fbadc1fb897f6a7a3a19b74685a1329dea5a9226776a0012896cf687dbac2"
     },
     {
+      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/state/PlayStateTest.kt",
+      "size": 1077,
+      "sha256": "5b9ba4b726e454397f57f4cf9286ddf70053b523bd793e4ceeded1872adef8fd"
+    },
+    {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/state/PlaybackStateMachineTest.kt",
       "size": 9853,
       "sha256": "167816f99fd70de18acc5b0fdd34be483364d8c20c919e09a468d4eb7104cfae"
@@ -4349,11 +4349,6 @@
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/state/PlayerUiStateVisibilityTest.kt",
       "size": 2818,
       "sha256": "12e5eadcc9722c2611898ae3cd2d4fad8f0d4878908bd2fba38945ae2237940b"
-    },
-    {
-      "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/state/PlayStateTest.kt",
-      "size": 1077,
-      "sha256": "5b9ba4b726e454397f57f4cf9286ddf70053b523bd793e4ceeded1872adef8fd"
     },
     {
       "path": "AVBox/app/src/test/java/com/github/avbox/osc/player/state/VideoSizeGateTest.kt",
@@ -4776,6 +4771,16 @@
       "sha256": "a36934bdac5e831d53fbd933e3f536e27918c816dd4f235b68b682184b95bdd9"
     },
     {
+      "path": "AVBox/build.gradle.kts",
+      "size": 307,
+      "sha256": "699f8f2dfa49c221c92441c32a731494f41eaaf4ea8ca2f6fb66a1a79b977e73"
+    },
+    {
+      "path": "AVBox/gradle.properties",
+      "size": 374,
+      "sha256": "ad27614ffeab74597f3b3ab131def697d75324791de11a3a5776e295b1007325"
+    },
+    {
       "path": "AVBox/gradle/gradle-daemon-jvm.properties",
       "size": 1138,
       "sha256": "231649d2f8e8dc24310f18c921e3ae33fd2715b7f48a7ddcaf27a85003e0729a"
@@ -4794,6 +4799,16 @@
       "path": "AVBox/gradle/wrapper/gradle-wrapper.properties",
       "size": 252,
       "sha256": "4dc68445b0a74a75e43dec753a0e179c7571d959505ecd150beac6bdc784160e"
+    },
+    {
+      "path": "AVBox/gradlew",
+      "size": 8656,
+      "sha256": "a5a5c199ba02189ae8c46a334223371a20599d9c298ef65e7540ede4a3f72d59"
+    },
+    {
+      "path": "AVBox/gradlew.bat",
+      "size": 4888,
+      "sha256": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16"
     },
     {
       "path": "AVBox/images/1.jpg",
@@ -4831,14 +4846,14 @@
       "sha256": "5671c1a42e90451828d6dd29c5f3e1c9686a913c241d6c21d240343d08287e06"
     },
     {
-      "path": "AVBox/libs/backdrop/build.gradle.kts",
-      "size": 1279,
-      "sha256": "9a5a4393a741a97a56c00edabdacd65a8b53863af9e2a1bb195d76a6713c255d"
-    },
-    {
       "path": "AVBox/libs/backdrop/NOTICE",
       "size": 702,
       "sha256": "eec86ac9224638795c787dd0fa542d39163895bd1cc6b4c97aefc7db2ece1cbd"
+    },
+    {
+      "path": "AVBox/libs/backdrop/build.gradle.kts",
+      "size": 1279,
+      "sha256": "9a5a4393a741a97a56c00edabdacd65a8b53863af9e2a1bb195d76a6713c255d"
     },
     {
       "path": "AVBox/libs/backdrop/src/main/AndroidManifest.xml",
@@ -5026,21 +5041,6 @@
       "sha256": "e3d40a9dbcdec47f5326d009649426b8efccd3a34e5578c2c8a97084251ef12a"
     },
     {
-      "path": "AVBox/pyramid/src/python/crypto_protocol_dh.py",
-      "size": 4478,
-      "sha256": "1efa2dd261846ea6013b45e44da847868be44f9df120210205734ca4af0d787d"
-    },
-    {
-      "path": "AVBox/pyramid/src/python/runner.py",
-      "size": 1193,
-      "sha256": "c2bda4bfcf932b2ec8bb87f901c1e3af7a5103410d4eab395259e3226fb71b56"
-    },
-    {
-      "path": "AVBox/pyramid/src/python/trigger.py",
-      "size": 1075,
-      "sha256": "63c417564f3df79e5772c459da187e609e98052425bee872cbb5eba553ae247b"
-    },
-    {
       "path": "AVBox/pyramid/src/python/base/htmlParser.py",
       "size": 9815,
       "sha256": "3fe2822c63d95ec67378bc58bcc2324a2373a550066a4090a8b2d839e8b0a876"
@@ -5056,14 +5056,29 @@
       "sha256": "fc4b49ae20b05e376f8dfc35c330850466964010ace858f280bf3f699bb19f92"
     },
     {
-      "path": "AVBox/pyramid/wheels/jsonpath-0.54-py3-none-any.whl",
-      "size": 5119,
-      "sha256": "555798ed1e051ce3bd7d25a15a62c74bb7a6b4c8c9f45b6d9b4fee95e438b938"
+      "path": "AVBox/pyramid/src/python/crypto_protocol_dh.py",
+      "size": 4478,
+      "sha256": "1efa2dd261846ea6013b45e44da847868be44f9df120210205734ca4af0d787d"
+    },
+    {
+      "path": "AVBox/pyramid/src/python/runner.py",
+      "size": 1193,
+      "sha256": "c2bda4bfcf932b2ec8bb87f901c1e3af7a5103410d4eab395259e3226fb71b56"
+    },
+    {
+      "path": "AVBox/pyramid/src/python/trigger.py",
+      "size": 1075,
+      "sha256": "63c417564f3df79e5772c459da187e609e98052425bee872cbb5eba553ae247b"
     },
     {
       "path": "AVBox/pyramid/wheels/README.md",
       "size": 952,
       "sha256": "d5f8f248fd1613fa0f9fec6ecf9f529efea8f338c8d7d97deaf5452fd562203b"
+    },
+    {
+      "path": "AVBox/pyramid/wheels/jsonpath-0.54-py3-none-any.whl",
+      "size": 5119,
+      "sha256": "555798ed1e051ce3bd7d25a15a62c74bb7a6b4c8c9f45b6d9b4fee95e438b938"
     },
     {
       "path": "AVBox/pyramid/wheels/src/jsonpath.py",
@@ -5106,6 +5121,16 @@
       "sha256": "40f09155187622f9c7eba9f68576926492b7138987881bd7e5919754e4db9079"
     },
     {
+      "path": "AVBox/settings.gradle.kts",
+      "size": 1070,
+      "sha256": "618f144b1db425393612d28581b32e81f3ac93386b4091053963ecc475519575"
+    },
+    {
+      "path": "AVBox/skill/SKILL.md",
+      "size": 18393,
+      "sha256": "c3f3befa17ee1e558f6409d2eeef9be73345b88e653cf33f0ad3883fd380be96"
+    },
+    {
       "path": "AVBox/skill/avbox-code-review-spec.md",
       "size": 20092,
       "sha256": "87cfb8d24eb9ec857120d124280189ba90e91c6edc737c5efd8231c46583b52e"
@@ -5146,11 +5171,6 @@
       "sha256": "0ff8811d97ff54cc9fa965c78d6a70f37e196b3a790a19ebcced4b6fa94d1654"
     },
     {
-      "path": "AVBox/skill/SKILL.md",
-      "size": 18393,
-      "sha256": "c3f3befa17ee1e558f6409d2eeef9be73345b88e653cf33f0ad3883fd380be96"
-    },
-    {
       "path": "AVBox/skill/review/refactor-plan-20260928.md",
       "size": 34277,
       "sha256": "0481168e1317b61cdbf9d575807ba484e67ab0111f5dca72cd4ba0f08fb19361"
@@ -5184,16 +5204,6 @@
       "path": "AVBox/skill/review/refactor-plan-20261025.md",
       "size": 30027,
       "sha256": "6230b19fe32b94d029bd72a46844891704b78f8e13d44cc6fc747d792157252c"
-    },
-    {
-      "path": "AVBox/app/src/main/res/raw/keep.xml",
-      "size": 129,
-      "sha256": "46fcd762da6e71a029a4e6e168b43eeb0c4a40d3013b12ae4077e4ae424e5820"
-    },
-    {
-      "path": "AVBox/app/src/main/java/com/github/avbox/osc/net/LoopbackProxySelector.kt",
-      "size": 5400,
-      "sha256": "c022552049a908569064cc354124f1780d7d8e60b0d8a3df9b8c6affc86231f5"
     }
   ]
 }

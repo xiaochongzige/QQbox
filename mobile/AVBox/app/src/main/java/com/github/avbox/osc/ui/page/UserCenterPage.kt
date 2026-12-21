@@ -125,7 +125,7 @@ fun UserCenterPage(
     var showNotice by remember { mutableStateOf(false) }
     var noticeText by remember { mutableStateOf("") }
     var showDevice by remember { mutableStateOf(false) }
-    var showUnlock by remember { mutableStateOf(false) }
+    var showPermission by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     // 关于弹层用真实版本名；与设置页同源，去掉顶部信息卡后版本信息仍可在「关于」查看。
     val versionName = remember { com.github.avbox.osc.util.DefaultConfig.appVersionName(context) ?: "" }
@@ -322,8 +322,8 @@ fun UserCenterPage(
                         SettingsRow(
                             title = "线路权限",
                             subtitle = permissionSummary(),
-                            iconRes = if (RepoAccess.isUnlocked()) R.drawable.icon_unlock else R.drawable.icon_lock,
-                            onClick = { showUnlock = true },
+                            iconRes = R.drawable.icon_lock,
+                            onClick = { showPermission = true },
                         )
                     }
                 }
@@ -391,9 +391,9 @@ fun UserCenterPage(
             confirmButton = { TextButton(onClick = { showDevice = false }) { Text("关闭") } },
         )
     }
-    // 后台未启用线路权限时，即使有残留状态也不弹框
-    if (showUnlock && RepoAccess.isEnabled()) {
-        UnlockDialog(onDismiss = { showUnlock = false })
+    // 只读规则说明：密码校验发生在「仓库」页点击线路时，个人中心不再提供解锁入口
+    if (showPermission && RepoAccess.isEnabled()) {
+        LinePermissionDialog(onDismiss = { showPermission = false })
     }
     if (showAbout) {
         AboutSheet(versionName = versionName, onDismiss = { showAbout = false })
@@ -459,10 +459,9 @@ private fun permissionSummary(): String {
     if (vip > 0) parts.add("VIP线路 $vip")
     if (restricted > 0) parts.add("指定账号线路 $restricted")
     if (accounts > 0) parts.add("白名单 $accounts")
-    if (RepoAccess.passwordConfigured()) parts.add("密码解锁")
+    if (RepoAccess.passwordConfigured()) parts.add("点击密码校验")
     return when {
         !RepoAccess.isEnabled() -> "后台未配置受限线路，当前全部可见"
-        RepoAccess.isUnlocked() -> "已解锁 · " + parts.joinToString(" · ")
         !UserSession.isLoggedIn() -> "登录后可查看 " + parts.joinToString(" / ")
         else -> parts.joinToString(" · ")
     }
@@ -557,50 +556,28 @@ private fun PointsDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** 线路解锁：输入后台 ui_vipdc_zdzhpass。 */
+/** 线路权限只读说明：四字段语义与「点击线路时校验密码」的现行规则。 */
 @Composable
-private fun UnlockDialog(onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    var input by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf("") }
+private fun LinePermissionDialog(onDismiss: () -> Unit) {
     AVBoxAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("受限线路解锁") },
+        title = { Text("线路权限") },
         text = {
             Column {
                 Text(
-                    "后台「应用管理」配置了 VIP 线路 / 指定账号线路。VIP 线路需会员账号；指定账号线路需账号在白名单内，或输入后台设置的解锁密码。",
+                    "VIP 线路仅会员账号可见；指定账号线路仅后台白名单账号登录时显示，未命中则使用后台其它规则下发的线路。" +
+                        "密码不控制线路显示：点击指定账号线路时，后台配置了密码才弹出输入框，密码为空点击直接应用。",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Spacer(Modifier.height(10.dp))
-                Text(permissionSummary(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(12.dp))
-                OutlinedTextField(
-                    value = input,
-                    onValueChange = { input = it; error = "" },
-                    placeholder = { Text("输入线路解锁密码") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                Text(
+                    permissionSummary(),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = {
-            TextButton(onClick = {
-                if (!RepoAccess.passwordConfigured()) {
-                    // 密码字段未填 -> 该通路未启用，只有白名单账号能看到指定线路
-                    error = "后台未配置解锁密码，仅指定账号可见"
-                } else if (!UserSession.isLoggedIn()) {
-                    error = "请先登录后再解锁"
-                } else if (RepoAccess.unlock(input)) {
-                    Toast.makeText(context, "解锁成功，仓库线路已刷新", Toast.LENGTH_SHORT).show()
-                    onDismiss()
-                } else {
-                    error = "密码不正确"
-                }
-            }) { Text("解锁") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("关闭") } },
     )
 }
 

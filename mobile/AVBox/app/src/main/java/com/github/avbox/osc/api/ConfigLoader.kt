@@ -86,14 +86,20 @@ class ConfigLoader(private val owner: ApiConfig) {
         if (useCache && cache.exists() && isRemoteSource(apiUrl)) {
             try {
                 val json = readConfigFile(cache)
-                if (switchApiCollectionIfNeeded(apiUrl, json)) {
+                // 旧包把 api.php 的 {code:400,msg:request rejected} 当配置存了缓存，
+                // 冷启动直接读它会永远停在「尚未配置订阅接口」，这里丢掉重拉。
+                if (!BackendEncryptedConfig.isVodConfig(json)) {
+                    println("echo-config-cache-invalid drop=$apiUrl")
+                    cache.delete()
+                } else if (switchApiCollectionIfNeeded(apiUrl, json)) {
                     runLoadConfig(false, callback)
                     return
+                } else {
+                    clearApiLinesIfUnmatched(apiUrl)
+                    owner.parseJson(apiUrl, json)
+                    callback.success()
+                    return
                 }
-                clearApiLinesIfUnmatched(apiUrl)
-                owner.parseJson(apiUrl, json)
-                callback.success()
-                return
             } catch (th: Throwable) {
                 AppLog.e("ApiConfig", th)
             }
@@ -144,14 +150,17 @@ class ConfigLoader(private val owner: ApiConfig) {
                 if (cache.exists()) {
                     try {
                         val json = readConfigFile(cache)
-                        if (switchApiCollectionIfNeeded(apiUrl, json)) {
-                            runLoadConfig(false, callback)
+                        if (BackendEncryptedConfig.isVodConfig(json)) {
+                            if (switchApiCollectionIfNeeded(apiUrl, json)) {
+                                runLoadConfig(false, callback)
+                                return
+                            }
+                            clearApiLinesIfUnmatched(apiUrl)
+                            owner.parseJson(apiUrl, json)
+                            callback.success()
                             return
                         }
-                        clearApiLinesIfUnmatched(apiUrl)
-                        owner.parseJson(apiUrl, json)
-                        callback.success()
-                        return
+                        cache.delete()
                     } catch (th: Throwable) {
                         AppLog.e("ApiConfig", th)
                     }
@@ -507,50 +516,104 @@ class ConfigLoader(private val owner: ApiConfig) {
         fun error(error: String?)
     }
 
+    private data class ConfigCandidate(val url: String, val key: String?)
+    private data class FetchOutcome(val body: String?, val error: String?)
+
+    /** 后台主接口（「聚合接口」）就是当前订阅地址时，才允许走备用接口回落。 */
+    private fun isBackendPrimary(apiUrl: String): Boolean {
+        val p = BackConfig.primaryUrl().trim()
+        return p.isNotEmpty() && p == apiUrl
+    }
+
+    /**
+     * 取配置：聚合接口优先，失效时继续访问后台「备用接口【主接口无法访问时调用】」
+     * (app_jsonb -> BackConfig.backupUrl()) 定义的内容。
+     *
+     * 候选链只在点播冷加载(KIND_VOD)且当前订阅就是后台主接口时启用，
+     * 用户手动选的仓库线路不参与回落，避免覆盖用户选择。
+     * 复杂度 O(c)，c 为候选数（最多 2）；瓶颈是每次网络请求各自的超时。
+     */
     private fun fetchConfigAsync(apiUrl: String, requestUrl: String, configKey: String?, kind: String, callback: ConfigFetchCallback) {
         configLoadExecutor.execute(Runnable {
+            val candidates = ArrayList<ConfigCandidate>()
+            candidates.add(ConfigCandidate(requestUrl, configKey))
+            if (kind == KIND_VOD && isBackendPrimary(apiUrl)) {
+                val backup = BackConfig.backupUrl().trim()
+                if (backup.isNotEmpty() && backup != apiUrl && isRemoteSource(backup)) {
+                    val r = try {
+                        ConfigParser.configUrl(backup, Supplier { ApiConfig.localFileBase() })
+                    } catch (t: Throwable) { null }
+                    if (r != null && r.url.isNotEmpty() && r.url != requestUrl) {
+                        candidates.add(ConfigCandidate(r.url, r.key))
+                    }
+                }
+            }
             var result = ""
             var error: String? = ""
-            var response: okhttp3.Response? = null
-            var call: okhttp3.Call? = null
-            try {
-                val request = okhttp3.Request.Builder()
-                        .url(requestUrl)
-                        .build()
-                var client: okhttp3.OkHttpClient? = HttpClients.defaultClient
-                if (client == null) client = com.github.catvod.net.OkHttp.client()
-                val configCall = client.newCall(request)
-                call = configCall
-                activeFetches[kind] = configCall
-                response = configCall.execute()
-                if (!response.isSuccessful) {
-                    error = "HTTP " + response.code
-                } else if (response.body == null) {
-                    error = "empty body"
-                } else {
-                    result = requireNotNull(ApiConfig.FindResult(response.body.string(), configKey)) { "find result failed" }
-                    val packedPy = PySourcePack.packUrl(apiUrl, result)
-                    if (packedPy != null) result = packedPy
-                    if (apiUrl.startsWith("clan")) {
-                        result = ConfigParser.clanContentFix(ConfigParser.clanToAddress(apiUrl, Supplier { ApiConfig.localFileBase() }), result)
-                    }
-                    result = ConfigParser.fixContentPath(apiUrl, result, Supplier { ApiConfig.localFileBase() })
+            for ((idx, cand) in candidates.withIndex()) {
+                val outcome = fetchOnce(apiUrl, cand.url, cand.key, kind)
+                if (outcome.body != null) {
+                    if (idx > 0) println("echo-config-fallback ok: $apiUrl -> ${cand.url}")
+                    result = outcome.body
+                    error = null
+                    break
                 }
-            } catch (th: Throwable) {
-                error = th.message
-                if (TextUtils.isEmpty(error)) error = th.toString()
-            } finally {
-                if (call != null && activeFetches[kind] === call) activeFetches.remove(kind)
-                if (response != null) SpiderLoader.closeQuietly(response.body)
+                error = outcome.error
+                if (candidates.size > 1) println("echo-config-candidate fail[$idx]: ${cand.url} err=${outcome.error}")
             }
             val finalResult = result
             val finalError = error
-            if (TextUtils.isEmpty(finalError)) {
+            if (TextUtils.isEmpty(finalError) && finalResult.isNotEmpty()) {
                 callback.success(finalResult)
             } else {
                 callback.error(finalError)
             }
         })
+    }
+
+    /** 单个候选：优先识别后台加密端点，否则普通 HTTP GET；统一做解密/解包/路径修正。 */
+    private fun fetchOnce(apiUrl: String, requestUrl: String, configKey: String?, kind: String): FetchOutcome {
+        var response: okhttp3.Response? = null
+        var call: okhttp3.Call? = null
+        return try {
+            val act = BackendEncryptedConfig.encryptedAct(requestUrl)
+            val raw: String
+            if (act != null) {
+                // ui_state_jk=y 时 ini 下发 api.php?act=jkjm；普通 GET 只会被 secv2 门禁拒绝
+                println("echo-config-v2 act=$act url=$requestUrl")
+                raw = BackendEncryptedConfig.fetchPlain(act)
+                    ?: return FetchOutcome(null, "v2-encrypted-config-unavailable")
+            } else {
+                val request = okhttp3.Request.Builder().url(requestUrl).build()
+                var client: okhttp3.OkHttpClient? = HttpClients.defaultClient
+                if (client == null) client = com.github.catvod.net.OkHttp.client()
+                if (client == null) return FetchOutcome(null, "no-http-client")
+                val configCall = client.newCall(request)
+                call = configCall
+                activeFetches[kind] = configCall
+                response = configCall.execute()
+                if (!response.isSuccessful) return FetchOutcome(null, "HTTP " + response.code)
+                raw = response.body?.string() ?: return FetchOutcome(null, "empty body")
+            }
+            var body = requireNotNull(ApiConfig.FindResult(raw, configKey)) { "find result failed" }
+            // 门禁错误信封 / 空串不算成功，让候选链继续往后走
+            if (kind == KIND_VOD && !BackendEncryptedConfig.isVodConfig(body)) {
+                return FetchOutcome(null, "invalid config body")
+            }
+            val packedPy = PySourcePack.packUrl(requestUrl, body)
+            if (packedPy != null) body = packedPy
+            if (apiUrl.startsWith("clan")) {
+                body = ConfigParser.clanContentFix(ConfigParser.clanToAddress(apiUrl, Supplier { ApiConfig.localFileBase() }), body)
+            }
+            body = ConfigParser.fixContentPath(requestUrl, body, Supplier { ApiConfig.localFileBase() })
+            FetchOutcome(body, null)
+        } catch (th: Throwable) {
+            val e = th.message?.takeIf { it.isNotEmpty() } ?: th.toString()
+            FetchOutcome(null, e)
+        } finally {
+            if (call != null && activeFetches[kind] === call) activeFetches.remove(kind)
+            if (response != null) SpiderLoader.closeQuietly(response.body)
+        }
     }
 
     private fun readConfigFile(f: File): String {
