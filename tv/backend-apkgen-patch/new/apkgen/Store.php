@@ -172,6 +172,22 @@ class Store
                      'size' => filesize($dst), 'flavor' => self::flavorOf($safe));
     }
 
+    /**
+     * 删除母包：只接受 basename（不接受路径），且必须落在 baseDir 内、扩展名为 .apk。
+     * 这样即使接口被跨目录调用，也无法删除 baseDir 之外的任何文件。
+     */
+    public function deleteBase($name)
+    {
+        $safe = preg_replace('/[^A-Za-z0-9._-]/', '_', basename((string)$name));
+        if ($safe === '' || strtolower(substr($safe, -4)) !== '.apk') {
+            throw new RuntimeException('母包文件名非法');
+        }
+        $path = $this->baseDir() . '/' . $safe;
+        if (!is_file($path)) throw new RuntimeException('母包不存在: ' . $safe);
+        if (!@unlink($path)) throw new RuntimeException('删除失败（检查 data/base 权限）: ' . $safe);
+        return array('name' => $safe, 'deleted' => true);
+    }
+
     /** $flavor 为空返回全部；否则只返回该端母包（Tv|Mobile 分流的关键） */
     public function bases($flavor = '')
     {

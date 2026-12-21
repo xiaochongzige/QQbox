@@ -138,6 +138,7 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 							<label class="apkgen-label">已上传母包</label>
 							<select class="form-control" id="apk-base"><option value="">— 使用最新母包 —</option></select>
 							<div class="apkgen-hint" id="apk-base-hint">尚未上传母包。</div>
+							<button class="btn btn-sm btn-outline-danger mt-2" type="button" id="apk-base-delete">删除选中母版</button>
 						</div>
 						<div class="form-group">
 							<label class="apkgen-label">母包路径模式</label>
@@ -375,6 +376,29 @@ if (!isset($islogin)) header("Location: /"); //非法访问拦截
 				else { alertBox('err',esc(res.msg)); notify(false,'上传失败'); }
 			},
 			error:function(){ btn.prop('disabled',false).text('上传母包'); alertBox('err','上传请求失败（检查文件大小限制）'); }
+		});
+	});
+
+	// 删除选中母版：默认最新一份受保护（keep），避免误删当前在用母包
+	$('#apk-base-delete').on('click',function(){
+		var name=$('#apk-base').val();
+		if(!name){ alertBox('err','请先在下拉框选中要删除的母版'); return; }
+		var mine=(META&&META.bases||[]).filter(function(b){return (b.flavor||'mobile')===FLAVOR;});
+		var latest=mine.length?mine[0].name:'';
+		if(name===latest && !confirm('这是当前最新母版，删除后该端将没有可用母包。确定删除？')) return;
+		if(name!==latest && !confirm('确定删除母版 '+name+' ？此操作不可恢复。')) return;
+		var btn=$(this); btn.prop('disabled',true).text('删除中…');
+		var post={name:name};
+		// 只有删非最新版时才传 keep 保护最新；删最新版时上面已单独 confirm。
+		if(name!==latest && latest) post['keep[]']=latest;
+		$.ajax({url:API+'base_delete',type:'POST',dataType:'json',
+			data:post,
+			success:function(res){
+				btn.prop('disabled',false).text('删除选中母版');
+				if(res.code===200){ alertBox('ok','已删除母版：'+esc(res.msg.name)); notify(true,'母版已删除'); loadMeta(true); }
+				else { alertBox('err',esc(res.msg)); notify(false,'删除失败'); }
+			},
+			error:function(){ btn.prop('disabled',false).text('删除选中母版'); alertBox('err','删除请求失败'); }
 		});
 	});
 

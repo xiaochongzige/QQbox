@@ -13,6 +13,7 @@
 *   app_apkgen_meta      从应用表取默认 appid/appkey/endpoint
 *   app_apkgen_download  下载成品（直接输出二进制）
 *   app_apkgen_delete    删除成品文件与记录
+*   app_apkgen_base_delete 删除母版 APK（清理老旧母包，保留最新版）
 */
 if (!isset($islogin)) header("Location: /"); //非法访问
 
@@ -248,6 +249,22 @@ if ($act == 'delete') {
     if (!empty($r['out_path']) && is_file($r['out_path'])) @unlink($r['out_path']);
     $st->finish($id, array('status' => 'deleted', 'out_path' => ''));
     json(200, '已删除');
+}
+
+/* ---------------------------------------------------------------- 删除母版 */
+if ($act == 'base_delete') {
+    $name = isset($_POST['name']) ? $_POST['name'] : '';
+    $keep = isset($_POST['keep']) ? (array)$_POST['keep'] : array();
+    // 双保险：调用方可传 keep 白名单，命中即拒绝删除（防止误删最新版）。
+    foreach ($keep as $k) {
+        if ($name === $k) json(201, '拒绝删除保留母版: ' . $k);
+    }
+    try {
+        $r = apkgen_obj()->store()->deleteBase($name);
+        json(200, $r);
+    } catch (Exception $e) {
+        json(201, $e->getMessage());
+    }
 }
 
 json(201, '未知操作: ' . $act);
