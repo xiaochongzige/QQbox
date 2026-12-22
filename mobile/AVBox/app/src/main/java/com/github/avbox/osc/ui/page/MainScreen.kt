@@ -73,7 +73,9 @@ import com.github.avbox.osc.ui.components.LocalSheetDismissThen
 import com.github.avbox.osc.ui.components.LocalSheetHost
 import com.github.avbox.osc.ui.components.SheetHost
 import com.github.avbox.osc.ui.components.SheetHostState
+import com.github.avbox.osc.ui.GlobalBackdrop
 import com.github.avbox.osc.ui.currentWindowWidthClass
+import com.github.avbox.osc.ui.hasGlobalBackdrop
 import com.github.avbox.osc.ui.navbar.FloatingNavBar
 import com.github.avbox.osc.ui.navbar.GlassTabItem
 import com.github.avbox.osc.ui.navbar.NavAxis
@@ -100,6 +102,8 @@ fun MainScreen() {
     LaunchedEffect(Unit) { AppBootstrap.start() }
     val boot by AppBootstrap.state.collectAsState()
     Box(modifier = Modifier.fillMaxSize()) {
+        // 后台 ui_startad_bj 全局背景图；空值时内部直接 return，保留 app 自带背景
+        GlobalBackdrop()
         MainContent()
         if (boot is AppBootstrap.Boot.Error) {
             BootErrorDialog((boot as AppBootstrap.Boot.Error).msg)
@@ -244,7 +248,8 @@ private fun MainContent() {
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Scaffold(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                containerColor = if (hasGlobalBackdrop()) Color.Transparent
+                                  else MaterialTheme.colorScheme.surfaceContainer,
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 bottomBar = {
                     if (surfaceNavVisible && !railMode) {

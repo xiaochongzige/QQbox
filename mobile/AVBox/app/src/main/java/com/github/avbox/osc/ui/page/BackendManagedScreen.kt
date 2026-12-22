@@ -234,6 +234,7 @@ private fun backendFieldGroups(): List<Pair<String, List<Pair<String, String>>>>
     "应用身份 / 运营" to listOf(
         "应用名称" to show(BackConfig.appName()),
         "AppKey" to mask(BackConfig.appkey()),
+        "APPID/APPKEY 校验" to show(com.github.avbox.osc.api.IdentityGuard.stateText()),
         "应用版本(TV)" to show(BackConfig.versionTv()),
         "应用版本(手机)" to show(BackConfig.versionMobile()),
         "运营模式" to if (BackConfig.modePaid()) "收费" else "免费",
@@ -262,7 +263,7 @@ private fun backendFieldGroups(): List<Pair<String, List<Pair<String, String>>>>
         "手机更新内容" to show(BackConfig.updateNoteMobile()),
     ),
     "客服 / 公告 / 关于" to listOf(
-        "公告显示方式" to if (BackConfig.noticeMode() == 1) "多条垂直轮播" else "单条",
+        "公告显示方式" to if (BackConfig.noticeMode() == 1) "多条垂直轮播" else "原始跑马灯",
         "客服(TV)" to show(BackConfig.kefuTv()),
         "客服(手机)" to show(BackConfig.kefuMobile()),
         "官方群" to show(BackConfig.groupMobile()),

@@ -179,7 +179,8 @@ fun HomePage(
         targetValue = backdropSeed
             ?.takeIf { homeLayout == HomeSettings.HomeLayout.Horizontal }
             ?.let { Color(HomeBackdrop.surfaceOf(it, darkTheme)) }
-            ?: MaterialTheme.colorScheme.surfaceContainer,
+            ?: if (com.github.avbox.osc.ui.hasGlobalBackdrop()) Color.Transparent
+               else MaterialTheme.colorScheme.surfaceContainer,
         animationSpec = tween(200),
         label = "homeBackdrop",
     )

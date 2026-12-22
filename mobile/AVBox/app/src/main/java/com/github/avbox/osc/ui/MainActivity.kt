@@ -49,7 +49,10 @@ class MainActivity : BaseActivity() {
             AVBoxTheme {
                 // 前后端加密握手门禁：未通过不渲染主界面，提示「服务器连接失败」
                 SecureGate {
-                    MainScreen()
+                    // 后台 ui_startad_mobile / ui_startad_time：握手通过后先展示启动广告
+                    StartAdGate {
+                        MainScreen()
+                    }
                 }
             }
         }

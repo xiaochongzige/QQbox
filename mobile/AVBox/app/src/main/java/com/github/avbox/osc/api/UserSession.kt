@@ -174,6 +174,8 @@ object UserSession {
      */
     @JvmStatic
     fun login(context: Context, account: String, password: String): String? {
+        // 每次登录连接服务器前重拉 ini 复核 APPID/APPKEY，防止后台改过身份后本地缓存仍放行
+        if (!IdentityGuard.requireFreshLogin()) return "应用身份校验失败，无法连接服务器"
         val r = BackendUser.login(account, password, deviceCode(context))
             ?: return "无法连接服务器"
         if (!r.ok) return r.msgText.ifEmpty { "登录失败（${r.code}）" }

@@ -135,6 +135,8 @@ fun PlayerOverlay(
         state.subtitleSearchSheet?.let { sheet ->
             SubtitleSearchSheet(sheet) { state.dismissSubtitleSearchSheet() }
         }
+        // 后台「非会员免费试看时间 / 提示自动关闭时间 / 试看结束跳转界面」
+        TrialWatchGate(state, actions)
     }
 
     LaunchedEffect(state.seekHintVisible, state.seekHintText) {

@@ -174,6 +174,19 @@ object SecureLinkV2 {
 
     private fun resetSession() {
         sid = ""; exp = 0L; activeEndpoint = ""
+        // 新会话必须重新过一次 APPID/APPKEY 校验，不允许沿用上一次的通过态
+        IdentityGuard.reset()
+    }
+
+    /** 除 act=ini（校验数据源本身）外，所有业务通道都要求身份已验证。 */
+    private fun gateBusinessAct(act: String): Boolean {
+        if (act == "ini") return true
+        if (!IdentityGuard.verified()) {
+            AppLog.e("$TAG blocked act=$act reason=${IdentityGuard.reason()}")
+            println("echo-identity-gate: blocked act=$act reason=${IdentityGuard.reason()}")
+            return false
+        }
+        return true
     }
 
     // ------------------------------------------------------------ 业务请求
@@ -185,6 +198,7 @@ object SecureLinkV2 {
     @JvmStatic
     fun callRawV2(act: String, params: Map<String, String> = emptyMap()): String? {
         if (!sessionValid()) return null
+        if (!gateBusinessAct(act)) return null
         val cli = client() ?: return null
         val key = SecureConfig.masterEff()
         val n = nonceHex()
@@ -227,6 +241,7 @@ object SecureLinkV2 {
     @JvmStatic
     fun callV2(act: String, params: Map<String, String> = emptyMap()): JsonObject? {
         if (!sessionValid()) return null
+        if (!gateBusinessAct(act)) return null
         val cli = client() ?: return null
         val key = SecureConfig.masterEff()
         val n = nonceHex()

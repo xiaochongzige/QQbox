@@ -227,6 +227,10 @@ object AdminConfigClient {
             else -> return false
         }
 
+        // 身份门禁：APPID / APPKEY 必须和后台「应用管理-编辑」一致，才允许落配置。
+        // 不一致时既不写整包缓存也不写订阅地址，后续功能读不到后台数据。
+        if (!IdentityGuard.verifyIni(msg)) return false
+
         // 整包缓存：BackConfig 的所有 getter 从这里读，70 字段全覆盖
         KV.put(KEY_INI_MSG, gson.toJson(msg))
         applyIniPayload(msg)
@@ -287,6 +291,7 @@ object AdminConfigClient {
 
     @JvmStatic
     fun login(user: String, pwd: String): String? {
+        if (!IdentityGuard.requireFreshLogin()) return null
         val r = callAct("user_logon", mapOf("user" to user, "pwd" to pwd, "reg_in" to "AVBox"))
             ?: return null
         if (r.get("code")?.asInt != 200) return null

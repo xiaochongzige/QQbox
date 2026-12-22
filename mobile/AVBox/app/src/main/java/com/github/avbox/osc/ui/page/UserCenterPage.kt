@@ -4,7 +4,9 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +39,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -69,6 +72,7 @@ import com.github.avbox.osc.ui.components.SettingsRow
 import com.github.avbox.osc.ui.components.TopBarActionBox
 import com.google.gson.JsonArray
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -126,7 +130,8 @@ fun UserCenterPage(
     var showPoints by remember { mutableStateOf(false) }
     var showProfile by remember { mutableStateOf(false) }
     var showNotice by remember { mutableStateOf(false) }
-    var noticeText by remember { mutableStateOf("") }
+    // isNoticeShow=1 时按条垂直轮播，其他值为原始跑马灯，故保留列表而非拼接文本
+    var noticeItems by remember { mutableStateOf(emptyList<String>()) }
     var showDevice by remember { mutableStateOf(false) }
     var showPermission by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
@@ -171,22 +176,16 @@ fun UserCenterPage(
                 "消息公告",
                 onClick = {
                     scope.launch {
-                        noticeText = withContext(Dispatchers.IO) {
+                        noticeItems = withContext(Dispatchers.IO) {
                             val r = BackendUser.notice()
-                            if (r == null) "无法连接服务器"
-                            else if (!r.ok) r.msgText.ifEmpty { "暂无公告（${r.code}）" }
-                            else {
-                                val a: JsonArray? = r.arr()
-                                if (a != null && a.size() > 0) {
-                                    a.joinToString("\n") { e ->
-                                        if (e.isJsonObject) {
-                                            val o = e.asJsonObject
-                                            listOf("title", "name", "msg", "content", "text")
-                                                .firstNotNullOfOrNull { k -> jsonStr(o, k) }
-                                                ?: e.toString()
-                                        } else runCatching { e.asString }.getOrDefault(e.toString())
-                                    }
-                                } else r.msgText.ifEmpty { "暂无公告" }
+                            val fromApi = if (r != null && r.ok) noticeLines(r.arr()) else emptyList()
+                            // 后台 ini 内联的 notice[] 作为离线/空响应回退
+                            val fromIni = noticeLines(BackConfig.noticeList())
+                            when {
+                                fromApi.isNotEmpty() -> fromApi
+                                fromIni.isNotEmpty() -> fromIni
+                                r == null -> listOf("无法连接服务器")
+                                else -> listOf(r.msgText.ifEmpty { "暂无公告（${r.code}）" })
                             }
                         }
                         showNotice = true
@@ -390,12 +389,7 @@ fun UserCenterPage(
         )
     }
     if (showNotice) {
-        AVBoxAlertDialog(
-            onDismissRequest = { showNotice = false },
-            title = { Text("消息公告") },
-            text = { Text(noticeText) },
-            confirmButton = { TextButton(onClick = { showNotice = false }) { Text("知道了") } },
-        )
+        NoticeDisplayDialog(items = noticeItems, onDismiss = { showNotice = false })
     }
     if (showDevice) {
         AVBoxAlertDialog(
@@ -596,6 +590,69 @@ private fun LinePermissionDialog(onDismiss: () -> Unit) {
 }
 
 /** 安全读取 JSON 字符串字段：非 primitive / JsonNull 一律返回 null，避免 asString 抛异常。 */
+/** 把后台 notice[]（act=notice 或 ini 内联）统一抽成文本列表，供轮播 / 跑马灯消费。 */
+private fun noticeLines(arr: JsonArray?): List<String> {
+    if (arr == null || arr.size() == 0) return emptyList()
+    return arr.mapNotNull { e ->
+        val s = if (e.isJsonObject) {
+            val o = e.asJsonObject
+            listOf("title", "name", "msg", "content", "text")
+                .firstNotNullOfOrNull { k -> jsonStr(o, k) }
+                ?: e.toString()
+        } else {
+            runCatching { e.asString }.getOrNull() ?: e.toString()
+        }
+        s.trim().takeIf { it.isNotEmpty() }
+    }
+}
+
+/**
+ * 后台「最新公告显示方式」isNoticeShow：
+ *   1        -> 多条消息垂直轮播（按 ui_startad_hdptime 轮播间隔切换，显示 当前/总数）
+ *   其他数字 -> 原始跑马灯（单行水平滚动）
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun NoticeDisplayDialog(items: List<String>, onDismiss: () -> Unit) {
+    val mode = BackConfig.noticeMode()
+    val interval = BackConfig.slideInterval().coerceIn(1, 60)
+    var idx by remember { mutableIntStateOf(0) }
+    if (mode == 1 && items.size > 1) {
+        LaunchedEffect(items, interval) {
+            while (true) {
+                delay(interval * 1000L)
+                idx = (idx + 1) % items.size
+            }
+        }
+    }
+    AVBoxAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("消息公告") },
+        text = {
+            if (mode == 1) {
+                Column {
+                    Text(items.getOrElse(idx) { "" })
+                    if (items.size > 1) {
+                        Text(
+                            "${idx + 1} / ${items.size}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    items.joinToString("   ·   "),
+                    maxLines = 1,
+                    modifier = Modifier.basicMarquee(),
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("知道了") } },
+    )
+}
+
 private fun jsonStr(o: com.google.gson.JsonObject, key: String): String? {
     if (!o.has(key)) return null
     val e = o.get(key) ?: return null
