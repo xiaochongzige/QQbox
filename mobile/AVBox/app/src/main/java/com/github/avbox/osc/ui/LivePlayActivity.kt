@@ -754,6 +754,10 @@ class LivePlayActivity : BaseActivity() {
         ),
         player = LivePlayerActions(
             videoView = { kernelView },
+            onExitLive = {
+                exitingLivePlay = true
+                finish()
+            },
             onExitFullscreen = { applyFullscreen(false) },
             onEpgSheetOpen = { vm.showEpgSheet() },
             onSettingsSheetOpen = { openSettingsSheet() },

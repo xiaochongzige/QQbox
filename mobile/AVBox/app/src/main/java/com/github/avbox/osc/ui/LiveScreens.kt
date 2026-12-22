@@ -82,6 +82,8 @@ import com.github.avbox.osc.ui.components.SettingsCardPosition
 import com.github.avbox.osc.ui.components.SettingsGroup
 import com.github.avbox.osc.ui.components.SettingsOptionRow
 import com.github.avbox.osc.ui.components.SettingsSwitchRow
+import com.github.avbox.osc.ui.player.PlayerCornerLogo
+import com.github.avbox.osc.ui.player.bannerAlignment
 import com.github.avbox.osc.ui.theme.cardContainer
 import java.util.ArrayList
 import java.util.Date
@@ -137,6 +139,8 @@ internal fun LiveScreen(state: LivePlayUiState, actions: LivePlayActions) {
                 onDismiss = actions.page.onPasswordDismiss,
             )
         }
+        // 后台「非会员免费试看时间」在直播侧同样生效（叠加在最上层，盖住弹层）
+        LiveTrialWatchGate(state = state, actions = actions)
     }
 }
 
@@ -219,6 +223,8 @@ private fun LiveReadyContent(state: LivePlayUiState, actions: LivePlayActions) {
 @Composable
 private fun PlayerArea(state: LivePlayUiState, actions: LivePlayActions, modifier: Modifier) {
     val videoView = actions.player.videoView()
+    val configuration = LocalConfiguration.current
+    val alignment = bannerAlignment(configuration.screenWidthDp > configuration.screenHeightDp)
     Box(modifier = modifier.background(Color.Black)) {
         if (videoView != null) {
             AndroidView(
@@ -296,6 +302,18 @@ private fun PlayerArea(state: LivePlayUiState, actions: LivePlayActions, modifie
             }
             PlayerCornerButtons(actions.player, Modifier.align(Alignment.TopEnd))
         }
+        // 后台 ui_app_banner：常驻播放区域，放在最后绘制，避免被全尺寸 AndroidView 盖住；
+        // 不随 overlay/顶栏显隐变化；空地址不组合、不发请求。
+        PlayerCornerLogo(
+            modifier = Modifier
+                .align(alignment)
+                // 右上角下移避开 EPG/设置角标；左上角下移避开分辨率提示
+                .padding(
+                    start = 12.dp, end = 12.dp, bottom = 12.dp,
+                    top = if (alignment == Alignment.TopEnd || alignment == Alignment.TopStart)
+                        52.dp else 12.dp,
+                ),
+        )
     }
 }
 

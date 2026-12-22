@@ -1,18 +1,5 @@
 package com.github.avbox.osc.ui.player
 
-import android.content.Intent
-import android.net.Uri
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -21,13 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.github.avbox.osc.api.BackConfig
 import com.github.avbox.osc.api.UserSession
 import com.github.avbox.osc.player.core.PlayState
@@ -85,65 +66,20 @@ fun TrialWatchGate(state: PlayerUiState, actions: PlayerActions) {
             tipLeft--
         }
         tipVisible = false
-        finishTrial(context, actions)
+        trialWatchFinish(context) { actions.onBackClicked() }
     }
 
     if (tipVisible) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.82f), RoundedCornerShape(16.dp))
-                    .padding(horizontal = 28.dp, vertical = 22.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text("试看已结束", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(
-                    "开通会员后可继续观看",
-                    color = Color.White.copy(alpha = 0.82f),
-                    fontSize = 14.sp,
-                )
-                Text(
-                    "${tipLeft}s 后自动关闭",
-                    color = Color.White.copy(alpha = 0.6f),
-                    fontSize = 12.sp,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = {
-                        tipVisible = false
-                        finishTrial(context, actions)
-                    }) {
-                        Text(if (BackConfig.jumpPayOnEnd()) "立即开通" else "返回详情")
-                    }
-                    if (BackConfig.jumpPayOnEnd()) {
-                        Button(onClick = {
-                            tipVisible = false
-                            runCatching { actions.onBackClicked() }
-                        }) { Text("返回") }
-                    }
-                }
-            }
-        }
+        TrialWatchNotice(
+            leftSeconds = tipLeft,
+            onBack = {
+                tipVisible = false
+                runCatching { actions.onBackClicked() }
+            },
+            onFinish = {
+                tipVisible = false
+                trialWatchFinish(context) { actions.onBackClicked() }
+            },
+        )
     }
-}
-
-/** 提示关闭后的去向：isToPay=true 打开发卡/支付地址，false 返回详情页。 */
-private fun finishTrial(context: android.content.Context, actions: PlayerActions) {
-    if (!BackConfig.jumpPayOnEnd()) {
-        runCatching { actions.onBackClicked() }
-        return
-    }
-    val url = BackConfig.kamiUrl().trim().ifEmpty { BackConfig.activityUrl().trim() }
-    if (url.isEmpty()) {
-        runCatching { actions.onBackClicked() }
-        return
-    }
-    val ok = runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    }.isSuccess
-    println("echo-trial-watch: jumpPay=$ok")
-    if (!ok) runCatching { actions.onBackClicked() }
 }

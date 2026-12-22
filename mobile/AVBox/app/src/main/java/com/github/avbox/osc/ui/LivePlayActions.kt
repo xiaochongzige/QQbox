@@ -10,6 +10,8 @@ internal class LivePageActions(
 
 internal class LivePlayerActions(
     val videoView: () -> PlayerKernelView?,
+    /** 试看结束且 isToPay=false 时退出直播页（与 onBackPressed 的退出路径一致）。 */
+    val onExitLive: () -> Unit,
     val onExitFullscreen: () -> Unit,
     val onEpgSheetOpen: () -> Unit,
     val onSettingsSheetOpen: () -> Unit,

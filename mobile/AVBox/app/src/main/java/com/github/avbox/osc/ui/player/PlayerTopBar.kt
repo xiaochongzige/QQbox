@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
@@ -41,9 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import com.github.avbox.osc.R
-import com.github.avbox.osc.api.BackConfig
 import com.github.avbox.osc.player.state.PlayerActions
 import com.github.avbox.osc.player.state.PlayerUiState
 
@@ -254,19 +250,6 @@ fun PlayerTopBar(state: PlayerUiState, actions: PlayerActions) {
                 }
                 if (rightVisible) {
                     Column(horizontalAlignment = Alignment.End) {
-                        // 后台「播放界面右上角logo地址」ui_app_banner
-                        val banner = BackConfig.appBanner().trim()
-                        if (banner.isNotEmpty()) {
-                            AsyncImage(
-                                model = banner,
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .height(28.dp)
-                                    .widthIn(max = 110.dp)
-                                    .padding(bottom = 2.dp),
-                            )
-                        }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier.heightIn(min = TopBarSysInfoMinHeight),

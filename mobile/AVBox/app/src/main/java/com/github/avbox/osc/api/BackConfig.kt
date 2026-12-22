@@ -99,7 +99,9 @@ object BackConfig {
     @JvmStatic fun slideInterval(): Int = int("ui_startad_hdptime", 5)
     @JvmStatic fun slideEnabled(): Boolean = int("ad_slide", 1) != 0
     @JvmStatic fun slideVolume(): Float = float("ad_slide_soundkg", 0.5f)
-    @JvmStatic fun appBanner(): String = str("ui_app_banner")            // 播放页右上角 logo
+    @JvmStatic fun appBanner(): String = str("ui_app_banner")            // 播放页 logo 地址
+    /** 播放页 logo 位置：格式「竖屏位置|横屏位置」，见 PlayerCornerLogo.bannerAlignment()。 */
+    @JvmStatic fun bannerPos(): String = str("ui_app_banner_pos")
     @JvmStatic fun appLogo(): String = str("ui_logo")                     // 关于页右上角图片
     @JvmStatic fun payBackg(): String = str("ui_paybackg")                // 解析前背景
 

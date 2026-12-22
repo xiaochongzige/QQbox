@@ -1,8 +1,8 @@
 {
   "source_zip": "AVBox_1.3.0-secv2_source.zip",
   "zip_sha256": "7903937d7c60a0bffde5dbe58e1e0054c345fd078171b73885b9caee9b3cc02b",
-  "entries": 1043,
-  "text": 1014,
+  "entries": 1046,
+  "text": 1017,
   "binary": 29,
   "files": [
     {
@@ -372,8 +372,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/BackConfig.kt",
-      "size": 10502,
-      "sha256": "f0807d4ba2208ab57d4b3c615cdd29235f8d0a38ef3ffccf0d133daffc16cb33"
+      "size": 10683,
+      "sha256": "ecffa43e3dc34253ddc3744861c33e12fd25927a0666f1f00d17fb8501ec39ec"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/api/BackendEncryptedConfig.kt",
@@ -1882,13 +1882,13 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LivePlayActions.kt",
-      "size": 1106,
-      "sha256": "fc99c61136f31bef497e666e4fdec87c0e645dc10892a7e7c65434c6ebd32ee0"
+      "size": 1246,
+      "sha256": "f81cd9d37117655663b9ceb64102597757de9dc3b3a123f4ce83a9b7fd16b729"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LivePlayActivity.kt",
-      "size": 29719,
-      "sha256": "43d968735148cc017abbaea33689d85f6cbb379006f4fe990614f3779f9a098d"
+      "size": 29825,
+      "sha256": "eab98e20960caa75fb3f1f7edd440ead9a90c9a3eda7515673dd22d1b02540ab"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LivePlayViewModel.kt",
@@ -1902,8 +1902,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LiveScreens.kt",
-      "size": 29453,
-      "sha256": "f51b416d6bd27edbf58574c3170c3791f20b9020f9f31086410f8280a95d8651"
+      "size": 30531,
+      "sha256": "e21fe5387e27dda66ce6dd0853ebea7aa7d01973dfe4742486d2d9fa4f60c9af"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LiveSettingsRules.kt",
@@ -2417,8 +2417,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/PlayerOverlay.kt",
-      "size": 12044,
-      "sha256": "a99a32e73851e4d6196a852c6ec645d0cc3d8308af525887d6e6b94eab8819e7"
+      "size": 12508,
+      "sha256": "397bc23f4d320346cb512432711cd50fe2860007a989dbaffce39e6c06574e99"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/PlayerParamsSheet.kt",
@@ -2452,8 +2452,8 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/PlayerTopBar.kt",
-      "size": 12911,
-      "sha256": "892512ab5f0d96adaf8b4b4abf647b920bb7e4b4b3134961637842446ccdafa8"
+      "size": 12046,
+      "sha256": "6b7f9bea2faca15074a359f3c0230af7f5b59f059c7775be9e92d092aadfecb4"
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/SubtitleSheets.kt",
@@ -5217,8 +5217,23 @@
     },
     {
       "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/TrialWatchGate.kt",
-      "size": 6287,
-      "sha256": "382ae93a18940c467b7b209bf512e5ae950c39dc133987b10165e6b41311ac56"
+      "size": 3494,
+      "sha256": "51bd8053510840e16ae571b14a29ee966ec542770c7b177c2893775454adb817"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/LiveTrialWatchGate.kt",
+      "size": 3783,
+      "sha256": "1a2751f4c49c9af7190af7e7c4d4ee78aad82971632936109660f5607791bff1"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/PlayerCornerLogo.kt",
+      "size": 2036,
+      "sha256": "b6379a2a37a1b6a45e78a77b7961a2b60fcf638f3de8b58e5678598a844690d2"
+    },
+    {
+      "path": "AVBox/app/src/main/java/com/github/avbox/osc/ui/player/TrialWatchNotice.kt",
+      "size": 3175,
+      "sha256": "54be108f2496a077389e04e3a41ace3585dab02c122cb0e04003c8b0757c39d5"
     }
   ]
 }

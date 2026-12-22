@@ -137,6 +137,14 @@ fun PlayerOverlay(
         }
         // 后台「非会员免费试看时间 / 提示自动关闭时间 / 试看结束跳转界面」
         TrialWatchGate(state, actions)
+        // 后台「播放界面右上角logo地址」：常驻播放页，不受顶栏控制层显隐影响；
+        // 位置由 ui_app_banner_pos 按横竖屏决定，没填地址时 PlayerCornerLogo 直接不组合。
+        PlayerCornerLogo(
+            modifier = Modifier
+                .align(bannerAlignment(LocalConfiguration.current.orientation ==
+                    Configuration.ORIENTATION_LANDSCAPE))
+                .padding(12.dp),
+        )
     }
 
     LaunchedEffect(state.seekHintVisible, state.seekHintText) {
