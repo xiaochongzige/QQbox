@@ -46,6 +46,7 @@ $ini_data = [ //基本配置
 	'mode' => $app_res['mode'],
 	'ui_state' => $app_res['ui_state'],
 	'ui_app_banner' => $app_res['ui_app_banner'],
+	'ui_app_banner_pos' => isset($app_res['ui_app_banner_pos']) ? $app_res['ui_app_banner_pos'] : '',
 	'ui_state_live' => $app_res['ui_state_live'],
 	'ui_state_jkjxkg' => $app_res['ui_state_jkjxkg'],
 	'ui_state_livevip' => $app_res['ui_state_livevip'],
