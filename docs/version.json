@@ -1,0 +1,8 @@
+{
+  "version": "1.3.0-secv2",
+  "tag": "v1.3.0-changelog",
+  "updated_at": "2026-12-22T09:10:00Z",
+  "changelog_url": "https://github.com/xiaochongzige/QQbox/releases/tag/v1.3.0-changelog",
+  "download_url": "https://github.com/xiaochongzige/QQbox/releases",
+  "notes": "2026-12-22 七项功能优化：签到/登录提示归一、公告中心与未读角标、首页公告只滚动一次、直播设置四项开关、我的菜单整理、检查更新、删除顶部设置按钮。出新版时把 version 调高并填 APK 直链到 download_url。"
+}
