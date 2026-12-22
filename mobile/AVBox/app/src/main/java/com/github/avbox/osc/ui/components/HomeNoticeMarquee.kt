@@ -53,6 +53,8 @@ fun HomeNoticeMarquee(
 ) {
     val marquee by NoticeCenter.marquee.collectAsState()
     val text = marquee.text
+    // basicMarquee 只在内容宽度超过容器时才滚动，短公告必须拼接重复段落制造溢出
+    val scrollText = remember(text) { scrollingText(text) }
     // 后台秒数在 ini 落盘后固定；每次 signature 变化重读一次，支持后台改值后重新展示
     val seconds = remember(marquee.signature) { BackConfig.noticeMarqueeSeconds() }
     // 可见性是进程级全局状态，启动广告背后的隐藏组合重建不会把窗口提前关掉
@@ -86,7 +88,7 @@ fun HomeNoticeMarquee(
             )
             key(marquee.signature) {
                 Text(
-                    text = text,
+                    text = scrollText,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -96,10 +98,23 @@ fun HomeNoticeMarquee(
                         .padding(start = 6.dp)
                         .weight(1f)
                         .clip(RoundedCornerShape(4.dp))
-                        // Immediately 模式即使短文本也持续循环滚动，直到公告条自动关闭
+                        // Immediately 模式立即起播，Int.MAX_VALUE 持续循环；
+                        // 文案已由 scrollingText() 加长，保证内容宽度超过容器
                         .basicMarquee(iterations = Int.MAX_VALUE),
                 )
             }
         }
     }
+}
+
+/**
+ * basicMarquee 的内容宽度不超过容器时不会滚动。后台公告常常只有十几个字，
+ * 这里重复拼接成一行长文本（短公告 6 遍、长公告 2 遍）并留全角分隔符，
+ * 保证任意屏宽下都能看到持续的水平滚动。
+ */
+private fun scrollingText(text: String): String {
+    if (text.isEmpty()) return text
+    val sep = "　｜　"
+    val repeats = if (text.length >= 60) 2 else 6
+    return List(repeats) { text }.joinToString(sep) + sep
 }
