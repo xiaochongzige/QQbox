@@ -48,6 +48,15 @@ object NoticeCenter {
     @Volatile
     private var marqueeWindowOwner = ""
 
+    /** 公告条关闭的绝对时刻（epoch ms）；0 = 常驻不关闭。全局持有，组合重建不重置。 */
+    @Volatile
+    private var marqueeDeadline = 0L
+
+    private val _marqueeVisible = MutableStateFlow(false)
+    val marqueeVisible: StateFlow<Boolean> = _marqueeVisible.asStateFlow()
+
+    @JvmStatic fun marqueeDeadline(): Long = marqueeDeadline
+
     /** 后台 notice[] / ini 内联 notice[] 统一抽成「公告正文」列表。 */
     @JvmStatic
     fun lines(arr: JsonArray?): List<String> {
@@ -140,18 +149,27 @@ object NoticeCenter {
     }
 
     /**
-     * 领取一次「公告条展示窗口」：同一进程、同一公告集只允许一次。
-     * 冷启动（进程重建）会重新领取成功，所以每次开应用都能看到跑马灯并在
-     * BackConfig.noticeMarqueeSeconds() 秒后自动关闭；切 tab / 旋转 / 重组合不会重复。
-     * 新公告或新登录改变 signature，会立刻重新领取，展示最新公告。
+     * 打开「公告条展示窗口」：由 sync() 调用，状态放在进程级而不是组合里。
+     * 同一进程、同一公告集只开一次；冷启动（进程重建）会重新开，
+     * 新公告或新登录改变 signature 会立刻重开并展示最新公告。
+     * 关闭时间用绝对时刻记，启动广告 / 隐藏组合重组合不会提前把窗口关掉。
      */
     @JvmStatic
     @Synchronized
-    fun claimMarqueeWindow(signature: String): Boolean {
-        if (signature.isEmpty()) return false
-        if (marqueeWindowOwner == signature) return false
+    fun openMarqueeWindow(signature: String, seconds: Int) {
+        if (signature.isEmpty()) return
+        if (marqueeWindowOwner == signature && marqueeDeadline != 0L) return
         marqueeWindowOwner = signature
-        return true
+        marqueeDeadline = if (seconds > 0) System.currentTimeMillis() + seconds * 1000L else 0L
+        _marqueeVisible.value = true
+    }
+
+    /** 到时关闭公告条；只改全局可见状态，不影响 marquee 数据本身。 */
+    @JvmStatic
+    @Synchronized
+    fun closeMarqueeWindow() {
+        if (!_marqueeVisible.value) return
+        _marqueeVisible.value = false
     }
 
     /** 拉公告、刷新未读与首页跑马灯数据。必须在 IO 线程调用。 */
@@ -178,12 +196,16 @@ object NoticeCenter {
         val read = readIds()
         _items.value = list
         _unread.value = list.count { idOf(it) !in read }
+        val signature = idOf(sessionFingerprint() + "|" + sig)
         _marquee.value = Marquee(
             // 跑马灯把全部公告串成一行循环滚动（notice.php 按 id desc，最新在前），
             // 分隔符留足空白，短公告也能看出滚动效果
             text = list.joinToString("　｜　"),
-            signature = idOf(sessionFingerprint() + "|" + sig),
+            signature = signature,
         )
+        // 窗口由 sync() 统一开，不在 Composable 里领取：启动广告背后的隐藏组合
+        // 会先消费一次播放权，导致首页真正可见时公告条已经关掉。
+        openMarqueeWindow(signature, BackConfig.noticeMarqueeSeconds())
         return list
     }
 

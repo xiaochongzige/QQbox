@@ -20,9 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -41,8 +39,9 @@ import kotlinx.coroutines.delay
  *
  * - 时长来自后台「最新公告显示方式」下方的 ui_app_notice_marquee_time（秒，默认 10），
  *   由 BackConfig.noticeMarqueeSeconds() 归一；0 表示常驻不关闭。
- * - 展示窗口由 NoticeCenter.claimMarqueeWindow(signature) 在进程内领取一次：
- *   冷启动会重新出现，切 tab / 旋转 / 重组合不重复；
+ * - 展示窗口由 NoticeCenter.openMarqueeWindow(signature, seconds) 在 sync() 时打开，
+ *   可见性是进程级全局状态：冷启动重新出现，切 tab / 旋转 / 启动广告背后的隐藏组合
+ *   重建都不会提前关掉；到绝对截止时间由 closeMarqueeWindow() 关闭。
  *   signature = 登录态指纹 + 公告集签名，新公告或新登录会立刻重新展示最新公告。
  * - key(signature) 让公告更新时销毁旧节点，跑马灯动画从起点重跑。
  */
@@ -56,16 +55,15 @@ fun HomeNoticeMarquee(
     val text = marquee.text
     // 后台秒数在 ini 落盘后固定；每次 signature 变化重读一次，支持后台改值后重新展示
     val seconds = remember(marquee.signature) { BackConfig.noticeMarqueeSeconds() }
+    // 可见性是进程级全局状态，启动广告背后的隐藏组合重建不会把窗口提前关掉
+    val visible by NoticeCenter.marqueeVisible.collectAsState()
 
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(marquee.signature) {
-        visible = NoticeCenter.claimMarqueeWindow(marquee.signature)
-    }
-    LaunchedEffect(marquee.signature, visible, seconds) {
-        if (visible && seconds > 0) {
-            delay(seconds * 1000L)
-            visible = false
-        }
+    LaunchedEffect(visible, marquee.signature, seconds) {
+        if (!visible || seconds <= 0) return@LaunchedEffect
+        // 用全局绝对截止时间算剩余，重组合后继续等同一时刻，而不是重新计时
+        val left = NoticeCenter.marqueeDeadline() - System.currentTimeMillis()
+        delay(if (left > 0) left else 100L)
+        NoticeCenter.closeMarqueeWindow()
     }
     if (text.isEmpty() || !visible) return
 
