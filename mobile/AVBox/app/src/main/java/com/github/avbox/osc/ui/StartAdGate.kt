@@ -28,7 +28,10 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import coil3.compose.AsyncImage
 import com.github.avbox.osc.api.BackConfig
+import com.github.avbox.osc.api.StartSplashCache
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * =============================================================================
@@ -54,15 +57,27 @@ private fun isVideoAd(url: String): Boolean {
 
 @Composable
 fun StartAdGate(content: @Composable () -> Unit) {
+    val ctx = LocalContext.current
     val url = remember { BackConfig.startAdMobile().trim().ifEmpty { BackConfig.startAdTv().trim() } }
     val seconds = remember { BackConfig.startAdSeconds().coerceIn(0, 120) }
+    // 缓存命中用本地 File，未命中才继续用后台地址；视频类仍走 ExoPlayer
+    val adModel = remember(url) { StartSplashCache.resolve(ctx, url) }
     var show by remember { mutableStateOf(url.isNotEmpty() && seconds > 0) }
     var left by remember { mutableIntStateOf(seconds) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         content()
         if (show) {
-            StartAdLayer(url = url, left = left, onSkip = { show = false })
+            StartAdLayer(url = url, model = adModel, left = left, onSkip = { show = false })
+        }
+    }
+
+    // 首次加载后把图片落盘；已有缓存且地址未变时 sync() 直接返回，不重复下载
+    LaunchedEffect(url) {
+        if (url.isEmpty() || isVideoAd(url)) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            try { StartSplashCache.sync(ctx.applicationContext, url) }
+            catch (t: Throwable) { /* 缓存失败不影响广告展示 */ }
         }
     }
 
@@ -77,7 +92,7 @@ fun StartAdGate(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun StartAdLayer(url: String, left: Int, onSkip: () -> Unit) {
+private fun StartAdLayer(url: String, model: Any, left: Int, onSkip: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -87,7 +102,7 @@ private fun StartAdLayer(url: String, left: Int, onSkip: () -> Unit) {
             AdVideo(url)
         } else {
             AsyncImage(
-                model = url,
+                model = model,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
