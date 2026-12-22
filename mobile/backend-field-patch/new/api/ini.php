@@ -60,6 +60,7 @@ $ini_data = [ //基本配置
 	'free_time_tip' => $app_res['free_time_tip'],
 	'isToPay' => $app_res['isToPay'],
 	'isNoticeShow' => $app_res['isNoticeShow'],
+	'ui_app_notice_marquee_time' => isset($app_res['ui_app_notice_marquee_time']) ? $app_res['ui_app_notice_marquee_time'] : '10',
 	'livePass' => $app_res['livePass'],
 	// 'liveUrl' => $app_res['liveUrl'],
 	'play_tips' => $app_res['play_tips'],

@@ -32,14 +32,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.github.avbox.osc.R
+import com.github.avbox.osc.api.BackConfig
 import com.github.avbox.osc.api.NoticeCenter
+import kotlinx.coroutines.delay
 
 /**
- * 首页顶部公告条：紧贴顶栏下方，只在新公告 / 新用户登录时水平滚动一次。
+ * 首页顶部公告条：紧贴顶栏下方，跑马灯样式循环滚动，到时自动关闭。
  *
- * 播放权由 NoticeCenter.consumeMarqueeOnce(signature) 全局消费并持久化，
- * 所以切 tab、旋转、重新冷启动都只会显示静态的最新公告，不会反复滚动。
- * signature = 登录态指纹 + 公告集签名，新公告或换账号时必然变化。
+ * - 时长来自后台「最新公告显示方式」下方的 ui_app_notice_marquee_time（秒，默认 10），
+ *   由 BackConfig.noticeMarqueeSeconds() 归一；0 表示常驻不关闭。
+ * - 展示窗口由 NoticeCenter.claimMarqueeWindow(signature) 在进程内领取一次：
+ *   冷启动会重新出现，切 tab / 旋转 / 重组合不重复；
+ *   signature = 登录态指纹 + 公告集签名，新公告或新登录会立刻重新展示最新公告。
+ * - key(signature) 让公告更新时销毁旧节点，跑马灯动画从起点重跑。
  */
 @Composable
 fun HomeNoticeMarquee(
@@ -49,12 +54,20 @@ fun HomeNoticeMarquee(
 ) {
     val marquee by NoticeCenter.marquee.collectAsState()
     val text = marquee.text
-    if (text.isEmpty()) return
+    // 后台秒数在 ini 落盘后固定；每次 signature 变化重读一次，支持后台改值后重新展示
+    val seconds = remember(marquee.signature) { BackConfig.noticeMarqueeSeconds() }
 
-    var animateOnce by remember { mutableStateOf(false) }
+    var visible by remember { mutableStateOf(false) }
     LaunchedEffect(marquee.signature) {
-        animateOnce = NoticeCenter.consumeMarqueeOnce(marquee.signature)
+        visible = NoticeCenter.claimMarqueeWindow(marquee.signature)
     }
+    LaunchedEffect(marquee.signature, visible, seconds) {
+        if (visible && seconds > 0) {
+            delay(seconds * 1000L)
+            visible = false
+        }
+    }
+    if (text.isEmpty() || !visible) return
 
     Box(
         modifier = modifier
@@ -73,7 +86,6 @@ fun HomeNoticeMarquee(
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(15.dp),
             )
-            // key(signature) 让公告更新时销毁旧节点，basicMarquee 动画才会真正重跑一次
             key(marquee.signature) {
                 Text(
                     text = text,
@@ -86,7 +98,8 @@ fun HomeNoticeMarquee(
                         .padding(start = 6.dp)
                         .weight(1f)
                         .clip(RoundedCornerShape(4.dp))
-                        .then(if (animateOnce) Modifier.basicMarquee(iterations = 1) else Modifier),
+                        // Immediately 模式即使短文本也持续循环滚动，直到公告条自动关闭
+                        .basicMarquee(iterations = Int.MAX_VALUE),
                 )
             }
         }

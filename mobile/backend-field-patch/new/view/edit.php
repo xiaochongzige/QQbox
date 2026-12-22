@@ -199,6 +199,12 @@ return $uri;
 							    </div>
 							</div>
 							<div class="form-group col-md-12">
+								<label>首页公告跑马灯显示时长(单位秒，默认10，到时自动关闭；填 0 为常驻不关闭)</label>
+								<div class="input-group">
+									<input id="ui_app_notice_marquee_time" name="ui_app_notice_marquee_time" type="text" class="form-control" placeholder="10" value="<?php echo isset($res['ui_app_notice_marquee_time']) ? $res['ui_app_notice_marquee_time'] : '10'; ?>">
+							    </div>
+							</div>
+							<div class="form-group col-md-12">
 								<label>加密密码(格式 key|iv 接口、直播、站点通用密码  key和iv都必须为16位)</label>
 								<div class="input-group">
 									<input id="livePass" name="livePass" type="text" class="form-control" placeholder="key|iv" value="<?php echo $res['livePass']; ?>">
@@ -1130,6 +1136,7 @@ return $uri;
 		var free_time_tip = $("input[name='free_time_tip']").val();
 		var isToPay = $("input[name='isToPay']").val();
 		var isNoticeShow = $("input[name='isNoticeShow']").val();
+		var ui_app_notice_marquee_time = $("input[name='ui_app_notice_marquee_time']").val();
 		var livePass = $("input[name='livePass']").val();
 		var liveUrl = $("input[name='liveUrl']").val();
 		var play_tips = $("input[name='play_tips']").val();
@@ -1250,6 +1257,7 @@ return $uri;
 				free_time_tip: free_time_tip,
 				isToPay: isToPay,
 				isNoticeShow: isNoticeShow,
+				ui_app_notice_marquee_time: ui_app_notice_marquee_time,
 				livePass: livePass,
 				liveUrl: liveUrl,
 				play_tips: play_tips,

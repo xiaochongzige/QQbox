@@ -123,6 +123,18 @@ object BackConfig {
     // ------------------------------------------------------------ 公告 / 通知
     @JvmStatic fun noticeMode(): Int = int("isNoticeShow", 1)             // 1=多条垂直轮播
     @JvmStatic fun noticeList(): JsonArray = arr("notice")
+    /**
+     * 首页公告跑马灯显示秒数，后台「最新公告显示方式」下方自定义。
+     * 空 / 非法值 / 负数一律回落 10 秒；0 = 常驻不自动关闭；上限 3600 秒防止误填。
+     */
+    @JvmStatic fun noticeMarqueeSeconds(): Int {
+        val v = int("ui_app_notice_marquee_time", 10)
+        return when {
+            v == 0 -> 0
+            v < 0 -> 10
+            else -> v.coerceAtMost(3600)
+        }
+    }
 
     // ------------------------------------------------------------ 客服 / 关于 / 活动
     @JvmStatic fun kefuTv(): String = str("ui_kefu")

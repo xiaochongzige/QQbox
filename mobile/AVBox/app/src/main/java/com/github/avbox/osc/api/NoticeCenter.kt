@@ -18,9 +18,9 @@ import java.security.MessageDigest
  *      旧实现优先取 name，导致弹窗只显示「管理员」，这里固定优先取 content。
  * - 未读：把每条公告正文做 SHA-256 取前 16 位作为 id，已读 id 集持久化到 KV；
  *      unread = 当前公告里不在已读集里的条数，打开公告弹窗即全部标记已读。
- * - 首页跑马灯：signature = 登录态指纹 + 公告集签名；signature 变化才允许滚动一次，
- *      消费后写入 KV，切 tab / 旋转 / 冷启动都不会重复滚动；
- *      只有「新公告」或「新用户登录」会生成新 signature。
+ * - 首页跑马灯：signature = 登录态指纹 + 公告集签名；进程内领取一次展示窗口，
+ *      跑马灯持续循环滚动，到 BackConfig.noticeMarqueeSeconds() 秒自动关闭；
+ *      切 tab / 旋转 / 重组合不重复出现，冷启动或「新公告 / 新登录」才重新展示。
  * - 所有网络动作在 sync() 内完成，调用方须放 IO 线程（Dispatchers.IO）。
  * 复杂度：公告条数 n（后台 ENUMS 分页，通常 <= 20），hash/去重为 O(n)。
  * =============================================================================
@@ -43,6 +43,10 @@ object NoticeCenter {
 
     private val _marquee = MutableStateFlow(Marquee())
     val marquee: StateFlow<Marquee> = _marquee.asStateFlow()
+
+    /** 进程内已展示过公告条的 signature；冷启动会清空，切 tab / 旋转不会重复出现。 */
+    @Volatile
+    private var marqueeWindowOwner = ""
 
     /** 后台 notice[] / ini 内联 notice[] 统一抽成「公告正文」列表。 */
     @JvmStatic
@@ -135,6 +139,21 @@ object NoticeCenter {
         return true
     }
 
+    /**
+     * 领取一次「公告条展示窗口」：同一进程、同一公告集只允许一次。
+     * 冷启动（进程重建）会重新领取成功，所以每次开应用都能看到跑马灯并在
+     * BackConfig.noticeMarqueeSeconds() 秒后自动关闭；切 tab / 旋转 / 重组合不会重复。
+     * 新公告或新登录改变 signature，会立刻重新领取，展示最新公告。
+     */
+    @JvmStatic
+    @Synchronized
+    fun claimMarqueeWindow(signature: String): Boolean {
+        if (signature.isEmpty()) return false
+        if (marqueeWindowOwner == signature) return false
+        marqueeWindowOwner = signature
+        return true
+    }
+
     /** 拉公告、刷新未读与首页跑马灯数据。必须在 IO 线程调用。 */
     @JvmStatic
     @Synchronized
@@ -160,7 +179,9 @@ object NoticeCenter {
         _items.value = list
         _unread.value = list.count { idOf(it) !in read }
         _marquee.value = Marquee(
-            text = list.firstOrNull().orEmpty(), // notice.php 按 id desc，第一条即最新公告
+            // 跑马灯把全部公告串成一行循环滚动（notice.php 按 id desc，最新在前），
+            // 分隔符留足空白，短公告也能看出滚动效果
+            text = list.joinToString("　｜　"),
             signature = idOf(sessionFingerprint() + "|" + sig),
         )
         return list

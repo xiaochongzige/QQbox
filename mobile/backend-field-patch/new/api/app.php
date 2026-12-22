@@ -137,6 +137,7 @@ if ($act == 'edit') { //编辑应用
 	$update['free_time_tip'] = isset($_POST['free_time_tip']) ? purge($_POST['free_time_tip']) : '';
 	$update['isToPay'] = isset($_POST['isToPay']) ? purge($_POST['isToPay']) : '';
 	$update['isNoticeShow'] = isset($_POST['isNoticeShow']) ? purge($_POST['isNoticeShow']) : '';
+	$update['ui_app_notice_marquee_time'] = isset($_POST['ui_app_notice_marquee_time']) ? purge($_POST['ui_app_notice_marquee_time']) : '10';
 	$update['livePass'] = isset($_POST['livePass']) ? purge($_POST['livePass']) : '';
 	$update['liveUrl'] = isset($_POST['liveUrl']) ? purge($_POST['liveUrl']) : '';
 	$update['play_tips'] = isset($_POST['play_tips']) ? purge($_POST['play_tips']) : '';
