@@ -111,12 +111,6 @@ return $uri;
 								</div>
 							</div>
 							<div class="form-group col-md-12">
-								<label>播放页logo显示位置【竖屏|横屏，可选 top_left/top_right/bottom_left/bottom_right，留空默认右上角】</label>
-								<div class="input-group">
-									<input id="ui_app_banner_pos" name="ui_app_banner_pos" type="text" class="form-control" placeholder="top_right|top_right" value="<?php echo isset($res['ui_app_banner_pos']) ? $res['ui_app_banner_pos'] : ''; ?>">
-								</div>
-							</div>
-							<div class="form-group col-md-12">
 								<label>聚合接口【&nbsp;<a href="<?php echo explode("admin",$http.'://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'])[0] . "app/"; ?>" target="_blank">生成聚合接口</a>&nbsp;】留空使用&nbsp;<?php echo explode("admin",$http.'://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'])[0] . "app/api.json"; ?></label>
 								<div class="input-group">
 									<input id="app_json" name="app_json" type="text" class="form-control" placeholder="远端站点" value="<?php echo $res['app_json']; ?>">
@@ -1139,7 +1133,6 @@ return $uri;
 		var ui_startad_time = $("input[name='ui_startad_time']").val();
 		var ui_startad_hdptime = $("input[name='ui_startad_hdptime']").val();
 		var ui_app_banner = $("input[name='ui_app_banner']").val();
-		var ui_app_banner_pos = $("input[name='ui_app_banner_pos']").val();
 		var ui_removersc = $("input[name='ui_removersc']").val();
 		var ui_remove_parses = $("input[name='ui_remove_parses']").val();
 		var ui_remove_class = $("input[name='ui_remove_class']").val();
@@ -1259,7 +1252,6 @@ return $uri;
 				ui_startad_time: ui_startad_time,
 				ui_startad_hdptime: ui_startad_hdptime,
 				ui_app_banner: ui_app_banner,
-				ui_app_banner_pos: ui_app_banner_pos,
 				ui_removersc: ui_removersc,
 				ui_remove_parses: ui_remove_parses,
 				ui_remove_class: ui_remove_class,

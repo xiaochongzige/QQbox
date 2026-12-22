@@ -146,7 +146,6 @@ if ($act == 'edit') { //编辑应用
 	$update['ui_startad_time'] = isset($_POST['ui_startad_time']) ? purge($_POST['ui_startad_time']) : '';
 	$update['ui_startad_hdptime'] = isset($_POST['ui_startad_hdptime']) ? purge($_POST['ui_startad_hdptime']) : '';
 	$update['ui_app_banner'] = isset($_POST['ui_app_banner']) ? purge($_POST['ui_app_banner']) : '';
-	$update['ui_app_banner_pos'] = isset($_POST['ui_app_banner_pos']) ? purge($_POST['ui_app_banner_pos']) : '';
 	$update['ui_removersc'] = isset($_POST['ui_removersc']) ? purge($_POST['ui_removersc']) : '';
 	$update['ui_remove_parses'] = isset($_POST['ui_remove_parses']) ? purge($_POST['ui_remove_parses']) : '';
 	$update['ui_remove_class'] = isset($_POST['ui_remove_class']) ? purge($_POST['ui_remove_class']) : '';

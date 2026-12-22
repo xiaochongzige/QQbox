@@ -111,25 +111,9 @@ return $uri;
 								</div>
 							</div>
 							<div class="form-group col-md-12">
-								<label>播放页logo位置 · 竖屏【分别对应播放视频/播放直播源，可选 top_left/top_right/bottom_left/bottom_right，留空默认右上角】</label>
-								<div class="input-group" style="margin-bottom:8px">
-									<span class="input-group-addon" style="width:130px">播放视频</span>
-									<input id="ui_app_banner_pos_vod_p" name="ui_app_banner_pos_vod_p" type="text" class="form-control" placeholder="top_right" value="<?php echo isset($res['ui_app_banner_pos_vod_p']) ? $res['ui_app_banner_pos_vod_p'] : ''; ?>">
-								</div>
+								<label>播放页logo显示位置【竖屏|横屏，可选 top_left/top_right/bottom_left/bottom_right，留空默认右上角】</label>
 								<div class="input-group">
-									<span class="input-group-addon" style="width:130px">播放直播源</span>
-									<input id="ui_app_banner_pos_live_p" name="ui_app_banner_pos_live_p" type="text" class="form-control" placeholder="top_right" value="<?php echo isset($res['ui_app_banner_pos_live_p']) ? $res['ui_app_banner_pos_live_p'] : ''; ?>">
-								</div>
-							</div>
-							<div class="form-group col-md-12">
-								<label>播放页logo位置 · 横屏【分别对应播放视频/播放直播源，可选 top_left/top_right/bottom_left/bottom_right，留空默认右上角】</label>
-								<div class="input-group" style="margin-bottom:8px">
-									<span class="input-group-addon" style="width:130px">播放视频</span>
-									<input id="ui_app_banner_pos_vod_l" name="ui_app_banner_pos_vod_l" type="text" class="form-control" placeholder="top_right" value="<?php echo isset($res['ui_app_banner_pos_vod_l']) ? $res['ui_app_banner_pos_vod_l'] : ''; ?>">
-								</div>
-								<div class="input-group">
-									<span class="input-group-addon" style="width:130px">播放直播源</span>
-									<input id="ui_app_banner_pos_live_l" name="ui_app_banner_pos_live_l" type="text" class="form-control" placeholder="top_right" value="<?php echo isset($res['ui_app_banner_pos_live_l']) ? $res['ui_app_banner_pos_live_l'] : ''; ?>">
+									<input id="ui_app_banner_pos" name="ui_app_banner_pos" type="text" class="form-control" placeholder="top_right|top_right" value="<?php echo isset($res['ui_app_banner_pos']) ? $res['ui_app_banner_pos'] : ''; ?>">
 								</div>
 							</div>
 							<div class="form-group col-md-12">
@@ -1155,10 +1139,7 @@ return $uri;
 		var ui_startad_time = $("input[name='ui_startad_time']").val();
 		var ui_startad_hdptime = $("input[name='ui_startad_hdptime']").val();
 		var ui_app_banner = $("input[name='ui_app_banner']").val();
-		var ui_app_banner_pos_vod_p = $("input[name='ui_app_banner_pos_vod_p']").val();
-		var ui_app_banner_pos_live_p = $("input[name='ui_app_banner_pos_live_p']").val();
-		var ui_app_banner_pos_vod_l = $("input[name='ui_app_banner_pos_vod_l']").val();
-		var ui_app_banner_pos_live_l = $("input[name='ui_app_banner_pos_live_l']").val();
+		var ui_app_banner_pos = $("input[name='ui_app_banner_pos']").val();
 		var ui_removersc = $("input[name='ui_removersc']").val();
 		var ui_remove_parses = $("input[name='ui_remove_parses']").val();
 		var ui_remove_class = $("input[name='ui_remove_class']").val();
@@ -1278,10 +1259,7 @@ return $uri;
 				ui_startad_time: ui_startad_time,
 				ui_startad_hdptime: ui_startad_hdptime,
 				ui_app_banner: ui_app_banner,
-				ui_app_banner_pos_vod_p: ui_app_banner_pos_vod_p,
-				ui_app_banner_pos_live_p: ui_app_banner_pos_live_p,
-				ui_app_banner_pos_vod_l: ui_app_banner_pos_vod_l,
-				ui_app_banner_pos_live_l: ui_app_banner_pos_live_l,
+				ui_app_banner_pos: ui_app_banner_pos,
 				ui_removersc: ui_removersc,
 				ui_remove_parses: ui_remove_parses,
 				ui_remove_class: ui_remove_class,
