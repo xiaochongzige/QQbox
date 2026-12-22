@@ -5,6 +5,7 @@
 
 package com.github.avbox.osc.ui.page
 
+import com.github.avbox.osc.api.NoticeCenter
 import com.github.avbox.osc.api.SearchSourcesState
 import android.content.Intent
 import android.widget.Toast
@@ -56,6 +57,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +81,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.avbox.osc.R
 import com.github.avbox.osc.bean.Movie
@@ -91,6 +95,7 @@ import com.github.avbox.osc.ui.components.AVBoxBottomSheet
 import com.github.avbox.osc.ui.components.AVBoxOptionMenuAction
 import com.github.avbox.osc.ui.components.AppTopBarScaffold
 import com.github.avbox.osc.ui.components.HeroSpotlight
+import com.github.avbox.osc.ui.components.HomeNoticeMarquee
 import com.github.avbox.osc.ui.components.HomeBackdrop
 import com.github.avbox.osc.ui.components.HomeHeroBackdrop
 import com.github.avbox.osc.ui.components.LoadState
@@ -118,6 +123,9 @@ import com.github.avbox.osc.ui.theme.AppThemeState
 import com.github.avbox.osc.ui.theme.cardContainer
 import com.github.avbox.osc.util.HomeSettings
 import com.kyant.capsule.ContinuousCapsule
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 private val HomeSourceCapsuleMaxWidth = 240.dp
@@ -155,6 +163,14 @@ fun HomePage(
     val sortLoadFailed by vm.sortLoadFailed.collectAsStateWithLifecycle()
     val homeLayout by HomeSettings.layoutFlow.collectAsStateWithLifecycle()
     LaunchedEffect(homeLayout) { vm.onLayoutChanged() }
+    // 公告：首次进入与每次 ON_RESUME（切 tab / 从播放页返回）都拉一次，
+    // 保证首页顶部条和「我的」页角标用的是同一份最新公告数据。
+    val noticeScope = rememberCoroutineScope()
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        noticeScope.launch {
+            withContext(Dispatchers.IO) { NoticeCenter.sync() }
+        }
+    }
     LaunchedEffect(vm) {
         vm.pageErrorEvents.collect { msg ->
             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
@@ -466,6 +482,11 @@ fun HomePage(
                 modifier = Modifier.align(Alignment.TopCenter),
             )
         }
+        // 顶部公告条：只滚动一次，新公告 / 新用户登录才重新滚动
+        HomeNoticeMarquee(
+            topPadding = topPad,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
     }
 
     if (showSourceSheet) {

@@ -302,6 +302,28 @@ private fun PlayerArea(state: LivePlayUiState, actions: LivePlayActions, modifie
             }
             PlayerCornerButtons(actions.player, Modifier.align(Alignment.TopEnd))
         }
+        // 「显示时间 / 显示网速」常驻显示层：旧实现只把文本塞进 ChannelInfoSection，
+        // 而该区域随 overlay 6 秒自动隐藏，开关打开后通常看不到任何效果。
+        // 这里独立绘制在播放区域上，不依赖 overlay.visible，开关当帧可见。
+        if (state.overlay.showTimeOn || state.overlay.showNetSpeedOn) {
+            val parts = ArrayList<String>()
+            if (state.overlay.showTimeOn && state.overlay.timeText.isNotEmpty()) parts.add(state.overlay.timeText)
+            if (state.overlay.showNetSpeedOn && state.overlay.netSpeedText.isNotEmpty()) parts.add(state.overlay.netSpeedText)
+            if (parts.isNotEmpty()) {
+                Surface(
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color.Black.copy(alpha = 0.5f),
+                ) {
+                    Text(
+                        text = parts.joinToString("   "),
+                        color = Color.White,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
+        }
         // 后台 ui_app_banner：常驻播放区域，放在最后绘制，避免被全尺寸 AndroidView 盖住；
         // 不随 overlay/顶栏显隐变化；空地址不组合、不发请求。
         PlayerCornerLogo(

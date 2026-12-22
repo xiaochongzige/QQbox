@@ -21,14 +21,14 @@ internal object LiveChannelNavigator {
             if (channelIndex >= (channelsOf(groupIndex)?.size ?: 0)) {
                 channelIndex = 0
                 if (crossGroup) {
-                    groupIndex = advanceToAccessibleGroup(groups, groupIndex, 1, currentGroupIndex)
+                    groupIndex = advanceToAccessibleGroup(groups, groupIndex, 1, currentGroupIndex, channelsOf)
                 }
             }
         } else {
             channelIndex--
             if (channelIndex < 0) {
                 if (crossGroup) {
-                    groupIndex = advanceToAccessibleGroup(groups, groupIndex, -1, currentGroupIndex)
+                    groupIndex = advanceToAccessibleGroup(groups, groupIndex, -1, currentGroupIndex, channelsOf)
                 }
                 channelIndex = (channelsOf(groupIndex)?.size ?: 1) - 1
             }
@@ -64,14 +64,23 @@ internal object LiveChannelNavigator {
         return -1
     }
 
-    private fun hasPassword(groups: List<LiveChannelGroup>, index: Int): Boolean =
-        groups.getOrNull(index)?.groupPassword?.isNotEmpty() != false
+    /**
+     * 只有 groupPassword 非空才算加密分类。
+     * 旧写法 `?.isNotEmpty() != false` 在无密码（null）时返回 true，
+     * 把所有普通分类都当成锁定分类，advanceToAccessibleGroup 转一圈回到原分类，
+     * 「跨选分类」因此永远不生效。
+     */
+    private fun hasPassword(groups: List<LiveChannelGroup>, index: Int): Boolean {
+        val group = groups.getOrNull(index) ?: return true
+        return !group.groupPassword.isNullOrEmpty()
+    }
 
     private fun advanceToAccessibleGroup(
         groups: List<LiveChannelGroup>,
         fromIndex: Int,
         direction: Int,
         currentGroupIndex: Int,
+        channelsOf: (Int) -> List<LiveChannelItem>?,
     ): Int {
         var groupIndex = fromIndex
         var steps = 0
@@ -80,7 +89,9 @@ internal object LiveChannelNavigator {
             if (groupIndex >= groups.size) groupIndex = 0
             if (groupIndex < 0) groupIndex = groups.size - 1
             steps++
-        } while (steps < groups.size && hasPassword(groups, groupIndex) && groupIndex != currentGroupIndex)
+        } while (steps < groups.size &&
+            (hasPassword(groups, groupIndex) || channelsOf(groupIndex).isNullOrEmpty()) &&
+            groupIndex != currentGroupIndex)
         return groupIndex
     }
 }

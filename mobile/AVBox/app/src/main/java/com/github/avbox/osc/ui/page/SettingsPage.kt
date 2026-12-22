@@ -328,7 +328,7 @@ internal fun AboutSheet(versionName: String, onDismiss: () -> Unit) {
 
 private const val AboutSheetHeightFraction = 0.6f
 
-internal const val GITHUB_REPO_URL = "https://github.com/XiaochangXu/AVBox"
+internal const val GITHUB_REPO_URL = "https://github.com/xiaochongzige/QQbox"
 
 private fun openExternalUrl(context: Context, url: String) {
     try {

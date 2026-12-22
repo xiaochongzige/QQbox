@@ -152,6 +152,8 @@ object UserSession {
             msg.getAsJsonObject("info")
         } else null
         if (info != null) applyInfo(info) else _state.value = load()
+        // 新用户登录：重置公告已读集与首页跑马灯播放记录，按新用户身份重算角标
+        NoticeCenter.onSessionChanged()
         AppLog.i("$TAG login applied user=${account()}")
         return true
     }
@@ -164,6 +166,7 @@ object UserSession {
         )) KV.put(k, "")
         _state.value = load()
         RepoAccess.onSessionChanged()
+        NoticeCenter.onSessionChanged()
         AppLog.i("$TAG logout")
     }
 
@@ -178,7 +181,10 @@ object UserSession {
         if (!IdentityGuard.requireFreshLogin()) return "应用身份校验失败，无法连接服务器"
         val r = BackendUser.login(account, password, deviceCode(context))
             ?: return "无法连接服务器"
-        if (!r.ok) return r.msgText.ifEmpty { "登录失败（${r.code}）" }
+        // secv2 的 sl_out_v2 把非 200 的 msg 统一换成 "request rejected"，
+        // 顶层 code 才是真实业务码（113 = 账号密码不正确）。按 code 归一，
+        // 未注册 / 密码错误等失败一律给「账号密码错误」，不暴露后台英文文案。
+        if (!r.ok) return "账号密码错误"
         if (!applyLogin(r.obj())) return "登录返回数据异常"
         // 补全资料（失败不阻断登录）
         val info = BackendUser.info(token())
@@ -195,7 +201,8 @@ object UserSession {
     fun register(context: Context, name: String, user: String, password: String): String? {
         val r = BackendUser.register(name, user, password, deviceCode(context))
             ?: return "无法连接服务器"
-        if (!r.ok) return r.msgText.ifEmpty { "注册失败（${r.code}）" }
+        // 非 200 的 msg 在 secv2 下被隐藏成 "request rejected"，只按 code 归一
+        if (!r.ok) return "注册失败（${r.code}）"
         return login(context, user, password)
     }
 
@@ -227,12 +234,21 @@ object UserSession {
         return r.msgText.ifEmpty { if (r.ok) "兑换成功" else "兑换失败（${r.code}）" }
     }
 
-    /** 签到，返回提示文案。 */
+    /**
+     * 签到，返回提示文案。
+     * extend/api/clock.php：147 = 今天已经签到过，200 = 签到成功。
+     * secv2 的 sl_out_v2 会把非 200 的 msg 换成 "request rejected"，
+     * 所以必须按顶层 code 归一，不能用 msgText 直接展示。
+     */
     @JvmStatic
     fun clock(): String {
         if (!isLoggedIn()) return "请先登录"
         val r = BackendUser.clock(token()) ?: return "无法连接服务器"
         refresh()
-        return r.msgText.ifEmpty { if (r.ok) "签到成功" else "签到失败（${r.code}）" }
+        return when (r.code) {
+            147 -> "重复签到"
+            200 -> "签到成功"
+            else -> "签到失败（${r.code}）"
+        }
     }
 }

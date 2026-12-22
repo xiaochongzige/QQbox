@@ -460,7 +460,8 @@ class LivePlayActivity : BaseActivity() {
             val attempts = vm.bumpSourceSwitchAttempts()
             if (currentLiveChannelItem?.sourceNum == attempts) {
                 vm.resetSourceSwitchAttempts()
-                val next = nextChannel(if (LiveSettingsState.config.channelReverse) -1 else 1)
+                // 换台反转在 nextChannel 内统一处理，避免手动 / 自动两条链路各算一次
+                val next = nextChannel(1)
                 playChannel(next[0], next[1], false)
             } else {
                 playNextSource()
@@ -474,11 +475,14 @@ class LivePlayActivity : BaseActivity() {
     }
 
     private fun nextChannel(direction: Int): IntArray {
+        // 「换台反转」对所有换台动作生效：手势滑动、自动切源倒计时、
+        // 上下曲/频道键都走这里，不再只作用于自动切源那一处。
+        val effective = if (LiveSettingsState.config.channelReverse) -direction else direction
         return LiveChannelNavigator.nextPosition(
             groups = vm.channelGroups(),
             currentGroupIndex = currentChannelGroupIndex,
             currentChannelIndex = currentLiveChannelIndex,
-            direction = direction,
+            direction = effective,
             crossGroup = LiveSettingsState.config.crossGroup,
             channelsOf = { groupIndex -> channelSourceLoader.getLiveChannels(groupIndex) },
         )
@@ -598,6 +602,9 @@ class LivePlayActivity : BaseActivity() {
         ApiConfig.get().refreshLiveApiHistoryItems()
         initLiveSettingGroupList()
         loadCurrentSourceList()
+        // 保证时间 / 网速 ticker 按当前开关运行，弹层打开时开关状态与显示一致
+        overlay.showTime()
+        overlay.showNetSpeed()
         vm.onSettingsOpened()
     }
 
@@ -640,6 +647,12 @@ class LivePlayActivity : BaseActivity() {
 
     internal fun clickSettingItem(groupIndex: Int, position: Int) {
         vm.onSettingClicked(groupIndex, position, settingHost)
+        if (groupIndex == LiveSettingsSnapshot.SWITCH_GROUP_INDEX) {
+            // 开关一改立刻刷新显示层：不依赖 snapshotFlow 的调度时机，
+            // 时间 / 网速文本和常驻显示条当帧生效。
+            overlay.showTime()
+            overlay.showNetSpeed()
+        }
     }
 
     private val settingHost = object : LivePlayViewModel.Host {

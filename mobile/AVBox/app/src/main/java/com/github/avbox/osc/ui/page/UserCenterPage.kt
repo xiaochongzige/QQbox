@@ -56,13 +56,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.github.avbox.osc.R
 import com.github.avbox.osc.api.AdminBootstrap
+import com.github.avbox.osc.api.AppUpdateChecker
 import com.github.avbox.osc.api.BackConfig
 import com.github.avbox.osc.api.BackendUser
-import com.github.avbox.osc.api.RepoAccess
+import com.github.avbox.osc.api.NoticeCenter
 import com.github.avbox.osc.api.UserSession
 import com.github.avbox.osc.ui.LoginActivity
 import com.github.avbox.osc.ui.RepoActivity
-import com.github.avbox.osc.ui.ThemeSettingsActivity
 import com.github.avbox.osc.ui.components.AVBoxAlertDialog
 import com.github.avbox.osc.ui.components.AppTopBarScaffold
 import com.github.avbox.osc.ui.components.SettingsCard
@@ -70,7 +70,6 @@ import com.github.avbox.osc.ui.components.SettingsCardPosition
 import com.github.avbox.osc.ui.components.SettingsGroup
 import com.github.avbox.osc.ui.components.SettingsRow
 import com.github.avbox.osc.ui.components.TopBarActionBox
-import com.google.gson.JsonArray
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -88,7 +87,8 @@ import kotlinx.coroutines.withContext
  *   设备码图标          markcode（后台登录/注册校验用）
  *   消息图标           notice(公告)
  *   意见反馈/官方群/官网 ui_kefu / ui_group / app_huodong / kami_url
- *   线路权限           RepoAccess 的 VIP 线路 / 指定账号线路 / 解锁密码（后台配置门控）
+ *   消息公告 / 角标    NoticeCenter（act=notice 的 content 字段 + 未读集 + 首页跑马灯）
+ *   检查更新           AppUpdateChecker（xiaochongzige/QQbox Releases）
  *
  * 观看历史复用「记录」tab；设置由 MineHost 在本 tab 内原地切换（底部已无设置 tab）。
  */
@@ -133,9 +133,14 @@ fun UserCenterPage(
     // isNoticeShow=1 时按条垂直轮播，其他值为原始跑马灯，故保留列表而非拼接文本
     var noticeItems by remember { mutableStateOf(emptyList<String>()) }
     var showDevice by remember { mutableStateOf(false) }
-    var showPermission by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
-    // 关于弹层用真实版本名；与设置页同源，去掉顶部信息卡后版本信息仍可在「关于」查看。
+    var showOther by remember { mutableStateOf(false) }
+    var showUpdate by remember { mutableStateOf(false) }
+    var updateBusy by remember { mutableStateOf(false) }
+    var updateResult by remember { mutableStateOf(AppUpdateChecker.Result()) }
+    // 消息公告未读数由 NoticeCenter 统一维护，登录后 / 新公告到达时自动刷新
+    val unread by NoticeCenter.unread.collectAsState()
+    // 关于弹层用真实版本名；检查更新也用同一版本号与 GitHub Release tag 比较。
     val versionName = remember { com.github.avbox.osc.util.DefaultConfig.appVersionName(context) ?: "" }
     val deviceCode = remember { UserSession.deviceCode(context) }
 
@@ -144,14 +149,14 @@ fun UserCenterPage(
         if (profile.loggedIn) withContext(Dispatchers.IO) { UserSession.refresh() }
     }
 
-    // 后台四字段（「多个用|分开」）改动后不重启也要即时生效：
-    // 每次 ON_RESUME（进页面、切回 tab、从仓库页返回）都重拉 act=ini，
-    // 用 permEpoch 驱动权限入口与摘要重算；LaunchedEffect(Unit) 只在首次进入触发，不够。
-    var permEpoch by remember { mutableStateOf(0) }
+    // 每次 ON_RESUME（进页面、切回 tab、从仓库页返回）重拉 act=ini 与公告：
+    // 后台四字段即时生效 + 未读角标 / 首页公告条用同一份最新数据。
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         scope.launch {
-            withContext(Dispatchers.IO) { AdminBootstrap.syncNow() }
-            permEpoch++
+            withContext(Dispatchers.IO) {
+                AdminBootstrap.syncNow()
+                NoticeCenter.sync()
+            }
         }
     }
 
@@ -165,7 +170,7 @@ fun UserCenterPage(
             )
         },
         actions = {
-            // 设备码 / 消息公告 / 设置，与其他页面顶栏动作同一组件
+            // 顶部只保留设备码 / 消息公告（设置按钮已删除，入口在菜单第一行）
             TopBarActionBox(
                 R.drawable.ic_settings_api,
                 "设备码",
@@ -174,28 +179,18 @@ fun UserCenterPage(
             TopBarActionBox(
                 R.drawable.ic_settings_github,
                 "消息公告",
+                badge = unread,
                 onClick = {
                     scope.launch {
                         noticeItems = withContext(Dispatchers.IO) {
-                            val r = BackendUser.notice()
-                            val fromApi = if (r != null && r.ok) noticeLines(r.arr()) else emptyList()
-                            // 后台 ini 内联的 notice[] 作为离线/空响应回退
-                            val fromIni = noticeLines(BackConfig.noticeList())
-                            when {
-                                fromApi.isNotEmpty() -> fromApi
-                                fromIni.isNotEmpty() -> fromIni
-                                r == null -> listOf("无法连接服务器")
-                                else -> listOf(r.msgText.ifEmpty { "暂无公告（${r.code}）" })
-                            }
+                            NoticeCenter.sync()
+                            NoticeCenter.dialogItems()
                         }
+                        // 打开即视为已读，未读角标清零
+                        NoticeCenter.markAllRead()
                         showNotice = true
                     }
                 },
-            )
-            TopBarActionBox(
-                R.drawable.ic_settings_preference,
-                stringResource(R.string.tab_settings),
-                onClick = onOpenSettings,
             )
         },
     ) { topPad, _ ->
@@ -236,66 +231,15 @@ fun UserCenterPage(
             // 设置下移，与其余功能项合并为一个连续组：
             // 组内由 SettingsGroup 的 spacedBy(2.dp) 连成一片，不再有 28dp 分块间隔。
             // 圆角按 FIRST / MIDDLE / LAST 分配：上下端大圆角、中间小圆角。
-            val permissionEnabled = remember(permEpoch) { RepoAccess.isEnabled() }
+            // 菜单整理后只保留 4 行：设置 / 积分中心 / 关于 / 其他选项。
+            // 「线路权限」「我的积分」「主题中心」已删除，其余入口收进「其他选项」二级菜单。
             SettingsGroup(title = null) {
-                // 设置（原独立顶部入口，下移为连续组第一行）
                 SettingsCard(SettingsCardPosition.FIRST) {
                     SettingsRow(
                         title = stringResource(R.string.tab_settings),
                         subtitle = "播放、解码、仓库与外观设置",
                         iconRes = R.drawable.ic_settings_preference,
                         onClick = onOpenSettings,
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "我的积分",
-                        subtitle = if (profile.loggedIn) profile.fen.ifEmpty { "0" } else "登录后查看",
-                        iconRes = R.drawable.ic_settings_start,
-                        onClick = { showPoints = true },
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "观看历史",
-                        subtitle = "查看最近播放与收藏记录",
-                        iconRes = R.drawable.ic_settings_history,
-                        onClick = onOpenRecords,
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "分享好友",
-                        subtitle = "把应用分享给好友",
-                        iconRes = R.drawable.ic_settings_github,
-                        onClick = {
-                            val text = "${BackConfig.appName()} · ${BackConfig.kamiUrl().ifEmpty { BackConfig.defaultsEndpoint() }}"
-                            val send = Intent(Intent.ACTION_SEND).apply {
-                                type = "text/plain"
-                                putExtra(Intent.EXTRA_TEXT, text)
-                            }
-                            try {
-                                context.startActivity(Intent.createChooser(send, "分享给好友"))
-                            } catch (e: Throwable) {
-                                Toast.makeText(context, "没有可用的分享应用", Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "意见反馈",
-                        subtitle = "联系客服",
-                        iconRes = R.drawable.ic_settings_about,
-                        onClick = { openUrl(context, BackConfig.kefuMobile().ifEmpty { BackConfig.kefuTv() }, "后台未配置客服地址") },
-                    )
-                }
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "主题中心",
-                        subtitle = "外观与主题设置",
-                        iconRes = R.drawable.ic_settings_theme,
-                        onClick = { ThemeSettingsActivity.start(context) },
                     )
                 }
                 SettingsCard(SettingsCardPosition.MIDDLE) {
@@ -308,41 +252,6 @@ fun UserCenterPage(
                 }
                 SettingsCard(SettingsCardPosition.MIDDLE) {
                     SettingsRow(
-                        title = "官方群",
-                        subtitle = "加入官方交流群",
-                        iconRes = R.drawable.ic_settings_doh,
-                        onClick = { openUrl(context, BackConfig.groupMobile().ifEmpty { BackConfig.groupTv() }, "后台未配置官方群") },
-                    )
-                }
-                // 官网：下方还有「线路权限 / 关于 / GitHub」，固定为 MIDDLE。
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
-                        title = "官网",
-                        subtitle = "访问官方站点",
-                        iconRes = R.drawable.ic_settings_api,
-                        onClick = {
-                            openUrl(
-                                context,
-                                BackConfig.activityUrl().ifEmpty { BackConfig.kamiUrl().ifEmpty { BackConfig.defaultsEndpoint() } },
-                                "后台未配置官网地址",
-                            )
-                        },
-                    )
-                }
-                // 线路权限：后台未配置 VIP / 指定账号线路名时整行不参与组合（前端完全不显示）
-                if (permissionEnabled) {
-                    SettingsCard(SettingsCardPosition.MIDDLE) {
-                        SettingsRow(
-                            title = "线路权限",
-                            subtitle = remember(permEpoch, profile.token) { permissionSummary() },
-                            iconRes = R.drawable.icon_lock,
-                            onClick = { showPermission = true },
-                        )
-                    }
-                }
-                // 关于 / 访问 GitHub：从设置页迁入，作为「我的」菜单最下方两项。
-                SettingsCard(SettingsCardPosition.MIDDLE) {
-                    SettingsRow(
                         title = stringResource(R.string.settings_about),
                         subtitle = stringResource(R.string.settings_about_subtitle),
                         iconRes = R.drawable.ic_settings_about,
@@ -351,10 +260,10 @@ fun UserCenterPage(
                 }
                 SettingsCard(SettingsCardPosition.LAST) {
                     SettingsRow(
-                        title = stringResource(R.string.settings_github),
-                        subtitle = stringResource(R.string.settings_github_subtitle),
+                        title = stringResource(R.string.other_options),
+                        subtitle = stringResource(R.string.other_options_subtitle),
                         iconRes = R.drawable.ic_settings_github,
-                        onClick = { openUrl(context, GITHUB_REPO_URL, "后台未配置仓库地址") },
+                        onClick = { showOther = true },
                     )
                 }
             }
@@ -399,12 +308,64 @@ fun UserCenterPage(
             confirmButton = { TextButton(onClick = { showDevice = false }) { Text("关闭") } },
         )
     }
-    // 只读规则说明：密码校验发生在「仓库」页点击线路时，个人中心不再提供解锁入口
-    if (showPermission && RepoAccess.isEnabled()) {
-        LinePermissionDialog(onDismiss = { showPermission = false })
-    }
     if (showAbout) {
         AboutSheet(versionName = versionName, onDismiss = { showAbout = false })
+    }
+    if (showOther) {
+        OtherOptionsDialog(
+            onDismiss = { showOther = false },
+            onOpenRecords = { showOther = false; onOpenRecords() },
+            onShare = { shareApp(context) },
+            onFeedback = {
+                openUrl(context, BackConfig.kefuMobile().ifEmpty { BackConfig.kefuTv() }, "后台未配置客服地址")
+            },
+            onGroup = {
+                openUrl(context, BackConfig.groupMobile().ifEmpty { BackConfig.groupTv() }, "后台未配置官方群")
+            },
+            onSite = {
+                openUrl(
+                    context,
+                    BackConfig.activityUrl().ifEmpty { BackConfig.kamiUrl().ifEmpty { BackConfig.defaultsEndpoint() } },
+                    "后台未配置官网地址",
+                )
+            },
+            onCheckUpdate = {
+                if (!updateBusy) {
+                    updateBusy = true
+                    scope.launch {
+                        updateResult = withContext(Dispatchers.IO) {
+                            AppUpdateChecker.check(versionName)
+                        }
+                        updateBusy = false
+                        showUpdate = true
+                    }
+                }
+            },
+            checking = updateBusy,
+        )
+    }
+    if (showUpdate) {
+        UpdateResultDialog(
+            result = updateResult,
+            onDismiss = { showUpdate = false },
+            onUpdateNow = {
+                showUpdate = false
+                openUrl(context, updateResult.url, "没有可打开该链接的应用")
+            },
+        )
+    }
+}
+
+private fun shareApp(context: android.content.Context) {
+    val text = "${BackConfig.appName()} · ${BackConfig.kamiUrl().ifEmpty { BackConfig.defaultsEndpoint() }}"
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+    }
+    try {
+        context.startActivity(Intent.createChooser(send, "分享给好友"))
+    } catch (e: Throwable) {
+        Toast.makeText(context, "没有可用的分享应用", Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -455,23 +416,6 @@ private fun UserHeaderCard(
                 color = contentColor.copy(alpha = 0.75f),
             )
         }
-    }
-}
-
-/** 四字段权限的可读摘要：只展示后台实际填了值的字段，未配置的通路不出现。 */
-private fun permissionSummary(): String {
-    val vip = RepoAccess.vipNames().size
-    val restricted = RepoAccess.restrictedNames().size
-    val accounts = RepoAccess.allowedAccounts().size
-    val parts = mutableListOf<String>()
-    if (vip > 0) parts.add("VIP线路 $vip")
-    if (restricted > 0) parts.add("指定账号线路 $restricted")
-    if (accounts > 0) parts.add("白名单 $accounts")
-    if (RepoAccess.passwordConfigured()) parts.add("点击密码校验")
-    return when {
-        !RepoAccess.isEnabled() -> "后台未配置受限线路，当前全部可见"
-        !UserSession.isLoggedIn() -> "登录后可查看 " + parts.joinToString(" / ")
-        else -> parts.joinToString(" · ")
     }
 }
 
@@ -564,46 +508,105 @@ private fun PointsDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** 线路权限只读说明：四字段语义与「点击线路时校验密码」的现行规则。 */
+/**
+ * 「其他选项」二级菜单：观看历史 / 分享好友 / 意见反馈 / 官方群 / 官网 / 检查更新。
+ * 点任意项先关弹层再执行动作，避免 Activity 启动后弹层残留在返回栈视觉上。
+ */
 @Composable
-private fun LinePermissionDialog(onDismiss: () -> Unit) {
+private fun OtherOptionsDialog(
+    onDismiss: () -> Unit,
+    onOpenRecords: () -> Unit,
+    onShare: () -> Unit,
+    onFeedback: () -> Unit,
+    onGroup: () -> Unit,
+    onSite: () -> Unit,
+    onCheckUpdate: () -> Unit,
+    checking: Boolean,
+) {
+    val rows = listOf(
+        Triple("观看历史", "查看最近播放与收藏记录", onOpenRecords),
+        Triple("分享好友", "把应用分享给好友", onShare),
+        Triple("意见反馈", "联系客服", onFeedback),
+        Triple("官方群", "加入官方交流群", onGroup),
+        Triple("官网", "访问官方站点", onSite),
+        Triple(stringResource(R.string.settings_check_update), stringResource(R.string.settings_check_update_subtitle), onCheckUpdate),
+    )
     AVBoxAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("线路权限") },
+        title = { Text(stringResource(R.string.other_options)) },
         text = {
             Column {
-                Text(
-                    "VIP 线路仅会员账号可见；指定账号线路仅后台白名单账号登录时显示，未命中则使用后台其它规则下发的线路。" +
-                        "密码不控制线路显示：点击指定账号线路时，后台配置了密码才弹出输入框，密码为空点击直接应用。",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    permissionSummary(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                rows.forEach { (title, subtitle, action) ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onDismiss(); action() }
+                            .padding(horizontal = 4.dp, vertical = 8.dp),
+                    ) {
+                        Text(title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+                        Text(
+                            subtitle,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                if (checking) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "正在检查更新…",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("关闭") } },
     )
 }
 
-/** 安全读取 JSON 字符串字段：非 primitive / JsonNull 一律返回 null，避免 asString 抛异常。 */
-/** 把后台 notice[]（act=notice 或 ini 内联）统一抽成文本列表，供轮播 / 跑马灯消费。 */
-private fun noticeLines(arr: JsonArray?): List<String> {
-    if (arr == null || arr.size() == 0) return emptyList()
-    return arr.mapNotNull { e ->
-        val s = if (e.isJsonObject) {
-            val o = e.asJsonObject
-            listOf("title", "name", "msg", "content", "text")
-                .firstNotNullOfOrNull { k -> jsonStr(o, k) }
-                ?: e.toString()
-        } else {
-            runCatching { e.asString }.getOrNull() ?: e.toString()
-        }
-        s.trim().takeIf { it.isNotEmpty() }
-    }
+/** 检查结果：有新版本时给「立即更新 / 稍后更新」，否则只给关闭。 */
+@Composable
+private fun UpdateResultDialog(
+    result: AppUpdateChecker.Result,
+    onDismiss: () -> Unit,
+    onUpdateNow: () -> Unit,
+) {
+    val available = result.state == AppUpdateChecker.State.AVAILABLE
+    AVBoxAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_check_update)) },
+        text = {
+            Column {
+                Text(result.message, style = MaterialTheme.typography.bodyMedium)
+                if (available && result.version.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "新版本 ${result.version}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                if (available && result.notes.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        result.notes,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = if (available) onUpdateNow else onDismiss) {
+                Text(stringResource(if (available) R.string.update_immediately else R.string.common_confirm))
+            }
+        },
+        dismissButton = if (available) {
+            { TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) } }
+        } else null,
+    )
 }
 
 /**
